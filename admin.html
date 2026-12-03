@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة الأدمن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1e8,#0e1530);--card:light-dark(#fff,#17203f);--ink:light-dark(#1b2140,#f3ecdb);--mut:light-dark(#5d6380,#aab0c8);--line:light-dark(#e3dac4,#2a3560);--lap:#23409a;--ok:light-dark(#1d8a4a,#4fd18a);--bad:light-dark(#c0392b,#ff7a6b);--gold:#e8b923}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:0 14px 60px}
+h1,h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;margin:0;line-height:1.2}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0}
+header h1{font-size:34px}
+button,input,select{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:0;background:var(--lap);color:#fff;font-weight:800;cursor:pointer}
+.btn.g{background:var(--ok)}.btn.r{background:var(--bad)}.btn.o{background:transparent;color:var(--ink);border:2px solid var(--line)}.btn.y{background:var(--gold);color:#3a2a00}
+.btn:disabled{opacity:.5}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 2px 0 var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:30px;font-family:Lalezar,sans-serif;font-weight:400}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tabs button{min-height:42px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=text],input[type=date],input[type=search]{min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+input[type=search]{width:100%;margin-top:12px}
+.u{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;align-items:start}
+.u .nm{font-weight:800;font-size:18px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:800}
+.tag.pending{background:#fff1c2;color:#7a5600}.tag.active{background:#dff5e7;color:#11663a}.tag.stopped{background:#fde3df;color:#8f2418}.tag.exp{background:#e8e8e8;color:#555}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
+.small{font-size:14px;color:var(--mut)}
+a{color:inherit}
+.msg{margin-top:10px;font-weight:800}
+@media(max-width:700px){.u{grid-template-columns:1fr}.acts{justify-content:flex-start}}
+.uchk{display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:8px;font-size:15px}.uchk label{display:flex;align-items:center;gap:4px;background:var(--bg,#f5f5f5);padding:4px 10px;border-radius:10px}
+</style>
+</head>
+<body>
+<main id="app"><p style="padding:40px;text-align:center">جاري التحميل…</p></main>
+<script src="config.js"></script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
+{
+const CFG=window.APP_CONFIG||{};
+const fb=initializeApp(CFG.firebase||{}),auth=getAuth(fb),db=getFirestore(fb);
+const app=document.getElementById('app');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let users=[],filter='pending',q='';
+const fmtD=t=>t?t.toDate().toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}):'—';
+const state=u=>u.status==='active'?(u.until&&u.until.toDate()>new Date()?'active':'exp'):(u.status||'pending');
+const LBL={pending:'مستني التفعيل',active:'مفعّل',exp:'الاشتراك خلص',stopped:'موقوف'};
+
+function login(msg){app.innerHTML=`<header><h1>لوحة الأدمن 🔐</h1></header><div class="card"><p>ادخل بحساب الأدمن.</p><button class="btn" id="lg">الدخول بحساب Google</button>${msg?`<p class="msg" style="color:var(--bad)">${msg}</p>`:''}</div>`;
+document.getElementById('lg').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>{})}
+
+async function load(){BOARD=null;app.innerHTML='<p style="padding:40px;text-align:center">جاري تحميل المشتركين…</p>';
+try{const s=await getDocs(collection(db,'users'));users=s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return login('مش قادر أقرا المشتركين – اتأكد إن الإيميل في قواعد Firestore هو نفس إيميلك.')}
+users.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));render()}
+
+let BOARD=null;
+const nS=t=>String(t||'').trim().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').toLowerCase()||'—';
+async function schools(){
+app.innerHTML='<p style="padding:40px;text-align:center">جاري تحميل الدرجات…</p>';
+if(!BOARD){try{const b=await getDocs(collection(db,'board'));BOARD={};b.docs.forEach(d=>BOARD[d.id]=d.data())}catch(e){BOARD={}}}
+const rows=users.map(u=>({u,pt:+(BOARD[u.id]||{}).points||0,k:state(u)}));
+const G={};rows.forEach(r=>{const key=nS(r.u.school);(G[key]=G[key]||{name:String(r.u.school||'—').trim()||'—',rs:[]}).rs.push(r)});
+const list=Object.values(G).sort((a,b)=>b.rs.length-a.rs.length);
+app.innerHTML=`<header><h1>📊 المدارس والدرجات</h1><button class="btn o" id="bk">→ رجوع</button></header>
+<p class="small">النقاط: كل نجمة ⭐ بـ10 نقط + كل إجابة صح في أسئلة الكراسة بنقطة. الطلاب مش شايفين الترتيب ده، إنت بس.</p>
+<button class="btn" id="csv" style="width:100%;margin:8px 0">⬇️ تحميل شيت Excel (كل الطلاب)</button>
+<div class="stats"><div class="stat"><b>${list.length}</b>مدرسة</div><div class="stat"><b>${users.length}</b>طالب</div><div class="stat"><b>${rows.filter(r=>r.k==='active').length}</b>مفعّل</div></div>
+${list.map(gp=>{const rs=gp.rs.sort((a,b)=>b.pt-a.pt),act=rs.filter(r=>r.k==='active').length,avg=Math.round(rs.reduce((a,r)=>a+r.pt,0)/rs.length);
+return `<details class="card"><summary><b>🏫 ${esc(gp.name)}</b> — ${rs.length} طالب • ${act} مفعّل • متوسط ${avg} نقطة</summary><table style="width:100%;margin-top:8px;border-collapse:collapse">${rs.map((r,i)=>`<tr style="border-top:1px solid #ddd"><td>${i+1}</td><td>${esc(r.u.student)}</td><td>${{pending:'⏳',active:'✅',exp:'⌛',stopped:'⛔'}[r.k]||''}</td><td style="text-align:left"><b>${r.pt}</b></td></tr>`).join('')}</table></details>`}).join('')||'<p>لسه مفيش طلاب.</p>'}`;
+document.getElementById('bk').onclick=()=>{filter='all';render()};
+document.getElementById('csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+const lines=[['المدرسة','الطالب','الإيميل','رقم ولي الأمر','الحالة','الوحدات','النقاط','آخر نشاط'].map(q).join(',')];
+list.forEach(gp=>gp.rs.forEach(r=>{const b=BOARD[r.u.id]||{};lines.push([gp.name,r.u.student,r.u.email,r.u.phone,LBL[r.k]||r.k,uTxt(r.u),r.pt,b.updatedAt?b.updatedAt.toDate().toLocaleDateString('ar-EG'):''].map(q).join(','))}));
+const bl=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='rehla-schools-'+new Date().toISOString().slice(0,10)+'.csv';a.click()}}
+
+function render(){
+if(filter==='schools')return schools();
+const c=k=>users.filter(u=>state(u)===k).length;
+const list=users.filter(u=>(filter==='all'||state(u)===filter)&&(!q||[u.student,u.school,u.email,u.phone].join(' ').toLowerCase().includes(q)));
+app.innerHTML=`<header><h1>لوحة الأدمن 🔐</h1><button class="btn o" id="lo">خروج</button></header>
+<div class="stats"><div class="stat"><b>${c('pending')}</b>مستنيين</div><div class="stat"><b>${c('active')}</b>مفعّلين</div><div class="stat"><b>${users.length}</b>الكل</div></div>
+<div class="tabs">${[['pending','⏳ مستنيين'],['active','✅ مفعّلين'],['exp','⌛ خلص'],['stopped','⛔ موقوفين'],['all','الكل'],['schools','📊 المدارس والدرجات']].map(t=>`<button data-f="${t[0]}" aria-pressed="${filter===t[0]}">${t[1]}</button>`).join('')}<button id="rl" class="btn o">تحديث 🔄</button></div>
+<input type="search" id="q" placeholder="🔍 دوّر باسم الطالب أو المدرسة أو الإيميل أو الرقم" value="${esc(q)}">
+${list.length?list.map(u=>{const k=state(u),wa=String(u.phone||'').replace(/[^0-9]/g,'').replace(/^0/,'20');return `<div class="card u" data-id="${esc(u.id)}">
+<div><div class="nm">${esc(u.student)} <span class="tag ${k}">${LBL[k]}</span></div><div class="small">🏫 ${esc(u.school)}</div><div class="small" dir="ltr" style="text-align:right">📧 ${esc(u.email)}</div><div class="small">📱 <a href="https://wa.me/${wa}" target="_blank" rel="noopener" dir="ltr">${esc(u.phone)}</a> • سجّل ${fmtD(u.createdAt)}</div><div class="small">📅 الاشتراك لحد: ${fmtD(u.until)} • الأجهزة: ${(u.devices||[]).length}/2</div><div class="small">📚 الوحدات: <b>${uTxt(u)}</b></div></div>
+<div class="acts"><div class="uchk" role="group" aria-label="الوحدات">${UN.map(x=>`<label><input type="checkbox" value="${x[0]}"${hasU(u,x[0])?' checked':''}> ${x[1]}</label>`).join('')}</div><input type="date" class="dt" value="${u.until?u.until.toDate().toISOString().slice(0,10):(CFG.defaultUntil||'')}" aria-label="لحد إمتى"><button class="btn g" data-a="on">${k==='active'?'تحديث المدة':'تفعيل ✅'}</button>${k==='active'?'<button class="btn r" data-a="off">إيقاف ⛔</button>':''}<button class="btn o" data-a="dev">مسح الأجهزة 📱</button><button class="btn o" data-a="del">حذف 🗑️</button></div></div>`}).join(''):'<div class="card small">مفيش حد هنا.</div>'}
+<div class="card"><h2 style="font-size:24px">📦 رفع المحتوى</h2><p class="small">اختار ملف <b>rehla-content.json</b> من على جهازك وارفعه مرة واحدة – بيرفع الوحدات الأربعة والدرس المجاني مع بعض. (ماتحطهمش أبداً على GitHub.)</p><input type="file" id="cf" accept=".json,application/json"><button class="btn y" id="cu" style="margin-top:10px">رفع ⬆️</button><p class="msg" id="cm"></p></div>`;
+document.getElementById('lo').onclick=()=>signOut(auth).then(()=>location.reload());
+document.getElementById('rl').onclick=load;
+app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+const qi=document.getElementById('q');qi.oninput=()=>{q=qi.value.trim().toLowerCase();const p=qi.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)};
+app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.closest('[data-id]'),b.dataset.a));
+document.getElementById('cu').onclick=upload}
+
+async function act(card,a){const id=card.dataset.id,u=users.find(x=>x.id===id),ref=doc(db,'users',id);
+card.querySelectorAll('button').forEach(b=>b.disabled=true);
+try{
+if(a==='on'){const d=card.querySelector('.dt').value;if(!d){alertBox(card,'اختار تاريخ');return}
+let units=[...card.querySelectorAll('.uchk input:checked')].map(x=>x.value);if(units.includes('all'))units=['all'];if(!units.length){alertBox(card,'اختار وحدة واحدة على الأقل (أو الترم كله)');return}
+const until=Timestamp.fromDate(new Date(d+'T23:59:59'));await updateDoc(ref,{status:'active',until,units});Object.assign(u,{status:'active',until,units})}
+if(a==='off'){await updateDoc(ref,{status:'stopped'});u.status='stopped'}
+if(a==='dev'){await updateDoc(ref,{devices:[]});u.devices=[]}
+if(a==='del'){if(card.dataset.sure!=='1'){card.dataset.sure='1';card.querySelectorAll('button').forEach(b=>b.disabled=false);card.querySelector('[data-a=del]').textContent='متأكد؟ دوس تاني';return}
+await deleteDoc(ref);users=users.filter(x=>x.id!==id)}
+render()}catch(e){alertBox(card,'حصلت مشكلة: '+(e.code||e.message))}}
+const UN=[['u1','الأولى'],['u2','التانية'],['u3','التالتة'],['u4','الرابعة'],['all','🌟 الترم كله']];
+function hasU(u,k){return Array.isArray(u.units)?u.units.includes(k):(u.status==='active'&&k==='all')}
+function uTxt(u){if(!Array.isArray(u.units)||!u.units.length)return u.status==='active'?'الترم كله (اشتراك قديم)':'—';return u.units.includes('all')?'🌟 الترم كله':u.units.map(k=>(UN.find(x=>x[0]===k)||[0,k])[1]).join(' + ')}
+function alertBox(card,t){card.querySelectorAll('button').forEach(b=>b.disabled=false);let m=card.querySelector('.msg');if(!m){m=document.createElement('p');m.className='msg';card.appendChild(m)}m.style.color='var(--bad)';m.textContent=t}
+
+async function upload(){const f=document.getElementById('cf').files[0],m=document.getElementById('cm');
+if(!f){m.textContent='اختار الملف الأول';return}
+const txt=await f.text();let d;try{d=JSON.parse(txt)}catch(e){m.textContent='الملف ده مش JSON سليم';return}
+const docs=d.docs&&typeof d.docs==='object'?d.docs:(Array.isArray(d.S)?{[d.preview===true?'preview':(d.unit||CFG.contentId||'g7-t1')]:d}:null);
+if(!docs){m.textContent='ده مش ملف المحتوى الصح';return}
+m.style.color='';m.textContent='جاري الرفع…';const done=[];
+try{for(const [id,v] of Object.entries(docs)){const j=JSON.stringify(v);if(j.length>950000)throw new Error(id+' كبير أوي');
+await setDoc(doc(db,'content',id),{json:j,updatedAt:serverTimestamp()});done.push(`${id} (${(v.S||[]).length} درس • ${(v.W||[]).length} عنصر)`);m.textContent='جاري الرفع… '+done.length+'/'+Object.keys(docs).length}
+const im=d.imgs&&typeof d.imgs==='object'?Object.entries(d.imgs):[];let ic=0;
+for(const [n,u] of im){if(u.length>950000)throw new Error('صورة '+n+' كبيرة');await setDoc(doc(db,'img',n),{d:u});ic++;if(ic%5===0)m.textContent='جاري رفع الخرايط… '+ic+'/'+im.length}
+m.style.color='var(--ok)';m.textContent='✅ اترفع: '+done.join(' – ')+(im.length?` • و${ic} خريطة/صورة 🗺️`:'')}
+catch(e){m.style.color='var(--bad)';m.textContent='مارفعش: '+(e.code||e.message)+(done.length?' (اللي اترفع: '+done.join(' – ')+')':'')}}
+
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+onAuthStateChanged(auth,async u=>{if(!u)return login();
+if(await sha((u.email||'').toLowerCase())!==CFG.adminHash)return signOut(auth).then(()=>login('الإيميل ده مش أدمن.'));
+load()});
+}
+</script>
+</body>
+</html>
