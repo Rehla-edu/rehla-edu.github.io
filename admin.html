@@ -113,7 +113,7 @@ const until=Timestamp.fromDate(new Date(d+'T23:59:59'));await updateDoc(ref,{sta
 if(a==='off'){await updateDoc(ref,{status:'stopped'});u.status='stopped'}
 if(a==='dev'){await updateDoc(ref,{devices:[]});u.devices=[]}
 if(a==='del'){if(card.dataset.sure!=='1'){card.dataset.sure='1';card.querySelectorAll('button').forEach(b=>b.disabled=false);card.querySelector('[data-a=del]').textContent='متأكد؟ دوس تاني';return}
-await deleteDoc(ref);users=users.filter(x=>x.id!==id)}
+await deleteDoc(ref);try{await deleteDoc(doc(db,'board',id))}catch(e){}users=users.filter(x=>x.id!==id)}
 render()}catch(e){alertBox(card,'حصلت مشكلة: '+(e.code||e.message))}}
 const UN=[['u1','الأولى'],['u2','التانية'],['u3','التالتة'],['u4','الرابعة'],['all','🌟 الترم كله']];
 function hasU(u,k){return Array.isArray(u.units)?u.units.includes(k):(u.status==='active'&&k==='all')}

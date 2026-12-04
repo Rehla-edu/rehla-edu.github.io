@@ -187,7 +187,7 @@ const uHasVid=u=>u.ls.some(l=>vidOf(l[0]));
 const uDesc=u=>`${u.ls.map(l=>l[2]).join(' • ')}<br>كل درس: ${uHasVid(u)?'🎬 فيديو شرح + ':''}📖 شرح مبسّط + 🎮 ألعاب + ✅ اختبار سريع + ✔️✖️ صح وغلط + 📒 أسئلة الكراسة`;
 const devN=()=>(window.APP_CONFIG||{}).maxDevices||2;
 const devTxt=()=>devN()===1?'جهاز واحد بس':devN()===2?'جهازين بس':devN()+' أجهزة بالكتير';
-const termsTxt=()=>`<div class="def" style="margin-top:12px">📌 <b>مهم قبل الدفع:</b><br>• الاشتراك ساري لحد <b>نهاية الترم الأول</b> وبعدها بيخلص.<br>• كل اشتراك <b>لطالب واحد</b> وبيشتغل على <b>${devTxt()}</b> – مينفعش يتشارك.<br>• لو غيّرت الموبايل، كلّمنا على واتساب ونقلك الحساب.</div>`;
+const termsTxt=()=>`<div class="def" style="margin-top:12px">📌 <b>مهم قبل الدفع:</b><br>• الاشتراك ساري لحد <b>نهاية الترم الأول</b> وبعدها بيخلص.<br>• كل اشتراك <b>لطالب واحد</b> وبيشتغل على <b>${devTxt()}</b> – مينفعش يتشارك.<br>• لو غيّرت الموبايل، كلّمنا على واتساب ونقلك الحساب.<br>• 💸 <b>استرجاع كامل خلال 3 أيام</b> من التفعيل لو الموقع مش مناسب.<br>• <button type="button" class="lnk" id="lgl" style="background:none;border:0;padding:0;color:#23409a;text-decoration:underline;font:inherit;cursor:pointer">اقرا الشروط وسياسة الخصوصية كاملة</button></div>`;
 const K='rehla-g7-v1';
 let st={name:'',gen:'m',stars:{},wb:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
@@ -301,6 +301,24 @@ ${weak.length?`<div class="def" style="margin-top:12px;text-align:start">📌 ${
 document.getElementById('ag').onclick=()=>exam(scope);document.getElementById('hm').onclick=home;syncBoard()};
 r()}
 const confirmBack=()=>confirm('متأكد إنك عايز تخرج من الامتحان؟');
+
+/* ---- terms & privacy ---- */
+function legal(back){
+const H=(t,b)=>`<h3 style="font-size:21px;margin:18px 0 6px">${t}</h3><div style="line-height:1.9">${b}</div>`;
+show(`<div class="band" style="background:#34495e"><button class="back" id="bk">→ رجوع</button><h2 style="margin-top:12px">📄 الشروط وسياسة الخصوصية</h2><div>آخر تحديث: ديسمبر 2026</div></div><div class="panel" style="font-size:16px">
+${H('مين إحنا؟','«رحلة عبر الزمن» موقع مذاكرة للدراسات الاجتماعية للصف الأول الإعدادي (الترم الأول). للتواصل والدعم وطلبات الخصوصية: واتساب من الزرار الأخضر تحت.')}
+${H('🔒 البيانات اللي بنجمعها','• إيميل جوجل اللي بتدخل بيه.<br>• اسم الطالب واسم المدرسة.<br>• رقم واتساب ولي الأمر (للتفعيل والدعم بس).<br>• تقدّم الطالب ونقطه في الموقع.<br>• علامة بسيطة للجهاز علشان حد الأجهزة.<br>مش بنجمع صور ولا موقع ولا أي بيانات تانية، ومفيش إعلانات ولا تتبّع.')}
+${H('ليه بنجمعها؟','علشان نفعّل الاشتراك، نحفظ تقدّم الطالب، نطبّق حد الأجهزة، ونرد على الدعم. <b>مش بنبيع ولا بنشارك البيانات مع أي حد</b>، والنقط مش بتظهر لأي طالب تاني.')}
+${H('👨‍👩‍👧 موافقة ولي الأمر','الموقع معمول لطلبة أقل من 15 سنة، فالتسجيل لازم يكون <b>بموافقة ولي الأمر</b>. ولي الأمر بيأكد موافقته وقت التسجيل.')}
+${H('فين بتتخزن؟','البيانات متخزنة بأمان على خدمة Google Firebase. التقدّم كمان بيتحفظ على جهاز الطالب نفسه.')}
+${H('حقوقك','تقدر في أي وقت تطلب: تشوف بياناتك، تعدّلها، أو <b>تمسحها نهائياً</b> – ابعتلنا على واتساب ونمسحها خلال 7 أيام.')}
+${H('📌 شروط الاشتراك','• الاشتراك ساري لحد <b>نهاية الترم الأول</b> وبعدها بيخلص.<br>• كل اشتراك <b>لطالب واحد</b> ويشتغل على <b>'+devTxt()+'</b>.<br>• المحتوى للاستخدام الشخصي بس: ممنوع مشاركة الحساب أو تسجيل/نشر الفيديوهات والأسئلة.<br>• لو الحساب اتشارك، من حقنا نوقفه.<br>• الموقع وسيلة مساعدة للمذاكرة ومش بديل عن كتاب الوزارة والمدرسة.')}
+${H('💸 الاسترجاع','لو الموقع مش مناسب ليك، تقدر تسترجع فلوسك <b>كاملة خلال 3 أيام من التفعيل</b> – ابعتلنا على واتساب. ولو حصلت مشكلة تقنية منعتك تستخدم الموقع ومقدرناش نحلها، بنرجّع الفلوس في أي وقت.')}
+${H('المحتوى','الشرح والفيديوهات والصور والخرائط معمولة مخصوص للموقع، والأسئلة للتدريب على موضوعات المنهج المقرر. الموقع مستقل ومش تابع لأي مدرسة أو جهة رسمية.')}
+${CFG.whatsappLink?`<a class="btn wide" style="background:#1f9d55;box-shadow:0 4px 0 #11663a;margin-top:20px;display:block;text-align:center;text-decoration:none;color:#fff" href="${CFG.whatsappLink}" target="_blank" rel="noopener">💬 كلّمنا على واتساب</a>`:''}<button class="btn wide" id="bk2" style="margin-top:12px">→ رجوع</button></div>`,'legal');
+const b=()=>back?back():home();document.getElementById('bk').onclick=b;document.getElementById('bk2').onclick=b}
+const legalLink=()=>`<p class="small" style="text-align:center;margin-top:14px"><button class="lnk" id="lgl" style="background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer">📄 الشروط وسياسة الخصوصية</button></p>`;
+const bindLegal=back=>{const l=document.getElementById('lgl');if(l)l.onclick=()=>legal(back)};
 /* lenient Arabic answer check */
 const AR=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^ء-ي0-9\s]/g,' ');
 const STOP=new Set('في من علي الي عن مع لم لن ان او ثم كل بين حتي بعد قبل التي الذي لان بسبب ذلك هذا هذه كان كانت انه مثل عند'.split(' '));
@@ -342,12 +360,11 @@ ${lockedU.length?`<div class="promo"><b>${PREVIEW?'🎁 نسخة تجريبية:
 <details class="panel"><summary>🗓️ إزاي ${g('تذاكر','تذاكري')} بالرحلة دي؟</summary><ol style="margin:6px 0 0;padding-inline-start:20px"><li>اختار <b>الوحدة</b> وبعدين <b>الدرس</b>: درس واحد كل قعدة (<b>20 دقيقة</b> وبعدها <b>5 دقايق</b> راحة).</li><li>الترتيب: <b>📖 اقرا</b> ← <b>🎮 العب</b> ← <b>✅ اختبر</b> (الاختبار السريع وبعده <b>أسئلة الكراسة</b> كلها).</li><li>في أسئلة الكراسة <b>اكتب إجابتك</b> في كلمتين تلاتة، والتطبيق هيقولك صح ولا لأ ويوريك الإجابة النموذجية – وأسئلة الخرايط فيها <b>الخريطة</b> 🗺️.</li><li>قبل الامتحان: <b>⚡ مراجعة ليلة الامتحان</b> جوه كل وحدة.</li><li>في الآخر خلّي ماما تسألك من <b>«ماما تسأل»</b> 👩‍🏫.</li></ol></details>
 <h3 class="qhead disp" style="margin-top:18px">📚 الوحدات</h3>
 ${UNITS.map((u,k)=>{const op=isOpen(u),pr=uProg(u),pv=!op&&uS(u).length;return `<button class="unit${op?'':' locked'}" data-u="${k}" style="background:linear-gradient(135deg,${u.c},${u.c}cc)"><span class="em" aria-hidden="true">${u.e}</span><div class="small">${u.n}</div><h3>${u.t}</h3><span class="tag">${op?`${u.ls.length} دروس • ⭐ ${pr.t}/${pr.T}`:pv?'🎁 درس مجاني + 🔒 الباقي':'🔒 '+egp(PR.unit)}</span>${op?`<div class="ubar"><i style="width:${pr.pct}%"></i></div>`:''}</button>`}).join('')}
-<button class="btn wide" id="exm" style="margin-top:14px;background:#5b2a86;box-shadow:0 4px 0 #3a1a57">📝 امتحان تجريبي (زي امتحان المدرسة)</button><div class="row"><button class="btn wide" id="mm">👩‍🏫 ماما تسأل</button><button class="btn gold wide" id="ct">🏆 الشهادة</button></div>
-<p class="small" style="text-align:center;margin-top:24px">رحلة عبر الزمن 💛 – الدراسات الاجتماعية، الصف الأول الإعدادي، الترم الأول 2026/2027</p>`,'home');
+<button class="btn wide" id="exm" style="margin-top:14px;background:#5b2a86;box-shadow:0 4px 0 #3a1a57">📝 امتحان تجريبي (زي امتحان المدرسة)</button><button class="btn gold wide" id="ct" style="margin-top:12px">🏆 الشهادة</button>
+<p class="small" style="text-align:center;margin-top:24px">رحلة عبر الزمن 💛 – الدراسات الاجتماعية، الصف الأول الإعدادي، الترم الأول 2026/2027</p>${legalLink()}`,'home');bindLegal();
 app.querySelectorAll('.unit').forEach(b=>b.onclick=()=>unitScreen(+b.dataset.u));
 const ub=document.getElementById('unl');if(ub)ub.onclick=()=>unlock();syncBoard();
 document.getElementById('ed').onclick=start;document.getElementById('lo2').onclick=()=>signOut(auth).then(()=>location.reload());
-document.getElementById('mm').onclick=()=>S.length&&mom(0);
 document.getElementById('ct').onclick=()=>PREVIEW?unlock():cert();
 document.getElementById('exm').onclick=()=>S.length?examPick():unlock();
 }
@@ -356,12 +373,11 @@ const u=UNITS[k],op=isOpen(u),pr=uProg(u);
 show(`<div class="band" style="background:${u.c}"><button class="back" id="bk">→ الوحدات</button><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px"><div><div class="small" style="color:#fff;opacity:.85">${u.n}</div><h2>${u.t}</h2>${op?`<div>⭐ ${pr.t}/${pr.T} • 📒 ${pr.wd}/${pr.ws}</div>`:''}</div><div style="font-size:54px" aria-hidden="true">${u.e}</div></div></div>
 ${op?'':`<div class="promo"><b>🔒 ${u.n} مقفولة</b><br>افتحها بـ <b>${egp(PR.unit)}</b>، أو أي 3 وحدات بـ <b>${egp(PR.three)}</b>، أو الترم كله بـ <b>${egp(PR.all)}</b>.<div class="small" style="margin-top:6px">${uDesc(u)}</div><button class="btn gold wide" id="unl">🔓 افتح ${u.n}</button></div>`}
 <div class="map">${u.ls.map((l,j)=>{const i=S.findIndex(s=>s.id===l[0]),s=S[i];return s?`<button class="stn" data-i="${i}"><span class="dot" style="background:${s.c}">${j+1}</span><span class="em" aria-hidden="true">${s.e}</span><h3>${s.n}</h3><div class="small">${s.sub}</div><div class="stars" aria-label="${st.stars[s.id]||0} من 3 نجوم">${starStr(st.stars[s.id]||0)}</div></button>`:`<button class="stn locked" data-l="1"><span class="dot" style="background:${u.c}">${j+1}</span><span class="em" aria-hidden="true">${l[1]}</span><h3>${l[2]}</h3><div class="small">اشترك علشان تفتحه</div></button>`}).join('')}</div>
-${op?`<button class="btn wide" id="ng" style="background:#c0392b;box-shadow:0 4px 0 #7d241b">⚡ مراجعة ليلة الامتحان</button><button class="btn wide" id="exu" style="margin-top:10px;background:#5b2a86;box-shadow:0 4px 0 #3a1a57">📝 امتحان تجريبي على الوحدة</button><div class="row"><button class="btn wide" id="mm">👩‍🏫 ماما تسأل</button><button class="btn ghost wide" id="bk3">→ الوحدات</button></div>`:''}
+${op?`<button class="btn wide" id="ng" style="background:#c0392b;box-shadow:0 4px 0 #7d241b">⚡ مراجعة ليلة الامتحان</button><button class="btn wide" id="exu" style="margin-top:10px;background:#5b2a86;box-shadow:0 4px 0 #3a1a57">📝 امتحان تجريبي على الوحدة</button><button class="btn ghost wide" id="bk3" style="margin-top:10px">→ الوحدات</button>`:''}
 ${u.id==='u2'&&op?`<div class="panel"><h3 style="font-size:22px">⏳ خريطة الزمن (الأسرات)</h3><div class="tl">${[['العصر العتيق','1 – 2','#7a5a2a'],['الدولة القديمة','3 – 6','#9a5d0a'],['الاضمحلال الأول','7 – 10','#6b6b6b'],['الدولة الوسطى','11 – 12','#157272'],['الاضمحلال التاني','13 – 17','#6b6b6b'],['الدولة الحديثة','18 – 20','#23409a']].map(r=>`<div style="background:${r[2]}">${r[0]}<span>أسرات ${r[1]}</span></div>`).join('')}</div><p class="small" style="margin:10px 0 0">💡 قوية ← ضعيفة ← قوية ← ضعيفة ← قوية: كل دولة قوية بعدها «اضمحلال» (ضعف) إلا الأخيرة.</p></div>`:''}`,u.id);
 document.getElementById('bk').onclick=home;const b3=document.getElementById('bk3');if(b3)b3.onclick=home;
 app.querySelectorAll('.stn').forEach(b=>b.onclick=()=>b.dataset.l?unlock(u.id):station(+b.dataset.i,'read'));
 const ub=document.getElementById('unl');if(ub)ub.onclick=()=>unlock(u.id);
-const mm=document.getElementById('mm');if(mm)mm.onclick=()=>mom(uS(u)[0][1]);
 const ng=document.getElementById('ng');if(ng)ng.onclick=()=>night(k);
 const eu=document.getElementById('exu');if(eu)eu.onclick=()=>exam(u.id);
 }
@@ -449,9 +465,13 @@ body.querySelectorAll('.setb').forEach(b=>b.onclick=()=>station(i,'set'+b.datase
 document.getElementById('nx').onclick=()=>{const nx=nextIn(i);nx!=null?station(nx,'read'):nextLocked(i)?unlock((unitOf(s.id)||{}).id):goUnit(s.id)};
 }
 
-const IMC={};
+const IMC={},SPC={};
+const spLoad=u=>SPC[u]||(SPC[u]=new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=u}));
+async function spCut(v){if(!v||!String(v).startsWith('sp:'))return v;const [u,r]=v.slice(3).split('#'),[x,y,w,h]=r.split(',').map(Number);
+const i=await spLoad(u),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(i,x,y,w,h,0,0,w,h);
+return await new Promise(ok=>c.toBlob(b=>ok(b?URL.createObjectURL(b):''),'image/jpeg',0.9))}
 async function loadImgs(root){for(const im of root.querySelectorAll('img[data-img]:not([src])')){const n=im.dataset.img;
-if(!IMC[n])IMC[n]=getDoc(doc(db,'img',n)).then(d=>d.exists()?d.data().d:'').catch(()=>'');
+if(!IMC[n])IMC[n]=getDoc(doc(db,'img',n)).then(d=>d.exists()?spCut(d.data().d):'').catch(()=>'');
 const u=await IMC[n];if(u)im.src=u;else{im.alt='⚠️ الصورة مش متاحة دلوقتي – جرّب تاني';im.style.minHeight='60px'}}}
 function zoomify(root){loadImgs(root);root.querySelectorAll('img.qimg:not([data-z])').forEach(im=>{im.dataset.z=1;im.onclick=()=>{const z=document.createElement('div');z.className='zoom';z.setAttribute('role','dialog');z.innerHTML=`<img src="${im.src}" alt="${im.alt}">`;z.onclick=()=>z.remove();document.body.appendChild(z)}})}
 function runSet(i,body,tab){
@@ -468,7 +488,7 @@ const r=()=>{if(k>=its.length)return end();const q=its[k];res.length=k;
 let h=`<section class="card"><div class="small">${set.t} • سؤال ${k+1} من ${its.length}</div><div class="bar"><i style="width:${k/its.length*100}%"></i></div>${q.ctx?`<div class="ctx">${q.ctx}</div>`:''}${q.img?`<img class="qimg" data-img="${q.img}" alt="الخريطة أو الصورة الخاصة بالسؤال">${q.sn?`<div class="fixn">📝 ${q.sn}</div>`:''}`:''}<p class="q">${q.q}</p>`;
 if(q.k==='mc'){const o=shuf(q.o.map((t,j)=>[t,j===q.a]));h+=`<div class="opts">${o.map((x,j)=>`<button class="opt" data-j="${j}" data-ok="${x[1]?1:0}">${x[0]}</button>`).join('')}</div>`}
 else if(q.k==='tf')h+=`<div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" data-v="1" style="background:#1d8a4a;box-shadow:0 4px 0 #0f5a2e">✅ صواب</button><button class="btn" data-v="0" style="background:#c0392b;box-shadow:0 4px 0 #7d241b">❌ خطأ</button></div>`;
-else h+=`<label class="small" for="ta">${q.k==='tbl'?'اكتب المقارنة باختصار (أو قولها لماما):':'اكتب إجابتك في كلمتين تلاتة:'}</label><textarea id="ta" placeholder="✍️ اكتب هنا…"></textarea><div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" id="ck">${q.k==='tbl'?'وريني الجدول 👀':'تحقق ✔️'}</button><button class="btn ghost" id="dk">مش عارف 🤷</button></div>`;
+else h+=`<label class="small" for="ta">${q.k==='tbl'?'اكتب المقارنة باختصار:':'اكتب إجابتك في كلمتين تلاتة:'}</label><textarea id="ta" placeholder="✍️ اكتب هنا…"></textarea><div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" id="ck">${q.k==='tbl'?'وريني الجدول 👀':'تحقق ✔️'}</button><button class="btn ghost" id="dk">مش عارف 🤷</button></div>`;
 body.innerHTML=h+`<div class="msg" aria-live="polite"></div>${k>0?'<button class="btn ghost wide" id="pv" style="margin-top:10px">→ ارجع للسؤال اللي قبله</button>':''}</section>`;zoomify(body);const pv=document.getElementById('pv');if(pv)pv.onclick=()=>{k--;r()};
 if(q.k==='mc')body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.ok==='1';body.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('right')});if(!ok)b.classList.add('wrong');after(q,ok,'')});
 else if(q.k==='tf')body.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{body.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);after(q,(b.dataset.v==='1')===q.ok,model(q.a))});
@@ -535,8 +555,8 @@ const gate=h=>{app.innerHTML=`<div class="hero">${HERO}<h1>رحلة عبر ال�
 const out=()=>signOut(auth).then(()=>location.reload());
 const bindOut=()=>{const b=document.getElementById('lo');if(b)b.onclick=out};
 function loginScreen(msg){
-gate(`<div class="panel"><p style="margin:0 0 12px">أهلاً 👋 دي <b>رحلة عبر الزمن</b>: مراجعة الدراسات للصف الأول الإعدادي على شكل لعبة – شرح بالبلدي، ألعاب، اختبارات، وكل أسئلة الكراسة بإجاباتها النموذجية.</p><button class="btn gold wide" id="lg">الدخول بحساب Google</button>${msg?`<p class="msg bad">${msg}</p>`:''}<p class="small" style="margin-top:12px">💡 لو الزرار ماشتغلش، افتح اللينك من Chrome أو Safari مش من جوه تطبيق تاني.</p></div>`);
-document.getElementById('lg').onclick=doLogin}
+gate(`<div class="panel"><p style="margin:0 0 12px">أهلاً 👋 دي <b>رحلة عبر الزمن</b>: مراجعة الدراسات للصف الأول الإعدادي على شكل لعبة – شرح بالبلدي، ألعاب، اختبارات، وكل أسئلة الكراسة بإجاباتها النموذجية.</p><button class="btn gold wide" id="lg">الدخول بحساب Google</button>${msg?`<p class="msg bad">${msg}</p>`:''}<p class="small" style="margin-top:12px">💡 لو الزرار ماشتغلش، افتح اللينك من Chrome أو Safari مش من جوه تطبيق تاني.</p>${legalLink()}</div>`);
+document.getElementById('lg').onclick=doLogin;bindLegal(()=>loginScreen(msg))}
 async function doLogin(){const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
 try{await signInWithPopup(auth,p)}catch(e){const c=e&&e.code||'';
 if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return signInWithRedirect(auth,p);
@@ -546,13 +566,14 @@ gate(`<div class="panel"><h2 style="font-size:28px">خطوة واحدة بس �
 <label class="l" for="rs">اسم الطالب</label><input type="text" id="rs" maxlength="30" autocomplete="off">
 <label class="l" for="rc" style="margin-top:12px">المدرسة</label><input type="text" id="rc" maxlength="40" autocomplete="off">
 <label class="l" for="rp" style="margin-top:12px">رقم واتساب ولي الأمر</label><input type="text" id="rp" maxlength="15" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
+<label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:16px;line-height:1.7;cursor:pointer"><input type="checkbox" id="rk" style="width:24px;height:24px;flex:none;margin-top:4px"><span>أنا <b>ولي أمر الطالب</b> (أو الطالب بموافقة ولي أمره)، وموافق على <button type="button" class="lnk" id="lgl" style="background:none;border:0;padding:0;color:#23409a;text-decoration:underline;font:inherit;cursor:pointer">الشروط وسياسة الخصوصية</button>.</span></label>
 <button class="btn gold wide" id="rg" style="margin-top:16px">تسجيل</button><p class="msg bad" id="re"></p><button class="btn ghost wide" id="lo">خروج</button></div>`);
-bindOut();
+bindOut();bindLegal(()=>regScreen(u));
 document.getElementById('rg').onclick=async()=>{const v=id=>document.getElementById(id).value.trim(),er=document.getElementById('re');
 const student=v('rs'),school=v('rc'),phone=v('rp').replace(/[^0-9+]/g,'');
-if(student.length<2)return er.textContent='اكتب اسم الطالب';if(school.length<2)return er.textContent='اكتب اسم المدرسة';if(phone.length<10)return er.textContent='اكتب رقم واتساب صحيح';
+if(student.length<2)return er.textContent='اكتب اسم الطالب';if(school.length<2)return er.textContent='اكتب اسم المدرسة';if(phone.length<10)return er.textContent='اكتب رقم واتساب صحيح';if(!document.getElementById('rk').checked)return er.textContent='لازم موافقة ولي الأمر على الشروط وسياسة الخصوصية';
 document.getElementById('rg').disabled=true;
-try{await setDoc(doc(db,'users',u.uid),{email:u.email,student,school,phone,status:'pending',devices:[],createdAt:serverTimestamp()});route(u)}
+try{const base={email:u.email,student,school,phone,status:'pending',devices:[],createdAt:serverTimestamp()};try{await setDoc(doc(db,'users',u.uid),{...base,consent:true})}catch(e1){if(String(e1&&e1.code).includes('permission'))await setDoc(doc(db,'users',u.uid),base);else throw e1}route(u)}
 catch(e){document.getElementById('rg').disabled=false;er.textContent='حصلت مشكلة، جرّب تاني.'}}}
 function payScreen(u,p,title,pre){
 const WL=String(CFG.whatsappLink||'').trim(),lk=UNITS.filter(x=>!isOpen(x)),own=UNITS.length-lk.length;
@@ -583,6 +604,7 @@ ${termsTxt()}
 bindOut();document.getElementById('rf').onclick=()=>route(u);const bkp=document.getElementById('bkp');if(bkp)bkp.onclick=home;
 document.querySelectorAll('.pk[data-p]').forEach(b=>b.onclick=()=>{if(ALL)return;const id=b.dataset.p;sel.has(id)?sel.delete(id):sel.add(id);if(lk.length>1&&sel.size===lk.length)ALL=true;draw()});
 const ab=document.getElementById('pall');if(ab)ab.onclick=()=>{if(!ALL&&sel.size)return;ALL=!ALL;sel.clear();if(ALL)lk.forEach(x=>sel.add(x.id));draw()};
+bindLegal(()=>payScreen(u,p,title,pre));
 draw();
 const w2=document.getElementById('wa');if(w2)w2.addEventListener('click',()=>{try{navigator.clipboard.writeText(w2.dataset.msg||'')}catch(e){}});}
 function blockScreen(u){
