@@ -10,6 +10,13 @@
 <meta property="og:description" content="فيديوهات وألعاب وأسئلة الكراسة لكل درس. جرّب أول درس مجاناً.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rehla-edu.github.io/">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/83852cdf-6017-4f38-a515-dff98e63ab47.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="رحلة عبر الزمن – دراسات أولى إعدادي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/83852cdf-6017-4f38-a515-dff98e63ab47.jpg">
+<link rel="preload" as="image" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/ddfdaf56-2a3b-4b5a-93f1-3334cdd936a6.webp">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +44,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}
 .btn.wide{width:100%}
 .hero{margin:0 -14px;position:relative}
-.hero svg{display:block;width:100%;height:auto}
+.hero svg,.hero img{display:block;width:100%;height:auto}.hero img{aspect-ratio:1200/679;object-fit:cover;background:#3b5f9a}.hero:after{content:'';position:absolute;inset:0 0 auto;height:45%;background:linear-gradient(rgba(10,20,60,.55),transparent);pointer-events:none}.hero h1{z-index:1}.cimg{aspect-ratio:16/9;border-radius:14px;background-size:100% auto;background-repeat:no-repeat;background-color:#e9e2d0;margin:4px 0 10px}
 .hero h1{position:absolute;top:14px;inset-inline:0;text-align:center;color:#fff;font-size:clamp(34px,8vw,52px);text-shadow:0 3px 0 rgba(0,0,0,.25)}
 .panel{background:var(--card);border-radius:22px;padding:20px;margin-top:16px;box-shadow:0 2px 0 var(--line)}
 label.l{display:block;font-weight:700;margin-bottom:6px}
@@ -232,6 +239,68 @@ else it.push({k:'w',q:d.x,a:d.a,...ex(d)});
 const allSets=()=>Object.values(SETS).flat();
 const wbDone=()=>allSets().filter(x=>st.wb[x.id]!=null).length;
 
+
+/* ---- mock exam (school format) ---- */
+function examPick(){const op=UNITS.filter(u=>uS(u).length);
+show(`<div class="band" style="background:#5b2a86"><button class="back" id="bk">→ الرئيسية</button><h2 style="margin-top:12px">📝 امتحان تجريبي</h2><div>نفس شكل امتحان المدرسة: ٤ أسئلة بأجزاء (أ) و(ب)</div></div>
+<div class="panel"><p style="margin:0">${g('اختار','اختاري')} الامتحان يكون على إيه:</p>
+${op.length>1?`<button class="btn gold wide" data-x="all" style="margin-top:12px">🌟 كل اللي ${g('مذاكره','مذاكراه')} (${op.map(u=>u.n.replace('الوحدة ','')).join(' + ')})</button>`:''}
+${op.map(u=>`<button class="btn wide" data-x="${u.id}" style="margin-top:10px;background:${u.c};box-shadow:0 4px 0 #0003">${u.e} ${u.n}${PREVIEW?' (الدرس المجاني)':''}</button>`).join('')}
+<p class="small" style="margin:14px 0 0">💡 حوالي ٢٥ سؤال • خُد وقتك ${g('واكتب','واكتبي')} الإجابة كأنك في اللجنة. كل مرة الأسئلة بتتغير.</p></div>`,'mom');
+document.getElementById('bk').onclick=home;app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>exam(b.dataset.x))}
+function exam(scope){
+const US=UNITS.filter(u=>uS(u).length&&(scope==='all'||u.id===scope)),inU=id=>US.includes(unitOf(id));
+const ST=S.filter(x=>inU(x.id)),WI=Object.keys(SETS).filter(inU).flatMap(k=>SETS[k].flatMap(x=>x.it));
+const used=new Set(),take=(arr,n)=>{const o=[];for(const x of shuf(arr)){if(o.length>=n)break;const key=x.q+'|'+(x.ctx||'');if(used.has(key))continue;used.add(key);o.push(x)}return o};
+const ws=re=>WI.filter(x=>x.k==='w'&&re.test((x.ctx||'')+' '+x.q));
+const defs=ST.flatMap(x=>x.cards.flatMap(c=>c.d||[])).map(d=>({k:'w',q:'اكتب المصطلح: '+d[1],a:d[0]}));
+const mcq=[...ST.flatMap(x=>(x.mcq||[]).map(q=>({k:'mc',q:q[0],o:q[1],a:0,fix:q[2]}))),...WI.filter(x=>x.k==='mc'&&!x.ctx)];
+const tfs=[...ST.flatMap(x=>(x.tf||[]).map(q=>({k:'tf',q:q[0],ok:!!q[1],a:(q[1]?'✅ العبارة صح. ':'❌ العبارة غلط. ')+(q[2]||'')}))),...WI.filter(x=>x.k==='tf')];
+const mt=ST.filter(x=>x.match&&x.match.p).flatMap(x=>{const o=x.match.p.map(r=>r[1]);return x.match.p.map(r=>({k:'mc',ctx:'وصّل: '+x.match.q.replace(/[🔗]/g,''),q:r[0]+' ← ؟',o,a:o.indexOf(r[1])}))});
+const SEC=[
+[0,'أ','🗺️ لاحظ الخريطة واكتب مدلول الرقم',take(WI.filter(x=>x.k==='w'&&x.img&&/رقم|الخريطة|الشكل/.test(x.q)),3)],
+[0,'ب','🏷️ اكتب المصطلح',take([...defs,...ws(/المصطلح|ما المقصود|ما تشير/)],3)],
+[1,'أ','🔘 اختر الإجابة الصحيحة',take(mcq,4)],
+[1,'ب','🤔 اذكر السبب (بم تفسر)',take(ws(/بم تفسر|علل|السبب|لماذا/),3)],
+[2,'أ','✔️✖️ ضع كلمة صح أو خطأ',take(tfs,4)],
+[2,'ب','➡️ اذكر النتائج المترتبة',take(ws(/النتائج المترتبة|يترتب|ماذا يحدث|ماذا كان يحدث|ماذا حدث/),3)],
+[3,'أ','🔗 وصّل',take(mt,3)],
+[3,'ب','✍️ أكمل',take(ws(/…|\.\.\.\./),2)]].filter(x=>x[3].length);
+const ORD=['الأول','الثاني','الثالث','الرابع'],its=SEC.flatMap((x,j)=>x[3].map(q=>({...q,sec:j})));
+if(!its.length)return examPick();
+let k=0;const res=[],body=document.createElement('div');
+show(`<div class="band" style="background:#5b2a86"><button class="back" id="bk">→ خروج من الامتحان</button><h2 style="margin-top:12px">📝 امتحان تجريبي</h2><div>${US.map(u=>u.n).join(' + ')}</div></div><div id="exb"></div>`,'mom');
+document.getElementById('bk').onclick=()=>{if(k===0||k>=its.length||confirmBack())examPick()};
+const B=document.getElementById('exb');
+const model=a=>`<div class="model"><small>الإجابة النموذجية:</small>✍️ ${a}</div>`;
+const after=(q,ok,extra)=>{const m=B.querySelector('.msg');m.className='msg '+(ok?'ok':'bad');res[k]=ok;
+m.innerHTML=`${ok?praise():oops()}${extra||''}${q.fix&&q.k==='mc'?`<div style="font-weight:500;margin-top:4px">💡 ${q.fix}</div>`:q.fix?`<div class="fixn">⚠️ ${q.fix}</div>`:''}<button class="btn wide" id="nq" style="margin-top:12px">${k+1<its.length?'السؤال اللي بعده ←':'شوف النتيجة 🎉'}</button>`;
+document.getElementById('nq').onclick=()=>{k++;r()};document.getElementById('nq').focus();setTimeout(()=>zoomify(B),0)};
+const selfG=(q,html)=>{const m=B.querySelector('.msg');m.className='msg';m.innerHTML=`${html}<p style="margin:10px 0 0">إجابتك نفس المعنى؟</p><div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" id="sy" style="background:#1d8a4a;box-shadow:0 4px 0 #0f5a2e">أيوه صح ✅</button><button class="btn ghost" id="sn">لأ ❌</button></div>`;
+document.getElementById('sy').onclick=()=>after(q,true,html);document.getElementById('sn').onclick=()=>after(q,false,html)};
+const r=()=>{if(k>=its.length)return end();const q=its[k],sc=SEC[q.sec];res.length=k;
+let h=`<section class="card"><div class="small">سؤال ${k+1} من ${its.length}</div><div class="bar"><i style="width:${k/its.length*100}%"></i></div><div style="font-weight:800;color:#5b2a86;margin:6px 0">السؤال ${ORD[sc[0]]} – (${sc[1]}) ${sc[2]}</div>${q.ctx?`<div class="ctx">${q.ctx}</div>`:''}${q.img?`<img class="qimg" data-img="${q.img}" alt="الخريطة الخاصة بالسؤال">${q.sn?`<div class="fixn">📝 ${q.sn}</div>`:''}`:''}<p class="q">${q.q}</p>`;
+if(q.k==='mc'){const o=shuf(q.o.map((t,j)=>[t,j===q.a]));h+=`<div class="opts">${o.map(x=>`<button class="opt" data-ok="${x[1]?1:0}">${x[0]}</button>`).join('')}</div>`}
+else if(q.k==='tf')h+=`<div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" data-v="1" style="background:#1d8a4a;box-shadow:0 4px 0 #0f5a2e">✅ صح</button><button class="btn" data-v="0" style="background:#c0392b;box-shadow:0 4px 0 #7d241b">❌ خطأ</button></div>`;
+else h+=`<label class="small" for="ta">اكتب إجابتك:</label><textarea id="ta" placeholder="✍️ اكتب هنا…"></textarea><div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" id="ck">تحقق ✔️</button><button class="btn ghost" id="dk">مش عارف 🤷</button></div>`;
+B.innerHTML=h+`<div class="msg" aria-live="polite"></div>${k>0?'<button class="btn ghost wide" id="pv" style="margin-top:10px">→ ارجع للسؤال اللي قبله</button>':''}</section>`;zoomify(B);window.scrollTo(0,0);
+const pv=document.getElementById('pv');if(pv)pv.onclick=()=>{k--;r()};
+if(q.k==='mc')B.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.ok==='1';B.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('right')});if(!ok)b.classList.add('wrong');after(q,ok,'')});
+else if(q.k==='tf')B.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{B.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);after(q,(b.dataset.v==='1')===q.ok,model(q.a))});
+else{const ta=document.getElementById('ta'),lock=()=>{ta.readOnly=true;document.getElementById('ck').disabled=true;document.getElementById('dk').disabled=true};
+document.getElementById('dk').onclick=()=>{lock();after(q,false,model(q.a))};
+document.getElementById('ck').onclick=()=>{if(!ta.value.trim()){ta.focus();return}lock();if(judge(ta.value,q.a))after(q,true,model(q.a));else selfG(q,model(q.a))}}};
+const end=()=>{const SC=res.filter(Boolean).length,p=SC/its.length,pc=Math.round(p*100),key='ex-'+scope;
+if(!st.ex)st.ex={};if(pc>(st.ex[key]||0)){st.ex[key]=pc;save()}if(p>=.7)boom();
+const per=SEC.map((x,j)=>{const ix=its.map((q,i)=>q.sec===j?i:-1).filter(i=>i>=0),ok=ix.filter(i=>res[i]).length;return[x,ok,ix.length]});
+const weak=per.filter(x=>x[1]/x[2]<.5).map(x=>x[0][2].replace(/^\S+\s/,''));
+B.innerHTML=`<section class="card" style="text-align:center"><div class="big">${p>=.9?'🏆':p>=.75?'😎':p>=.5?'🙂':'💪'}</div><h3 style="justify-content:center;font-size:30px">${SC} من ${its.length}</h3><div style="font-weight:800;font-size:20px">النسبة: <span dir="ltr">${pc}%</span></div><p>${p>=.9?g('انت جاهز للامتحان تماماً! 🎉','انتي جاهزة للامتحان تماماً! 🎉'):p>=.75?'مستوى ممتاز، شوية مراجعة وتبقى كامل 👌':p>=.5?'كويس! ركّز على الأجزاء اللي تحت وجرّب امتحان تاني 💪':'ولا يهمك، ارجع للدروس وبعدين جرّب امتحان جديد 💪'}</p>
+<div style="text-align:start">${per.map(x=>`<div class="small" style="margin-top:8px">السؤال ${ORD[x[0][0]]} (${x[0][1]}) ${x[0][2]}: <b>${x[1]} من ${x[2]}</b></div><div class="bar"><i style="width:${x[1]/x[2]*100}%"></i></div>`).join('')}</div>
+${weak.length?`<div class="def" style="margin-top:12px;text-align:start">📌 ${g('محتاج','محتاجة')} تراجع: <b>${weak.join(' • ')}</b></div>`:''}
+<div class="row"><button class="btn gold wide" id="ag">📝 امتحان جديد</button><button class="btn ghost wide" id="hm">→ الرئيسية</button></div>${shareBtn(`${st.name||''} حلّ امتحان تجريبي في «رحلة عبر الزمن» وجاب ${SC} من ${its.length} – النسبة ${pc}% 📝`)}</section>`;
+document.getElementById('ag').onclick=()=>exam(scope);document.getElementById('hm').onclick=home;syncBoard()};
+r()}
+const confirmBack=()=>confirm('متأكد إنك عايز تخرج من الامتحان؟');
 /* lenient Arabic answer check */
 const AR=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^ء-ي0-9\s]/g,' ');
 const STOP=new Set('في من علي الي عن مع لم لن ان او ثم كل بين حتي بعد قبل التي الذي لان بسبب ذلك هذا هذه كان كانت انه مثل عند'.split(' '));
@@ -249,7 +318,7 @@ const praise=()=>shuf([g('برافو عليك! 👏','برافو عليكي! �
 const oops=()=>shuf(['ولا يهمك، المرة الجاية 💪','قريبة! بص على الإجابة الصح 👀','عادي جداً، كده بنتعلم 🌱'])[0];
 function boom(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#e8b923','#23409a','#1fa6a0','#e2574c','#2e9b4f'];for(let i=0;i<40;i++){const d=document.createElement('i');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%5];d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}}
 
-const HERO=`<svg viewBox="0 0 400 230" role="img" aria-label="أهرامات الجيزة والنيل وقت الغروب"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23409a"/><stop offset=".6" stop-color="#3b7fc0"/><stop offset="1" stop-color="#f6c66a"/></linearGradient><radialGradient id="sn"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffd24d"/><stop offset="1" stop-color="#ffd24d" stop-opacity="0"/></radialGradient><linearGradient id="nl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fa6a0"/><stop offset="1" stop-color="#11606a"/></linearGradient></defs><rect width="400" height="230" fill="url(#sk)"/><circle cx="300" cy="120" r="60" fill="url(#sn)"/><circle cx="300" cy="120" r="22" fill="#ffe27a"/><path d="M0 165 Q100 140 200 158 T400 150 V230 H0Z" fill="#e6b45e"/><polygon points="95,165 160,72 225,165" fill="#f4cf7e"/><polygon points="160,72 225,165 185,165" fill="#c98f3a"/><polygon points="205,165 255,95 305,165" fill="#f1c56e"/><polygon points="255,95 305,165 275,165" fill="#bf8533"/><polygon points="290,168 322,125 354,168" fill="#eec068"/><polygon points="322,125 354,168 336,168" fill="#b67c2e"/><path d="M0 172 Q200 160 400 176 V230 H0Z" fill="#d9a24c"/><path d="M0 192 Q100 184 200 194 T400 190 V230 H0Z" fill="url(#nl)"/><path d="M20 205 q10 -4 20 0 t20 0 M150 212 q10 -4 20 0 t20 0 M300 204 q10 -4 20 0 t20 0" stroke="#bff3ee" stroke-width="2" fill="none" opacity=".7"/><g transform="translate(70 178)"><path d="M0 18 H44 L38 26 H6Z" fill="#7a4a1e"/><path d="M22 18 V-14" stroke="#5b3514" stroke-width="2.5"/><path d="M22 -12 L4 14 H22Z" fill="#fff8e6"/></g><g transform="translate(40 120)"><path d="M10 60 Q8 30 14 0" stroke="#6b4a24" stroke-width="5" fill="none"/><path d="M14 0 q-26 -6 -34 10 M14 0 q-20 -16 -36 -8 M14 0 q24 -10 34 6 M14 0 q18 -18 34 -12 M14 0 q2 -20 -4 -26" stroke="#2e7d32" stroke-width="6" fill="none" stroke-linecap="round"/></g></svg>`;
+const HERO=`<img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/ddfdaf56-2a3b-4b5a-93f1-3334cdd936a6.webp" width="1200" height="679" alt="خريطة إفريقيا وبوصلة قدام الأهرامات والنيل والسافانا والغابات">`;
 
 function start(){
 show(`<div class="hero">${HERO}<h1>رحلة عبر الزمن</h1></div>
@@ -273,26 +342,28 @@ ${lockedU.length?`<div class="promo"><b>${PREVIEW?'🎁 نسخة تجريبية:
 <details class="panel"><summary>🗓️ إزاي ${g('تذاكر','تذاكري')} بالرحلة دي؟</summary><ol style="margin:6px 0 0;padding-inline-start:20px"><li>اختار <b>الوحدة</b> وبعدين <b>الدرس</b>: درس واحد كل قعدة (<b>20 دقيقة</b> وبعدها <b>5 دقايق</b> راحة).</li><li>الترتيب: <b>📖 اقرا</b> ← <b>🎮 العب</b> ← <b>✅ اختبر</b> (الاختبار السريع وبعده <b>أسئلة الكراسة</b> كلها).</li><li>في أسئلة الكراسة <b>اكتب إجابتك</b> في كلمتين تلاتة، والتطبيق هيقولك صح ولا لأ ويوريك الإجابة النموذجية – وأسئلة الخرايط فيها <b>الخريطة</b> 🗺️.</li><li>قبل الامتحان: <b>⚡ مراجعة ليلة الامتحان</b> جوه كل وحدة.</li><li>في الآخر خلّي ماما تسألك من <b>«ماما تسأل»</b> 👩‍🏫.</li></ol></details>
 <h3 class="qhead disp" style="margin-top:18px">📚 الوحدات</h3>
 ${UNITS.map((u,k)=>{const op=isOpen(u),pr=uProg(u),pv=!op&&uS(u).length;return `<button class="unit${op?'':' locked'}" data-u="${k}" style="background:linear-gradient(135deg,${u.c},${u.c}cc)"><span class="em" aria-hidden="true">${u.e}</span><div class="small">${u.n}</div><h3>${u.t}</h3><span class="tag">${op?`${u.ls.length} دروس • ⭐ ${pr.t}/${pr.T}`:pv?'🎁 درس مجاني + 🔒 الباقي':'🔒 '+egp(PR.unit)}</span>${op?`<div class="ubar"><i style="width:${pr.pct}%"></i></div>`:''}</button>`}).join('')}
-<div class="row"><button class="btn wide" id="mm">👩‍🏫 ماما تسأل</button><button class="btn gold wide" id="ct">🏆 الشهادة</button></div>
+<button class="btn wide" id="exm" style="margin-top:14px;background:#5b2a86;box-shadow:0 4px 0 #3a1a57">📝 امتحان تجريبي (زي امتحان المدرسة)</button><div class="row"><button class="btn wide" id="mm">👩‍🏫 ماما تسأل</button><button class="btn gold wide" id="ct">🏆 الشهادة</button></div>
 <p class="small" style="text-align:center;margin-top:24px">رحلة عبر الزمن 💛 – الدراسات الاجتماعية، الصف الأول الإعدادي، الترم الأول 2026/2027</p>`,'home');
 app.querySelectorAll('.unit').forEach(b=>b.onclick=()=>unitScreen(+b.dataset.u));
 const ub=document.getElementById('unl');if(ub)ub.onclick=()=>unlock();syncBoard();
 document.getElementById('ed').onclick=start;document.getElementById('lo2').onclick=()=>signOut(auth).then(()=>location.reload());
 document.getElementById('mm').onclick=()=>S.length&&mom(0);
 document.getElementById('ct').onclick=()=>PREVIEW?unlock():cert();
+document.getElementById('exm').onclick=()=>S.length?examPick():unlock();
 }
 function unitScreen(k){
 const u=UNITS[k],op=isOpen(u),pr=uProg(u);
 show(`<div class="band" style="background:${u.c}"><button class="back" id="bk">→ الوحدات</button><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px"><div><div class="small" style="color:#fff;opacity:.85">${u.n}</div><h2>${u.t}</h2>${op?`<div>⭐ ${pr.t}/${pr.T} • 📒 ${pr.wd}/${pr.ws}</div>`:''}</div><div style="font-size:54px" aria-hidden="true">${u.e}</div></div></div>
 ${op?'':`<div class="promo"><b>🔒 ${u.n} مقفولة</b><br>افتحها بـ <b>${egp(PR.unit)}</b>، أو أي 3 وحدات بـ <b>${egp(PR.three)}</b>، أو الترم كله بـ <b>${egp(PR.all)}</b>.<div class="small" style="margin-top:6px">${uDesc(u)}</div><button class="btn gold wide" id="unl">🔓 افتح ${u.n}</button></div>`}
 <div class="map">${u.ls.map((l,j)=>{const i=S.findIndex(s=>s.id===l[0]),s=S[i];return s?`<button class="stn" data-i="${i}"><span class="dot" style="background:${s.c}">${j+1}</span><span class="em" aria-hidden="true">${s.e}</span><h3>${s.n}</h3><div class="small">${s.sub}</div><div class="stars" aria-label="${st.stars[s.id]||0} من 3 نجوم">${starStr(st.stars[s.id]||0)}</div></button>`:`<button class="stn locked" data-l="1"><span class="dot" style="background:${u.c}">${j+1}</span><span class="em" aria-hidden="true">${l[1]}</span><h3>${l[2]}</h3><div class="small">اشترك علشان تفتحه</div></button>`}).join('')}</div>
-${op?`<button class="btn wide" id="ng" style="background:#c0392b;box-shadow:0 4px 0 #7d241b">⚡ مراجعة ليلة الامتحان</button><div class="row"><button class="btn wide" id="mm">👩‍🏫 ماما تسأل</button><button class="btn ghost wide" id="bk3">→ الوحدات</button></div>`:''}
+${op?`<button class="btn wide" id="ng" style="background:#c0392b;box-shadow:0 4px 0 #7d241b">⚡ مراجعة ليلة الامتحان</button><button class="btn wide" id="exu" style="margin-top:10px;background:#5b2a86;box-shadow:0 4px 0 #3a1a57">📝 امتحان تجريبي على الوحدة</button><div class="row"><button class="btn wide" id="mm">👩‍🏫 ماما تسأل</button><button class="btn ghost wide" id="bk3">→ الوحدات</button></div>`:''}
 ${u.id==='u2'&&op?`<div class="panel"><h3 style="font-size:22px">⏳ خريطة الزمن (الأسرات)</h3><div class="tl">${[['العصر العتيق','1 – 2','#7a5a2a'],['الدولة القديمة','3 – 6','#9a5d0a'],['الاضمحلال الأول','7 – 10','#6b6b6b'],['الدولة الوسطى','11 – 12','#157272'],['الاضمحلال التاني','13 – 17','#6b6b6b'],['الدولة الحديثة','18 – 20','#23409a']].map(r=>`<div style="background:${r[2]}">${r[0]}<span>أسرات ${r[1]}</span></div>`).join('')}</div><p class="small" style="margin:10px 0 0">💡 قوية ← ضعيفة ← قوية ← ضعيفة ← قوية: كل دولة قوية بعدها «اضمحلال» (ضعف) إلا الأخيرة.</p></div>`:''}`,u.id);
 document.getElementById('bk').onclick=home;const b3=document.getElementById('bk3');if(b3)b3.onclick=home;
 app.querySelectorAll('.stn').forEach(b=>b.onclick=()=>b.dataset.l?unlock(u.id):station(+b.dataset.i,'read'));
 const ub=document.getElementById('unl');if(ub)ub.onclick=()=>unlock(u.id);
 const mm=document.getElementById('mm');if(mm)mm.onclick=()=>mom(uS(u)[0][1]);
 const ng=document.getElementById('ng');if(ng)ng.onclick=()=>night(k);
+const eu=document.getElementById('exu');if(eu)eu.onclick=()=>exam(u.id);
 }
 function night(k){
 const u=UNITS[k],pool=shuf(uS(u).flatMap(x=>x[0].mcq.map(q=>[...q,x[0]]))).slice(0,20),qs=pool.map(q=>({q:q[0],o:shuf(q[1].map((t,j)=>[t,j===0])),ex:q[2],s:q[3]}));let i=0;const res=[];
@@ -315,7 +386,7 @@ app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>station(i,b.datase
 const body=document.getElementById('body');
 if(tab==='read'){
 const vv=vidOf(s.id);
-body.innerHTML=(vv?`<div class="vid">${vv==='mp4'?`<video src="${esc(vidRaw(s.id))}" controls playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture oncontextmenu="return false" title="فيديو ${esc(s.n)}"></video>`:`<iframe src="https://www.youtube-nocookie.com/embed/${vv}?rel=0&modestbranding=1&playsinline=1" title="فيديو ${esc(s.n)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`}</div><p class="small" style="margin:6px 0 0;text-align:center">🎬 ${g('اتفرج','اتفرجي')} على الفيديو الأول، وبعدين اقرا الكروت</p>`:'')+s.cards.map(c=>`<article class="card"><h3><span aria-hidden="true">${c.i}</span>${c.t}</h3>${c.p?`<ul>${c.p.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`:''}${c.tbl?`<table><thead><tr>${c.tbl[0].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${c.tbl.slice(1).map(r=>`<tr>${r.map((d,j)=>j===0&&c.tbl[0].length>2?`<th>${d}</th>`:`<td>${d}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}${(c.d||[]).map(d=>`<div class="def">📌 <strong>${d[0]}:</strong> ${d[1]}</div>`).join('')}${c.tip?`<div class="tip">💡 <b style="background:none">احفظها كده:</b> ${c.tip}</div>`:''}</article>`).join('')+`<button class="btn gold wide" style="margin-top:18px" id="nx">${g('خلصت','خلصتي')} قراية؟ يلا نلعب 🎮</button>`;
+body.innerHTML=(vv?`<div class="vid">${vv==='mp4'?`<video src="${esc(vidRaw(s.id))}" controls playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture oncontextmenu="return false" title="فيديو ${esc(s.n)}"></video>`:`<iframe src="https://www.youtube-nocookie.com/embed/${vv}?rel=0&modestbranding=1&playsinline=1" title="فيديو ${esc(s.n)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`}</div><p class="small" style="margin:6px 0 0;text-align:center">🎬 ${g('اتفرج','اتفرجي')} على الفيديو الأول، وبعدين اقرا الكروت</p>`:'')+s.cards.map(c=>`<article class="card"><h3><span aria-hidden="true">${c.i}</span>${c.t}</h3>${c.im?`<div class="cimg" role="img" aria-label="${esc(c.t)}" style="background-image:url('${c.im[0]}');background-position:0 ${c.im[2]>1?c.im[1]/(c.im[2]-1)*100:0}%"></div>`:''}${c.p?`<ul>${c.p.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`:''}${c.tbl?`<table><thead><tr>${c.tbl[0].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${c.tbl.slice(1).map(r=>`<tr>${r.map((d,j)=>j===0&&c.tbl[0].length>2?`<th>${d}</th>`:`<td>${d}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}${(c.d||[]).map(d=>`<div class="def">📌 <strong>${d[0]}:</strong> ${d[1]}</div>`).join('')}${c.tip?`<div class="tip">💡 <b style="background:none">احفظها كده:</b> ${c.tip}</div>`:''}</article>`).join('')+`<button class="btn gold wide" style="margin-top:18px" id="nx">${g('خلصت','خلصتي')} قراية؟ يلا نلعب 🎮</button>`;
 document.getElementById('nx').onclick=()=>station(i,'play');
 }else if(tab==='play'){
 const gs=[];(s.order||[]).forEach(o=>gs.push(['o',o]));if(s.match)gs.push(['m',s.match]);if(s.sort)gs.push(['s',s.sort]);
