@@ -139,7 +139,7 @@ textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .unit.locked{filter:saturate(.55)}
 .qimg{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:14px;border:2px solid var(--line);background:#fff;margin:6px 0 10px;cursor:zoom-in}
 .zoom{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:10px}.zoom img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:10px}
-.pk{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0;min-height:56px}
+.pk{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0;min-height:56px}.pk:disabled{opacity:.4;cursor:not-allowed}
 .pk[aria-pressed=true]{border-color:var(--gold);background:var(--tip)}.pk b.pr{margin-inline-start:auto;white-space:nowrap}
 .badge{font-size:12px;background:#c0392b;color:#fff;border-radius:8px;padding:1px 8px;margin-inline-start:6px}
 .pk[data-p]::before{content:'⬜';font-size:20px}.pk[data-p][aria-pressed=true]::before{content:'✅'}
@@ -173,14 +173,14 @@ const NST=i=>{const u=unitOf(S[i].id);return u?u.ls.length:S.length};
 const posIn=i=>{const u=unitOf(S[i].id);return u?u.ls.findIndex(l=>l[0]===S[i].id)+1:i+1};
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:''};
 const vidRaw=id=>String((((window.APP_CONFIG||{}).videos||{})[id])||'').trim();const vidOf=id=>{const r=vidRaw(id);return ytId(r)||(/^https:\/\/.+\.mp4(\?.*)?$/i.test(r)?'mp4':'')};
-const PR=(window.APP_CONFIG||{}).prices||{unit:199,three:500,all:649};
+const PR=(window.APP_CONFIG||{}).prices||{unit:199,three:499,all:649};
 const priceOf=n=>n>=4?PR.all:n===3?PR.three:n*PR.unit;
 const egp=n=>n.toLocaleString('ar-EG')+' جنيه';
 const uHasVid=u=>u.ls.some(l=>vidOf(l[0]));
 const uDesc=u=>`${u.ls.map(l=>l[2]).join(' • ')}<br>كل درس: ${uHasVid(u)?'🎬 فيديو شرح + ':''}📖 شرح مبسّط + 🎮 ألعاب + ✅ اختبار سريع + ✔️✖️ صح وغلط + 📒 أسئلة الكراسة`;
-const untilTxt=()=>{const d=new Date(((window.APP_CONFIG||{}).defaultUntil||'2027-02-15')+'T00:00:00');return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})};
-const devN=()=>(window.APP_CONFIG||{}).maxDevices||1;
-const termsTxt=()=>`<div class="def" style="margin-top:12px">📌 <b>مهم قبل الدفع:</b><br>• الاشتراك ساري لحد <b>نهاية الترم الأول (${untilTxt()})</b> وبعدها بيخلص.<br>• كل اشتراك <b>لطالب واحد</b> وبيشتغل على <b>${devN()===1?'جهاز واحد بس':devN()+' أجهزة بالكتير'}</b> – مينفعش يتشارك.<br>• لو غيّرت الموبايل، كلّمنا على واتساب ونقلك الحساب.</div>`;
+const devN=()=>(window.APP_CONFIG||{}).maxDevices||2;
+const devTxt=()=>devN()===1?'جهاز واحد بس':devN()===2?'جهازين بس':devN()+' أجهزة بالكتير';
+const termsTxt=()=>`<div class="def" style="margin-top:12px">📌 <b>مهم قبل الدفع:</b><br>• الاشتراك ساري لحد <b>نهاية الترم الأول</b> وبعدها بيخلص.<br>• كل اشتراك <b>لطالب واحد</b> وبيشتغل على <b>${devTxt()}</b> – مينفعش يتشارك.<br>• لو غيّرت الموبايل، كلّمنا على واتساب ونقلك الحساب.</div>`;
 const K='rehla-g7-v1';
 let st={name:'',gen:'m',stars:{},wb:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
@@ -485,36 +485,37 @@ try{await setDoc(doc(db,'users',u.uid),{email:u.email,student,school,phone,statu
 catch(e){document.getElementById('rg').disabled=false;er.textContent='حصلت مشكلة، جرّب تاني.'}}}
 function payScreen(u,p,title,pre){
 const WL=String(CFG.whatsappLink||'').trim(),lk=UNITS.filter(x=>!isOpen(x)),own=UNITS.length-lk.length;
-const sel=new Set(pre&&lk.some(x=>x.id===pre)?[pre]:(pre==='all'?lk.map(x=>x.id):[]));
+const sel=new Set(pre&&lk.some(x=>x.id===pre)?[pre]:(pre==='all'?lk.map(x=>x.id):[]));let ALL=lk.length>1&&sel.size===lk.length;
 const draw=()=>{const n=sel.size,tot=priceOf(n+own)-(own?priceOf(own):0),full=n*PR.unit,save=full-tot;
 const names=lk.filter(x=>sel.has(x.id)).map(x=>x.n);
 document.querySelectorAll('.pk').forEach(b=>b.setAttribute('aria-pressed',sel.has(b.dataset.p)));
-const ab=document.getElementById('pall');if(ab)ab.setAttribute('aria-pressed',n===lk.length);
+const ab=document.getElementById('pall');if(ab){ab.setAttribute('aria-pressed',ALL);ab.disabled=!ALL&&n>0}
+document.querySelectorAll('.pk[data-p]').forEach(b=>b.disabled=ALL);
+const hn=document.getElementById('hn');if(hn)hn.textContent=ALL?'✅ اخترت الترم كله. لو عايز وحدات معيّنة بس، دوس «اختار الكل» تاني تلغيه.':n?'لو عايز الترم كله، شيل الوحدات اللي اخترتها الأول وبعدين دوس «اختار الكل».':'';
 document.getElementById('sum').innerHTML=n?`<b>${n===lk.length&&!own?'🌟 الترم كله':names.join(' + ')}</b><br>الإجمالي: <b style="font-size:22px">${egp(tot)}</b>${save>0?` <span class="badge">وفّرت ${egp(save)}</span>`:''}`:'اختار الوحدة أو الوحدات اللي عايزها 👆';
 document.getElementById('steps').style.display=n?'':'none';
 const am=document.getElementById('am');if(am)am.textContent=egp(tot);
-const txt=`عايز أفعّل «رحلة عبر الزمن»\nالوحدات: ${n===lk.length&&!own?'الترم كله':names.join(' + ')}\nالمبلغ: ${egp(tot)}\nاسم الطالب: ${p.student}\nالمدرسة: ${p.school||''}\nالإيميل: ${u.email}${(document.getElementById('rfc')||{}).value?'\nكود صاحب: '+document.getElementById('rfc').value:''}\n(مرفق سكرين التحويل)`;
+const txt=`عايز أفعّل «رحلة عبر الزمن»\nالوحدات: ${n===lk.length&&!own?'الترم كله':names.join(' + ')}\nالمبلغ: ${egp(tot)}\nاسم الطالب: ${p.student}\nالمدرسة: ${p.school||''}\nالإيميل: ${u.email}\n(مرفق سكرين التحويل)`;
 const w=document.getElementById('wa');if(w){w.href=WL?(/wa\.me\/\d+\/?$/.test(WL)?WL.replace(/\/$/,'')+'?text='+encodeURIComponent(txt):WL):'#';w.dataset.msg=txt}};
 gate(`<div class="panel"><h2 style="font-size:28px">${title||(ENT.size?'🔓 افتح وحدات جديدة':'⏳ اختار الوحدات وفعّل حسابك')}</h2>
 <div class="def" style="margin-top:8px">💰 الوحدة <b>${egp(PR.unit)}</b> • أي 3 وحدات <b>${egp(PR.three)}</b> • الترم كله (4 وحدات) <b>${egp(PR.all)}</b></div>
 <p class="small" style="margin:10px 0 0">${g('دوس','دوسي')} على الوحدات اللي ${g('عايزها','عايزاها')} (تقدر تختار أكتر من وحدة):</p>
 ${lk.length>1?`<button class="pk" id="pall" aria-pressed="false" style="border-color:var(--gold)"><span><b>🌟 اختار الكل${own?'':' (الترم كله)'}</b> <span class="badge">الأوفر</span><br><span class="small">كل الوحدات + كل أسئلة الكراسة + المراجعات</span></span></button>`:''}
-<div role="group" aria-label="الوحدات">${lk.map(x=>`<button class="pk" data-p="${x.id}" aria-pressed="false"><span><b>${x.e} ${x.n}</b><br><span class="small" style="font-weight:700">${esc(x.t)}</span><br><span class="small">${uDesc(x)}</span></span><b class="pr">${egp(PR.unit)}</b></button>`).join('')}</div>
+<p class="small" id="hn" style="margin:8px 0 0;color:var(--gold-d,#8a6a00);font-weight:700" aria-live="polite"></p><div role="group" aria-label="الوحدات">${lk.map(x=>`<button class="pk" data-p="${x.id}" aria-pressed="false"><span><b>${x.e} ${x.n}</b><br><span class="small" style="font-weight:700">${esc(x.t)}</span><br><span class="small">${uDesc(x)}</span></span><b class="pr">${egp(PR.unit)}</b></button>`).join('')}</div>
 <div class="def" id="sum" style="margin-top:12px;font-size:17px"></div>
 <div id="steps"><ol><li>ادفع <b id="am"></b> بـ InstaPay من الزرار الأصفر (هيفتح التطبيق، اكتب المبلغ بس).</li><li>ابعت <b>سكرين التحويل</b> على واتساب من الزرار الأخضر (بيانات الطلب بتتنسخ لوحدها، الزقها في الشات).</li><li>أول ما الحساب يتفعّل، دوس <b>«تحديث»</b> وهتلاقي الوحدات مفتوحة 🎉</li></ol>
-<label class="l" for="rfc" style="font-size:15px">كود صاحبك (لو حد رشّحلك – اختياري)</label><input type="text" id="rfc" maxlength="30" autocomplete="off">
 <div class="def">👦 ${esc(p.student)}<br>📧 <span dir="ltr">${esc(u.email)}</span></div>
 ${CFG.instapayLink?`<a class="btn gold wide" style="margin-top:14px;text-decoration:none" href="${esc(CFG.instapayLink)}" target="_blank" rel="noopener">💳 ادفع بـ InstaPay</a>`:''}
 <a class="btn wide" id="wa" style="background:#1f9d55;box-shadow:0 4px 0 #11663a;margin-top:14px;text-decoration:none" href="#" target="_blank" rel="noopener">ابعت على واتساب 💬</a></div>
 ${termsTxt()}
 <button class="btn gold wide" id="rf" style="margin-top:12px">تحديث 🔄</button>${S.length?'<button class="btn ghost wide" id="bkp" style="margin-top:10px">→ ارجع للدروس المفتوحة</button>':''}<button class="btn ghost wide" id="lo" style="margin-top:10px">خروج</button></div>`);
 bindOut();document.getElementById('rf').onclick=()=>route(u);const bkp=document.getElementById('bkp');if(bkp)bkp.onclick=home;
-document.querySelectorAll('.pk[data-p]').forEach(b=>b.onclick=()=>{const id=b.dataset.p;sel.has(id)?sel.delete(id):sel.add(id);draw()});
-const ab=document.getElementById('pall');if(ab)ab.onclick=()=>{if(sel.size===lk.length)sel.clear();else lk.forEach(x=>sel.add(x.id));draw()};
-document.getElementById('rfc').oninput=draw;draw();
+document.querySelectorAll('.pk[data-p]').forEach(b=>b.onclick=()=>{if(ALL)return;const id=b.dataset.p;sel.has(id)?sel.delete(id):sel.add(id);if(lk.length>1&&sel.size===lk.length)ALL=true;draw()});
+const ab=document.getElementById('pall');if(ab)ab.onclick=()=>{if(!ALL&&sel.size)return;ALL=!ALL;sel.clear();if(ALL)lk.forEach(x=>sel.add(x.id));draw()};
+draw();
 const w2=document.getElementById('wa');if(w2)w2.addEventListener('click',()=>{try{navigator.clipboard.writeText(w2.dataset.msg||'')}catch(e){}});}
 function blockScreen(u){
-gate(`<div class="panel"><h2 style="font-size:28px">📱 الحساب ده شغال على جهاز تاني بالفعل</h2><p>كل اشتراك بيشتغل على <b>${devN()===1?'جهاز واحد بس':devN()+' أجهزة بالكتير'}</b>. لو غيّرت موبايلك، كلّمنا على واتساب ونمسح الجهاز القديم.</p>${CFG.whatsappLink?`<a class="btn wide" style="background:#1f9d55;box-shadow:0 4px 0 #11663a;margin-bottom:10px;text-decoration:none" href="${esc(CFG.whatsappLink)}" target="_blank" rel="noopener">كلّمنا على واتساب 💬</a>`:''}<p class="small" dir="ltr" style="text-align:right">${esc(u.email)}</p><button class="btn ghost wide" id="lo">خروج</button></div>`);bindOut()}
+gate(`<div class="panel"><h2 style="font-size:28px">📱 الحساب ده شغال على أجهزة تانية بالفعل</h2><p>كل اشتراك بيشتغل على <b>${devTxt()}</b>. لو غيّرت جهاز، كلّمنا على واتساب ونمسح الأجهزة القديمة.</p>${CFG.whatsappLink?`<a class="btn wide" style="background:#1f9d55;box-shadow:0 4px 0 #11663a;margin-bottom:10px;text-decoration:none" href="${esc(CFG.whatsappLink)}" target="_blank" rel="noopener">كلّمنا على واتساب 💬</a>`:''}<p class="small" dir="ltr" style="text-align:right">${esc(u.email)}</p><button class="btn ghost wide" id="lo">خروج</button></div>`);bindOut()}
 function mark(n){const w=document.createElement('div');w.className='wm';w.setAttribute('aria-hidden','true');w.textContent=(n+'   ').repeat(500);document.body.appendChild(w)}
 async function route(u){
 gate('<p style="text-align:center;padding:30px">جاري التحميل…</p>');

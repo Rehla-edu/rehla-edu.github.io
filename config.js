@@ -8,7 +8,7 @@ window.APP_CONFIG = {
   // بصمة إيميل الأدمن (مش الإيميل نفسه) عشان محدش يعرفه
   adminHash: "478d7e0517e6ff40ca7cc8083504200e0db46584a49aacff62d96bf028d9ac2b",
   // الأسعار بالجنيه: الوحدة – أي 3 وحدات – الترم كله
-  prices: { unit: 199, three: 500, all: 649 },
+  prices: { unit: 199, three: 499, all: 649 },
   promoText: "",
   // لينك الدفع من تطبيق InstaPay (بيفتح التطبيق والعميل يكتب المبلغ بس)
   instapayLink: "https://ipn.eg/S/mahmoudelhabashii/instapay/1ZHX4s",
@@ -31,6 +31,6 @@ window.APP_CONFIG = {
     u3rev:"https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/18ee5415-b692-4884-ac17-46ff27d5e3aa.mp4",
     u4l1:"", u4l2:"", u4rev:""
   },
-  maxDevices: 1,
+  maxDevices: 2,
   defaultUntil: "2027-02-15"
 };
