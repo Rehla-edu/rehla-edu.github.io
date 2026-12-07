@@ -62,49 +62,57 @@ button{font-family:inherit}
 </style>
 <header class="sb"><div class="wrap"><a class="br" href="../" aria-label="رحلة — الصفحة الرئيسية"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#d9a521" stroke-width="3"/><path d="M32 11l7 21-7 21-7-21z" fill="#d9a521"/><path d="M32 32h7l-7 21z" fill="#f6e7b8"/></svg>رحلة<small>تالتة إعدادي</small></a><a class="sw" href="../g7/">أولى إعدادي ←</a></div></header>
 <section class="top"><div class="wrap">
-<small>دراسات تالتة إعدادي · الترم الأول · الوحدة الأولى</small>
-<h1>الدرس الأول: موقع ومظاهر سطح قارات العالم الجديد</h1>
-<small>الدرس ده مفتوح مجانًا ومن غير تسجيل، وتقدّمك بيتحفظ على جهازك.</small>
-<div class="cm" aria-label="خريطة المنهج">
-<div><b>١. الملامح الطبيعية والحضارية لقارات العالم الجديد</b><span class="on">موقع ومظاهر سطح قارات العالم الجديد</span><span>الحضارات القديمة في الأمريكتين · قريبًا</span></div>
-<div><b>٢. مصر في عصر «محمد علي» وخلفائه</b><span>٣ دروس · قريبًا</span></div>
-<div><b>٣. النظم البيئية في قارات العالم الجديد</b><span>٣ دروس · قريبًا</span></div>
-<div><b>٤. الحركة الوطنية في مواجهة الاحتلال البريطاني</b><span>درسين · قريبًا</span></div>
-</div>
+<small>دراسات تالتة إعدادي · الوحدة الأولى · الدرس الأول</small>
+<h1>موقع ومظاهر سطح قارات العالم الجديد</h1>
+<div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt"></span></div>
+<div class="mission" id="mission" aria-live="polite"></div>
 </div></section>
 <nav class="tabs" aria-label="أقسام"><div class="wrap" role="tablist">
-<button role="tab" data-t="learn" aria-selected="true">الدرس</button>
-<button role="tab" data-t="map">الخريطة</button>
-<button role="tab" data-t="rev">مراجعة النهارده<span class="badge" id="bDue">0</span></button>
-<button role="tab" data-t="mis">بنك الأخطاء<span class="badge" id="bMis">0</span></button>
-<button role="tab" data-t="sum">الملخص</button>
-<button role="tab" data-t="mock">امتحان مصغر</button>
-<button role="tab" data-t="rep">تقرير ولي الأمر</button>
+<button role="tab" data-t="path" aria-selected="true">خطوات الدرس</button>
+<button role="tab" data-t="rev">المراجعة<span class="badge" id="bDue">٠</span></button>
+<button role="tab" data-t="plan">خطة المذاكرة</button>
 </div></nav>
-
 <style>
-.dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 8px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.tile b{display:block;font-size:clamp(22px,5vw,30px);line-height:1.1;font-weight:800;color:var(--sea)}
-.tile span{font-size:13px;color:var(--mut)}
-.tile input{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:2px 6px;font-size:16px}
-.mast{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:6px}
-.mc{border-radius:10px;padding:6px 4px;text-align:center;font-size:13px;font-weight:600;line-height:1.3;border:1px solid var(--line);background:var(--card)}
-.mc i{display:block;height:6px;border-radius:3px;margin-top:5px;background:var(--line)}
-.mc[data-l=red] i{background:var(--bad)}.mc[data-l=yel] i{background:var(--mid)}.mc[data-l=grn] i{background:var(--ok)}
-.legend{font-size:13px;color:var(--mut);margin:0 0 6px}
-@media(max-width:600px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}.mast{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.prog{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px}
+.pb{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}.pb i{display:block;height:100%;width:0;background:#f2cf6b;border-radius:9px;transition:width .6s}
+.mission{margin-top:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 18px;display:grid;gap:10px}
+.mission small{opacity:.75}.mission h2{font-size:clamp(20px,4.4vw,26px);color:#fff}.mission p{margin:0;opacity:.85;font-size:15px}
+.mission .go{justify-self:start;min-height:50px;padding:8px 26px;border:0;border-radius:14px;background:#f2cf6b;color:#1d1600;font:600 17px "Readex Pro",sans-serif}
+.mission .also{display:flex;flex-wrap:wrap;gap:8px}.mission .also button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:14px;min-height:40px}
+.path{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.st{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.st.cur{border:2px solid var(--sea);box-shadow:0 14px 30px -22px rgba(11,26,58,.6)}
+.sh{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:0;background:none;padding:14px 16px;min-height:64px;text-align:start}
+.sh .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 15px "Readex Pro",sans-serif;background:var(--soft);color:var(--sea)}
+.st.done .sh .n{background:var(--ok);color:#fff}.st.cur .sh .n{background:var(--sea);color:#fff}
+.sh .tt{flex:1;display:grid}.sh .tt b{font:600 17px/1.4 "Readex Pro",sans-serif}.sh .tt span{font-size:14px;color:var(--mut)}
+.sh .tg{flex:none;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.st.done .tg{color:var(--ok)}.st.cur .tg{background:var(--sea);color:#fff}
+.sb2{display:none;padding:0 clamp(12px,3vw,20px) 18px}.st.open .sb2{display:block}
+.sb2 .sec{border:0;padding:0;margin:8px 0;background:none}
+.vp{position:relative;border-radius:14px;overflow:hidden;background:#0b1a3a;aspect-ratio:16/9}
+.vp video{display:block;width:100%;height:100%}
+.ov{margin-top:10px;border:2px solid var(--acc);border-radius:16px;padding:12px;background:var(--soft)}.ov h4{margin:0 0 4px;font:600 16px "Readex Pro",sans-serif;color:var(--acc)}
+.badge[hidden]{display:none}
+.ov[hidden]{display:none}.ov .q{margin:0;background:var(--card)}
+.vt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin:8px 0;font-size:14px;color:var(--mut)}
+.vt button{min-height:36px;padding:2px 10px;font-size:14px}.vt button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.focus{background:var(--soft);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:15px}.focus b{color:var(--sea)}.focus ul{margin:4px 0 0;padding-inline-start:20px}
+.chap{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
+.chap button{width:100%;display:flex;gap:10px;align-items:center;justify-content:flex-start;min-height:40px;border:0;background:none;padding:4px 6px;font-size:15px;text-align:start}
+.chap button span{flex:none;font-size:13px;color:var(--mut);min-width:3em}.chap button.on{background:var(--soft)}
+.vqw h3{font-size:16px;margin:14px 0 2px}
+.rd{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}.rd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--sea)}
+.dl{display:block;font-weight:600;margin:8px 0 4px}#examIn{min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:4px 10px;font-size:16px}
+.plan{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px}
+.plan li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:15px}
+.plan li.today{outline:2px solid var(--sea);background:light-dark(#e8f2fb,#12304a)}.plan li.past{opacity:.55}
+.plan li b{font-weight:600}.plan .d{color:var(--mut);font-size:14px}
+.cm2{display:grid;gap:6px;margin-top:8px;font-size:15px}.cm2 div{padding:8px 12px;border-radius:12px;border:1px solid var(--line)}.cm2 span{color:var(--mut);font-size:14px}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:6px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;line-height:20px;text-align:center}
 </style>
-<div class="wrap">
-<div class="dash" aria-live="polite">
-<div class="tile" id="tExam"><b id="cd">—</b><span id="cdl">يوم على الامتحان</span><input type="date" id="examIn" aria-label="ميعاد امتحانك"></div>
-<div class="tile"><b id="stk">0</b><span>أيام مذاكرة ورا بعض</span></div>
-<div class="tile"><b id="due">0</b><span>سؤال مستني مراجعة النهارده</span></div>
-<div class="tile"><b id="mis">0</b><span>غلطة في البنك</span></div>
-</div>
-<p class="legend">خريطة الإتقان: رمادي = لسه، أحمر = محتاج شغل، أصفر = قربت، أخضر = ثابتة</p>
-<div class="mast" id="mast"></div>
-</div>
+
+
 
 <style>
 main section.p{display:none;padding-bottom:40px}main section.p.on{display:block}
@@ -126,9 +134,39 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid 
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:700;color:var(--sea)}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
 </style>
 <main class="wrap">
-<section class="p on" id="p-learn">
+<section class="p on" id="p-path">
 
-<article class="sec" id="s-a">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.pairs>div{display:grid;gap:8px;align-content:start}
+.pairs h3{font-size:14px;color:var(--mut);margin:0}
+.pairs button{text-align:start;font-size:14px;line-height:1.5;padding:8px 10px}
+.pairs button.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.pairs button.ok{background:light-dark(#e6f6ec,#123222);border-color:var(--ok);opacity:.75}
+.pairs button.no{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+</style>
+
+
+<ol class="path" id="path">
+<li class="st" data-k="v1"><button class="sh" aria-expanded="false"><span class="n"></span><span class="tt"><b>شاهد الفيديو ١ وجاوب</b><span>المساحة والموقع</span></span><span class="tg"></span></button>
+<div class="sb2"><div class="vbox" data-v="0"></div>
+<div class="vqw"><h3>بعد الفيديو: ٣ أسئلة سريعة</h3><div class="vq" data-k="v1" data-s="a,b"></div></div>
+<details class="rd"><summary>عايز تقرا الشرح مكتوب؟</summary><article class="sec" id="s-a">
 <h2>١. مساحة قارات العالم الجديد</h2>
 <p>«العالم الجديد» هو الأمريكتين وأستراليا. رتّب القارات دي من الأكبر للأصغر قبل ما تشوف الأرقام:</p>
 <div class="ord" id="ordBox"></div>
@@ -136,10 +174,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid 
 <div class="bars" id="areaBars" hidden></div>
 <div class="hook"><b>خليها في دماغك</b>٢٤ ← ١٨ ← ١٢ ← ٨ (مليون كم² تقريبًا): الرقم بينزل حوالي ٦ كل مرة. أمريكا الشمالية <u>التالتة في العالم</u> بعد آسيا وأفريقيا، وأستراليا <u>أصغر قارة</u>.</div>
 <div class="ex"><b>اكتبها كده في الامتحان</b>تبلغ مساحة أمريكا الشمالية حوالي ٢٤٫٢ مليون كم²، وهي ثالث قارات العالم مساحةً بعد آسيا وأفريقيا، بينما أستراليا أصغر قارات العالم (٧٫٨ مليون كم²).</div>
-<div class="chk"><h3>اختبر نفسك</h3><div class="qc" data-s="a"></div></div>
-</article>
 
-<article class="sec" id="s-b">
+</article><article class="sec" id="s-b">
 <h2>٢. الموقع</h2>
 <h3>الأمريكتان</h3>
 <ul>
@@ -156,10 +192,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid 
 <div class="hook"><b>خليها في دماغك</b>الأطلنطي «أقرب لأوروبا وأفريقيا» (كلهم بالألف) والهادي ناحية آسيا وأستراليا. أستراليا = «جنوب شرق» على طول.</div>
 <div class="ex"><b>اكتبها كده في الامتحان</b>تقع أستراليا في نصفي الكرة الجنوبي والشرقي، وتعد جزيرة كبيرة لأن المياه تحيط بها من جميع الجهات.</div>
 <div class="mapx" data-m="au" data-s="b"></div>
-<div class="chk"><h3>اختبر نفسك</h3><div class="qc" data-s="b"></div></div>
-</article>
 
-<article class="sec" id="s-c">
+</article></details></div></li><li class="st" data-k="v2"><button class="sh" aria-expanded="false"><span class="n"></span><span class="tt"><b>شاهد الفيديو ٢ وجاوب</b><span>أهمية الموقع وسطح أمريكا الشمالية</span></span><span class="tg"></span></button>
+<div class="sb2"><div class="vbox" data-v="1"></div>
+<div class="vqw"><h3>بعد الفيديو: ٣ أسئلة سريعة</h3><div class="vq" data-k="v2" data-s="c,d"></div></div>
+<details class="rd"><summary>عايز تقرا الشرح مكتوب؟</summary><article class="sec" id="s-c">
 <h2>٣. أهمية الموقع</h2>
 <ul>
 <li><b>استراتيجية:</b> قناة بنما تربط المحيط الأطلنطي بالمحيط الهادي وتختصر آلاف الكيلومترات على السفن. حفرتها الولايات المتحدة وافتُتحت <b>١٩١٤</b>. هي وقناة السويس أهم ممرين مائيين صناعيين استراتيجيين في العالم.</li>
@@ -168,10 +205,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid 
 </ul>
 <div class="hook"><b>خليها في دماغك</b>«قناة ← فلوس ← ناس»: القناة (استراتيجية)، الفلوس (اقتصادية)، الناس (حضارية). بنما ١٩١٤ والسويس ١٨٦٩: الاتنين قنوات بتختصر الطريق.</div>
 <div class="ex"><b>اكتبها كده في الامتحان</b>ترجع أهمية قناة بنما إلى أنها تربط بين المحيطين الأطلنطي والهادي، فتختصر آلاف الكيلومترات على السفن.</div>
-<div class="chk"><h3>اختبر نفسك</h3><div class="qc" data-s="c"></div></div>
-</article>
 
-<article class="sec" id="s-d">
+</article><article class="sec" id="s-d">
 <h2>٤. مظاهر سطح أمريكا الشمالية</h2>
 <ul>
 <li><b>جبال الأبلاش</b> في الشرق و<b>جبال الروكي</b> في الغرب: غنية بالمعادن ومراكز سياحية.</li>
@@ -183,10 +218,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid 
 <div class="mapx" data-m="am" data-s="d"></div>
 <div class="hook"><b>خليها في دماغك</b>«الأبلاش على الأطلنطي» (الاتنين بالألف = شرق). القاعدة الذهبية: <u>الجبل لما يقرب من البحر، السهل الساحلي يضيق</u> — القاعدة دي بتحل ٣ أسئلة «بم تفسر» في الدرس.</div>
 <div class="ex"><b>اكتبها كده في الامتحان</b>تضيق السهول الساحلية المطلة على المحيط الهادي في أمريكا الشمالية لقرب السلاسل الجبلية الغربية (الروكي) من الساحل.</div>
-<div class="chk"><h3>اختبر نفسك</h3><div class="qc" data-s="d"></div></div>
-</article>
 
-<article class="sec" id="s-e">
+</article></details></div></li><li class="st" data-k="v3"><button class="sh" aria-expanded="false"><span class="n"></span><span class="tt"><b>شاهد الفيديو ٣ وجاوب</b><span>سطح أمريكا الجنوبية وأستراليا</span></span><span class="tg"></span></button>
+<div class="sb2"><div class="vbox" data-v="2"></div>
+<div class="vqw"><h3>بعد الفيديو: ٣ أسئلة سريعة</h3><div class="vq" data-k="v3" data-s="e,f"></div></div>
+<details class="rd"><summary>عايز تقرا الشرح مكتوب؟</summary><article class="sec" id="s-e">
 <h2>٥. مظاهر سطح أمريكا الجنوبية</h2>
 <ul>
 <li><b>جبال الإنديز</b> في الغرب: أطول سلسلة جبلية في العالم، ومخزن عالمي <b>للنحاس والقصدير</b>.</li>
@@ -198,10 +234,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid 
 <div class="mapx" data-m="am" data-s="e"></div>
 <div class="hook"><b>خليها في دماغك</b>«الإنديز بتلمع»: نحاس وقصدير. الأمازون «بيتولد في الجبل ويموت في الأطلنطي».</div>
 <div class="ex"><b>اكتبها كده في الامتحان</b>تعد جبال الإنديز ذات أهمية اقتصادية كبيرة لأنها مخزن عالمي للنحاس والقصدير.</div>
-<div class="chk"><h3>اختبر نفسك</h3><div class="qc" data-s="e"></div></div>
-</article>
 
-<article class="sec" id="s-f">
+</article><article class="sec" id="s-f">
 <h2>٦. مظاهر سطح أستراليا</h2>
 <ul>
 <li><b>السلسلة الجبلية العظمى</b> في الشرق: غابات وأمطار غزيرة، وتنبع منها الأنهار الرئيسية، وسياحة تزلج وتسلق.</li>
@@ -213,10 +247,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid 
 <div class="mapx" data-m="au" data-s="f"></div>
 <div class="hook"><b>خليها في دماغك</b>أستراليا = أمريكا الجنوبية في المراية: هناك الجبل غرب والهضبة شرق، هنا الجبل شرق والهضبة غرب.</div>
 <div class="ex"><b>اكتبها كده في الامتحان</b>تتميز أستراليا بمحدودية السهول الفيضية لقلة الأنهار الدائمة بها، حيث إن معظم أنهارها موسمية.</div>
-<div class="chk"><h3>اختبر نفسك</h3><div class="qc" data-s="f"></div></div>
-</article>
 
-<article class="sec" id="s-cmp">
+</article><article class="sec" id="s-cmp">
 <h2>قارن في نظرة واحدة</h2>
 <table class="stack">
 <thead><tr><th>العنصر</th><th>أمريكا الشمالية</th><th>أمريكا الجنوبية</th><th>أستراليا</th></tr></thead>
@@ -227,24 +259,37 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid 
 <tr><td>السهول الساحلية</td><td>الهادي ضيقة، الأطلنطي أوسع بخلجان</td><td>الهادي ضيقة جدًا، الأطلنطي واسعة منبسطة</td><td>شريط حول القارة، ضيق في الشرق</td></tr>
 <tr><td>أشهر الجزر</td><td>جرينلاند (أكبرها)</td><td>فوكلاند</td><td>تسمانيا</td></tr>
 </tbody></table>
-</article>
-
-<style>
-.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
-.pairs>div{display:grid;gap:8px;align-content:start}
-.pairs h3{font-size:14px;color:var(--mut);margin:0}
-.pairs button{text-align:start;font-size:14px;line-height:1.5;padding:8px 10px}
-.pairs button.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
-.pairs button.ok{background:light-dark(#e6f6ec,#123222);border-color:var(--ok);opacity:.75}
-.pairs button.no{animation:sh .35s}
-@keyframes sh{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
-</style>
-<article class="sec" id="s-pair">
+</article></details></div></li>
+<li class="st" data-k="sum"><button class="sh" aria-expanded="false"><span class="n"></span><span class="tt"><b>اقرا الدرس كله في صفحة</b><span>الملخص وجمل الامتحان</span></span><span class="tg"></span></button><div class="sb2"><div class="sec"><h2>الدرس كله في صفحة</h2>
+<div class="sum">
+<div><h3>المساحات (مليون كم²)</h3><ul><li>أمريكا الشمالية ٢٤٫٢ (التالتة عالميًا بعد آسيا وأفريقيا)</li><li>أمريكا الجنوبية ١٧٫٨ · أنتاركتيكا ١٢٫٣</li><li>أستراليا ٧٫٨ (أصغر قارة)</li></ul></div>
+<div><h3>الموقع</h3><ul><li>الأطلنطي شرق الأمريكتين (أوروبا وأفريقيا)، الهادي غربهما (آسيا وأستراليا)</li><li>أ. الشمالية ٣٠ ٧°–٨٣° ش · أ. الجنوبية ١٢° ش–٥٦° ج</li><li>أستراليا: جنوب وشرق، ١٠°–٤٤° ج، ١١٣°–١٧٨° ق؛ أرافورا وتيمور شمالًا، الهندي جنوبًا وغربًا، الهادي شرقًا</li></ul></div>
+<div><h3>أهمية الموقع</h3><ul><li>بنما: تربط الأطلنطي بالهادي، الولايات المتحدة، ١٩١٤</li><li>تنوع بيئي؛ يورانيوم وحديد في أستراليا؛ طاقة أحفورية وزراعة في الأمريكتين</li><li>المايا والإنكا؛ ملتقى ثقافات بسبب الهجرات</li></ul></div>
+<div><h3>أمريكا الشمالية</h3><ul><li>الأبلاش شرق، الروكي غرب (معادن وسياحة)</li><li>لابرادور: شلالات ← كهرباء</li><li>السهول الوسطى: المسيسبي ← خليج المكسيك</li><li>الهادي ضيق، الأطلنطي خلجان وموانئ · جرينلاند</li></ul></div>
+<div><h3>أمريكا الجنوبية</h3><ul><li>الإنديز: أطول سلسلة، نحاس وقصدير</li><li>هضبة البرازيل: أكبر هضبة، ثروة معدنية</li><li>الأمازون: من الإنديز ← الأطلنطي، سهول فيضية وغابات مطيرة</li><li>الهادي ضيق جدًا · فوكلاند في الأطلنطي</li></ul></div>
+<div><h3>أستراليا</h3><ul><li>السلسلة الجبلية العظمى شرق: أمطار، منابع الأنهار، تزلج</li><li>هضبة الغرب: ثلثي القارة، صحراوية</li><li>أنهار موسمية ← سهول فيضية محدودة؛ مري ودارلنج ← الخليج الأسترالي العظيم</li><li>ساحل ضيق في الشرق · تسمانيا</li></ul></div>
+</div></div><div class="row"><button class="next" id="sumDone">قريت الملخص ✓</button></div></div></li>
+<li class="st" data-k="map"><button class="sh" aria-expanded="false"><span class="n"></span><span class="tt"><b>تدريب الخريطة</b><span>حدد الأماكن على الأمريكتين وأستراليا</span></span><span class="tg"></span></button><div class="sb2">
+<div class="sec">
+<h2>تدريب الخريطة</h2>
+<p>زي سؤال الخريطة في الامتحان: الأرقام على الخريطة، وانت تحدد كل رقم. استكشف الأول، وبعدين اختبر نفسك.</p>
+<div class="seg" role="group" aria-label="الخريطة"><button data-mm="am" aria-pressed="true">الأمريكتان</button><button data-mm="au" aria-pressed="false">أستراليا</button></div>
+<div class="seg" role="group" aria-label="الوضع"><button data-md="ex" aria-pressed="true">استكشف</button><button data-md="qz" aria-pressed="false">اختبرني</button></div>
+<div id="mapMain"></div>
+</div>
+</div></li>
+<li class="st" data-k="pair"><button class="sh" aria-expanded="false"><span class="n"></span><span class="tt"><b>تحدي «بم تفسر»</b><span>وصّل كل نتيجة بسببها</span></span><span class="tg"></span></button><div class="sb2"><article class="sec" id="s-pair">
 <h2>تحدي «بم تفسر»: وصّل النتيجة بسببها</h2>
 <p>اضغط على نتيجة، وبعدين على سببها.</p>
 <div class="pairs"><div id="pR"><h3>النتيجة</h3></div><div id="pC"><h3>السبب</h3></div></div>
 <p id="pFb" aria-live="polite"></p>
-</article>
+</article></div></li>
+<li class="st" data-k="mock"><button class="sh" aria-expanded="false"><span class="n"></span><span class="tt"><b>الامتحان المصغر</b><span>١٠ أسئلة بنظام الامتحان</span></span><span class="tg"></span></button><div class="sb2"><div class="sec paper"><h2>امتحان مصغر بنظام الامتحان</h2>
+<p>١٠ أسئلة متغيرة كل مرة، بنفس شكل أسئلة كراسة التدريبات. اللي تغلط فيه يروح بنك الأخطاء.</p>
+<div class="row"><button class="next" id="mockGo">ابدأ امتحان جديد</button></div>
+<div id="mockHost"></div></div></div></li>
+</ol>
+<div class="sec done-all" id="doneAll" hidden><h2>خلّصت الدرس الأول كله</h2><p>كمّل المراجعة اليومية علشان المعلومات تثبت، والدرس الجاي هيظهر هنا أول ما ينزل.</p><div class="row"><button class="next" data-go="rev">افتح المراجعة</button><button data-go="plan">شوف خطة المذاكرة</button></div></div>
 </section>
 
 <style>
@@ -258,15 +303,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid 
 .seg button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
 .score{font-weight:700;color:var(--sea)}
 </style>
-<section class="p" id="p-map">
-<div class="sec">
-<h2>تدريب الخريطة</h2>
-<p>زي سؤال الخريطة في الامتحان: الأرقام على الخريطة، وانت تحدد كل رقم. استكشف الأول، وبعدين اختبر نفسك.</p>
-<div class="seg" role="group" aria-label="الخريطة"><button data-mm="am" aria-pressed="true">الأمريكتان</button><button data-mm="au" aria-pressed="false">أستراليا</button></div>
-<div class="seg" role="group" aria-label="الوضع"><button data-md="ex" aria-pressed="true">استكشف</button><button data-md="qz" aria-pressed="false">اختبرني</button></div>
-<div id="mapMain"></div>
-</div>
-</section>
+
 
 <style>
 .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
@@ -289,46 +326,38 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid 
 @media(max-width:420px){.opts{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="p" id="p-rev"><div class="sec"><h2>مراجعة النهارده</h2>
-<p>الأسئلة بترجعلك قبل ما تنساها بالظبط: اللي بتجاوبه صح بيبعد (بكرة ← ٣ أيام ← أسبوع ← أسبوعين)، واللي بتغلط فيه بيرجع بكرة.</p>
-<div id="revHost"></div></div></section>
-
-<section class="p" id="p-mis"><div class="sec"><h2>بنك الأخطاء</h2>
-<p>كل سؤال غلطت فيه بيستناك هنا. علشان يخرج لازم تجاوبه صح <b>٣ مرات ورا بعض</b>.</p>
-<div id="misHost"></div></div></section>
-
-<style>
-.sum{columns:2 300px;column-gap:24px}.sum>div{break-inside:avoid;margin-bottom:12px}
-.sum h3{font-size:16px;color:var(--sea);margin:0 0 2px}.sum ul{margin:0;padding-inline-start:18px;font-size:15px}
-</style>
-<section class="p" id="p-sum"><div class="sec"><h2>الدرس كله في صفحة</h2>
-<div class="sum">
-<div><h3>المساحات (مليون كم²)</h3><ul><li>أمريكا الشمالية ٢٤٫٢ (التالتة عالميًا بعد آسيا وأفريقيا)</li><li>أمريكا الجنوبية ١٧٫٨ · أنتاركتيكا ١٢٫٣</li><li>أستراليا ٧٫٨ (أصغر قارة)</li></ul></div>
-<div><h3>الموقع</h3><ul><li>الأطلنطي شرق الأمريكتين (أوروبا وأفريقيا)، الهادي غربهما (آسيا وأستراليا)</li><li>أ. الشمالية ٣٠ ٧°–٨٣° ش · أ. الجنوبية ١٢° ش–٥٦° ج</li><li>أستراليا: جنوب وشرق، ١٠°–٤٤° ج، ١١٣°–١٧٨° ق؛ أرافورا وتيمور شمالًا، الهندي جنوبًا وغربًا، الهادي شرقًا</li></ul></div>
-<div><h3>أهمية الموقع</h3><ul><li>بنما: تربط الأطلنطي بالهادي، الولايات المتحدة، ١٩١٤</li><li>تنوع بيئي؛ يورانيوم وحديد في أستراليا؛ طاقة أحفورية وزراعة في الأمريكتين</li><li>المايا والإنكا؛ ملتقى ثقافات بسبب الهجرات</li></ul></div>
-<div><h3>أمريكا الشمالية</h3><ul><li>الأبلاش شرق، الروكي غرب (معادن وسياحة)</li><li>لابرادور: شلالات ← كهرباء</li><li>السهول الوسطى: المسيسبي ← خليج المكسيك</li><li>الهادي ضيق، الأطلنطي خلجان وموانئ · جرينلاند</li></ul></div>
-<div><h3>أمريكا الجنوبية</h3><ul><li>الإنديز: أطول سلسلة، نحاس وقصدير</li><li>هضبة البرازيل: أكبر هضبة، ثروة معدنية</li><li>الأمازون: من الإنديز ← الأطلنطي، سهول فيضية وغابات مطيرة</li><li>الهادي ضيق جدًا · فوكلاند في الأطلنطي</li></ul></div>
-<div><h3>أستراليا</h3><ul><li>السلسلة الجبلية العظمى شرق: أمطار، منابع الأنهار، تزلج</li><li>هضبة الغرب: ثلثي القارة، صحراوية</li><li>أنهار موسمية ← سهول فيضية محدودة؛ مري ودارلنج ← الخليج الأسترالي العظيم</li><li>ساحل ضيق في الشرق · تسمانيا</li></ul></div>
-</div></div></section>
-
-<style>
-.paper h3{font-size:17px;margin:18px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--sea)}
-.res{font-size:clamp(28px,7vw,44px);font-weight:800;color:var(--sea);line-height:1.1}
-</style>
-<section class="p" id="p-mock"><div class="sec paper"><h2>امتحان مصغر بنظام الامتحان</h2>
-<p>١٠ أسئلة متغيرة كل مرة، بنفس شكل أسئلة كراسة التدريبات. اللي تغلط فيه يروح بنك الأخطاء.</p>
-<div class="row"><button class="next" id="mockGo">ابدأ امتحان جديد</button></div>
-<div id="mockHost"></div></div></section>
-
-<style>
-.rep{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
-.wa{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:12px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none}
-</style>
-<section class="p" id="p-rep"><div class="sec"><h2>تقرير ولي الأمر</h2>
+<p>الأسئلة اللي ذاكرتها بترجعلك قبل ما تنساها: الصح بيبعد (بكرة ← ٣ أيام ← أسبوع ← أسبوعين)، والغلط بيرجع بكرة.</p>
+<div id="revHost"></div></div>
+<div class="sec"><h2>بنك الأخطاء <span class="badge" id="bMis">٠</span></h2>
+<p>كل سؤال غلطت فيه بيستناك هنا، وبيخرج لما تجاوبه صح <b>٣ مرات ورا بعض</b>.</p>
+<div class="row"><button class="next" id="misGo">ابدأ أخطائي</button></div><div id="misHost"></div></div></section>
+<section class="p" id="p-plan"><div class="sec"><h2>خطة المذاكرة لحد الامتحان</h2>
+<p>اكتب ميعاد امتحان الدراسات، وهنقسملك الدروس على الأيام ونسيب آخر أيام للمراجعة.</p>
+<label class="dl" for="examIn">ميعاد الامتحان</label><input type="date" id="examIn">
+<div id="planOut"></div></div><div class="sec"><h2>تقرير ولي الأمر</h2>
 <p>ملخص صادق لمذاكرتك، تبعته لماما أو بابا بضغطة.</p>
 <div class="rep" id="repTxt"></div>
 <div class="row"><a class="wa" id="waLink" href="#" target="_blank" rel="noopener">ابعته على واتساب</a><button id="cpRep">نسخ</button></div>
 <p id="cpFb" class="bank" aria-live="polite"></p>
 </div></section>
+
+<style>
+.sum{columns:2 300px;column-gap:24px}.sum>div{break-inside:avoid;margin-bottom:12px}
+.sum h3{font-size:16px;color:var(--sea);margin:0 0 2px}.sum ul{margin:0;padding-inline-start:18px;font-size:15px}
+</style>
+
+
+<style>
+.paper h3{font-size:17px;margin:18px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--sea)}
+.res{font-size:clamp(28px,7vw,44px);font-weight:800;color:var(--sea);line-height:1.1}
+</style>
+
+
+<style>
+.rep{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.wa{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:12px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none}
+</style>
+
 </main>
 
 <footer class="wrap" style="padding:10px 0 30px;color:var(--mut);font-size:13px"><a href="../" style="color:inherit">رحلة</a> · <a href="../terms/" style="color:inherit">الشروط وسياسة الخصوصية</a> · المحتوى مبني على كتاب الطالب وكراسة التدريبات لترم أول ٢٠٢٧</footer>
@@ -452,15 +481,7 @@ function level(s){
   const sc=its.reduce((a,q)=>a+Math.min((S.it[q.id]||{b:0}).b,4),0)/(4*its.length);
   return sc<.35?'red':sc<.7?'yel':'grn';
 }
-function dash(){
-  $('#stk').textContent=ar(streak());
-  const du=dueIds().length,mi=Object.keys(S.mis).length;
-  $('#due').textContent=ar(du);$('#mis').textContent=ar(mi);$('#bDue').textContent=ar(du);$('#bMis').textContent=ar(mi);
-  if(S.exam){const n=Math.round((new Date(S.exam+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);$('#cd').textContent=n>=0?ar(n):'—';$('#cdl').textContent=n>=0?'يوم على الامتحان':'الامتحان عدّى';$('#examIn').value=S.exam}
-  else{$('#cd').textContent='؟';$('#cdl').textContent='حدد ميعاد امتحانك'}
-  $('#mast').innerHTML=SEC.map(s=>`<div class="mc" data-l="${level(s.id)}">${s.n}<i></i></div>`).join('');
-}
-$('#examIn').addEventListener('change',e=>{S.exam=e.target.value;save();dash()});
+
 
 /* maps */
 function mapSVG(m,list,cls){
@@ -518,13 +539,6 @@ function R(it,host,cb){
   return b;
 }
 
-/* quick checks in lesson */
-document.querySelectorAll('.qc').forEach(el=>{
-  const pool=Q.filter(q=>q.s===el.dataset.s&&q.t!=='map');
-  const pick=[...shuf(pool.filter(q=>q.t==='mcq')).slice(0,1),...shuf(pool.filter(q=>q.t==='tf')).slice(0,1),...shuf(pool.filter(q=>q.t==='why')).slice(0,1)];
-  (pick.length<3?shuf(pool).slice(0,3):pick).forEach(q=>R(q,el));
-});
-
 /* area ordering */
 const AREA=[['أمريكا الشمالية',24.2],['أمريكا الجنوبية',17.8],['أنتاركتيكا',12.3],['أستراليا',7.8]];
 let ordSeq=[];
@@ -548,7 +562,7 @@ document.querySelector('.pairs').addEventListener('click',e=>{const x=e.target.c
   if(x.dataset.r!==undefined){document.querySelectorAll('#pR button').forEach(y=>y.classList.remove('sel'));x.classList.add('sel');pSel=x;return}
   if(!pSel){$('#pFb').textContent='اختار النتيجة الأول.';return}
   if(pSel.dataset.r===x.dataset.c){pSel.classList.remove('sel');pSel.classList.add('ok');x.classList.add('ok');pSel.disabled=x.disabled=true;pSel=null;pDone++;
-    $('#pFb').textContent=pDone===PR.length?'✓ كلهم صح! لاحظ إن «القرب من الجبال» لوحده بيفسر أكتر من ظاهرة.':`✓ ${ar(pDone)} من ${ar(PR.length)}`}
+    if(pDone===PR.length)mark('pair');$('#pFb').textContent=pDone===PR.length?'✓ كلهم صح! لاحظ إن «القرب من الجبال» لوحده بيفسر أكتر من ظاهرة.':`✓ ${ar(pDone)} من ${ar(PR.length)}`}
   else{x.classList.remove('no');void x.offsetWidth;x.classList.add('no');$('#pFb').textContent='✗ مش ده السبب، جرب تاني.'}});
 
 /* map tab */
@@ -558,7 +572,7 @@ function mapTab(){
   if(md==='ex'){explorer(el,mm,list);return}
   mq=shuf(list);mscore=0;let i=0;
   const step=()=>{
-    if(i>=mq.length){el.innerHTML=`<div class="mapw"><p class="res">${ar(mscore)} / ${ar(mq.length)}</p><p>${mscore===mq.length?'خريطة كاملة! ممتاز.':'الأماكن اللي غلطت فيها راحت بنك الأخطاء.'}</p><div class="row"><button class="next" id="mAgain">جرب تاني</button></div></div>`;$('#mAgain').addEventListener('click',mapTab);return}
+    if(i>=mq.length){S.done['map_'+mm]=1;save();dash();el.innerHTML=`<div class="mapw"><p class="res">${ar(mscore)} / ${ar(mq.length)}</p><p>${mscore===mq.length?'خريطة كاملة! ممتاز.':'الأماكن اللي غلطت فيها راحت بنك الأخطاء.'}</p><div class="row"><button class="next" id="mAgain">جرب تاني</button></div></div>`;$('#mAgain').addEventListener('click',mapTab);return}
     el.innerHTML=`<p class="score">سؤال ${ar(i+1)} من ${ar(mq.length)} · صح ${ar(mscore)}</p>`;
     R(QI['m_'+mq[i].id],el,ok=>{if(ok)mscore++;const r=document.createElement('div');r.className='row';r.innerHTML='<button class="next">التالي</button>';el.appendChild(r);r.firstChild.addEventListener('click',()=>{i++;step()});r.firstChild.focus()});
   };step();
@@ -592,7 +606,7 @@ function mockStart(){
   const parts=[['السؤال الأول: اختر الإجابة الصحيحة',pk('mcq',4)],['السؤال الثاني: ضع علامة ✓ أو ✗ مع تصحيح الخطأ',pk('tf',2)],['السؤال الثالث: أجب عما يأتي',pk('why',2)],['السؤال الرابع: الخريطة',pk('map',2)]];
   let ans=0,sc=0;const tot=10;
   const out=document.createElement('div');
-  parts.forEach(([t,its])=>{h.insertAdjacentHTML('beforeend',`<h3>${t}</h3>`);its.forEach(q=>R(q,h,ok=>{ans++;if(ok)sc++;if(ans===tot){S.mock={s:sc,d:today()};save();out.innerHTML=`<h3>النتيجة</h3><p class="res">${ar(sc)} / ${ar(tot)}</p><p>${sc>=9?'مستوى امتحان ممتاز.':sc>=7?'كويس جدًا، راجع بنك الأخطاء وهتقفلها.':'راجع أقسام الدرس اللي لونها أحمر وبعدين جرب امتحان جديد.'}</p>`;out.scrollIntoView({behavior:'smooth',block:'center'})}}))});
+  parts.forEach(([t,its])=>{h.insertAdjacentHTML('beforeend',`<h3>${t}</h3>`);its.forEach(q=>R(q,h,ok=>{ans++;if(ok)sc++;if(ans===tot){S.mock={s:sc,d:today()};save();dash();out.innerHTML=`<h3>النتيجة</h3><p class="res">${ar(sc)} / ${ar(tot)}</p><p>${sc>=9?'مستوى امتحان ممتاز.':sc>=7?'كويس جدًا، راجع بنك الأخطاء وهتقفلها.':'راجع أقسام الدرس اللي لونها أحمر وبعدين جرب امتحان جديد.'}</p>`;out.scrollIntoView({behavior:'smooth',block:'center'})}}))});
   h.appendChild(out);
 }
 $('#mockGo').addEventListener('click',mockStart);
@@ -603,7 +617,7 @@ function report(){
   const mastered=Q.filter(q=>(S.it[q.id]||{b:0}).b>=3).length,seen=Q.filter(q=>S.it[q.id]).length;
   const t=`تقرير رحلة – دراسات تالتة إعدادي
 الدرس: موقع ومظاهر سطح قارات العالم الجديد
-أيام مذاكرة متتالية: ${ar(streak())}
+خطوات الدرس: ${ar(STEPS.filter(x=>isDone(x.k)).length)} من ${ar(STEPS.length)}
 أسئلة اتحلّت: ${ar(seen)} من ${ar(Q.length)}
 أسئلة ثابتة في الدماغ: ${ar(mastered)}
 أخطاء لسه بتتراجع: ${ar(Object.keys(S.mis).length)}
@@ -617,11 +631,104 @@ $('#cpRep').addEventListener('click',()=>{const t=$('#repTxt').textContent;try{n
 function show(t){
   document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
   document.querySelectorAll('main section.p').forEach(s=>s.classList.toggle('on',s.id==='p-'+t));
-  if(t==='rev')revStart();if(t==='mis')misStart();if(t==='rep')report();
-  if(t==='mock'&&!$('#mockHost').children.length)mockStart();
+  if(t==='rev'){revStart();$('#misHost').innerHTML=''}if(t==='plan'){renderPlan();report()}
 }
 document.querySelector('[role=tablist]').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b){show(b.dataset.t);window.scrollTo({top:document.querySelector('.tabs').offsetTop,behavior:'smooth'})}});
-dash();
+/* ===== lesson path ===== */
+const VIDS=[
+{src:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/f8da54ab-d37c-4fc0-bea9-9c9575d6cb3e.mp4',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/c75d711b-e1b0-4cfe-ad13-74551b2a1dd8.jpg',focus:['ترتيب القارات حسب المساحة: ٢٤٫٢ ← ١٧٫٨ ← ١٢٫٣ ← ٧٫٨','المحيط اللي بيفصل الأمريكتين عن كل قارة','دوائر العرض وموقع أستراليا'],meta:{"dur":250.4,"chapters":[{"t":0,"h":"المقدمة"},{"t":34.4,"h":"مساحات القارات"},{"t":80.0,"h":"طريقة سهلة لحفظ الأرقام"},{"t":98.6,"h":"المحيطان حول الأمريكتين"},{"t":117.6,"h":"امتداد أمريكا الشمالية"},{"t":132.9,"h":"امتداد أمريكا الجنوبية"},{"t":176.5,"h":"أستراليا: جزيرة كبيرة"},{"t":197.6,"h":"موقع أستراليا الفلكي"},{"t":210.2,"h":"اكتبها كده في الامتحان"},{"t":222.7,"h":"الخلاصة"}],"cues":[{"t":163.82,"resume":167.77,"id":"b3"}]}},
+{src:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/d21f7b40-d5a9-4daa-b225-2a9619d83c96.mp4',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/36677329-999f-4568-bd4a-0bdbcf69e805.jpg',focus:['قناة بنما: بتربط إيه، مين حفرها، وافتُتحت إمتى','الأهمية الاقتصادية والحضارية','جبال وهضبة وسهول وسواحل أمريكا الشمالية'],meta:{"dur":276.7,"chapters":[{"t":0,"h":"المقدمة"},{"t":25.5,"h":"الأهمية الاستراتيجية: قناة بنما"},{"t":48.0,"h":"بنما والسويس"},{"t":58.8,"h":"الأهمية الاقتصادية"},{"t":84.3,"h":"الأهمية الحضارية"},{"t":105.7,"h":"طريقة سهلة للحفظ"},{"t":138.7,"h":"جبال أمريكا الشمالية"},{"t":155.0,"h":"هضبة لابرادور"},{"t":169.0,"h":"السهول الوسطى والمسيسبي"},{"t":183.7,"h":"السهول الساحلية"},{"t":204.8,"h":"القاعدة الذهبية"},{"t":220.3,"h":"الجزر"},{"t":252.2,"h":"الخلاصة"}],"cues":[{"t":126.47,"resume":130.42,"id":"c3"},{"t":239.97,"resume":243.92,"id":"d5"}]}},
+{src:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/c60af382-2272-4129-b85e-1e9efd95dd7b.mp4',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/356ae559-4d66-497d-9f54-af45c589a859.jpg',focus:['الإنديز وهضبة البرازيل والأمازون','سطح أستراليا وأنهارها الموسمية','المقارنة: أستراليا = أمريكا الجنوبية في المراية'],meta:{"dur":236.6,"chapters":[{"t":0,"h":"المقدمة"},{"t":15.9,"h":"جبال الإنديز"},{"t":29.2,"h":"هضبة البرازيل"},{"t":39.6,"h":"سهول الأمازون"},{"t":62.1,"h":"سواحل أمريكا الجنوبية وجزرها"},{"t":98.6,"h":"السلسلة الجبلية العظمى"},{"t":118.0,"h":"هضبة غرب أستراليا"},{"t":129.3,"h":"الأنهار والسهول الفيضية"},{"t":149.9,"h":"سواحل أستراليا وجزرها"},{"t":166.8,"h":"المقارنة: المراية"},{"t":204.9,"h":"اكتبها كده في الامتحان"},{"t":221.9,"h":"الخلاصة"}],"cues":[{"t":89.99,"resume":93.94,"id":"e2"},{"t":192.93,"resume":196.88,"id":"f5"}]}}];
+const STEPS=[{k:'v1',m:5},{k:'v2',m:6},{k:'v3',m:5},{k:'sum',m:4},{k:'map',m:5},{k:'pair',m:3},{k:'mock',m:10}];
+S.done=S.done||{};
+const isDone=k=>/^v\d$/.test(k)?!!(S.done[k+'w']&&S.done[k+'q']):k==='map'?!!(S.done.map_am&&S.done.map_au):k==='mock'?!!S.mock:!!S.done[k];
+const mark=k=>{if(!S.done[k]){S.done[k]=1;const t=today();if(!S.days.includes(t))S.days.push(t);save();dash()}};
+const stepEl=k=>document.querySelector(`.st[data-k="${k}"]`);
+const tOf=k=>stepEl(k).querySelector('.tt b').textContent;
+const subOf=k=>stepEl(k).querySelector('.tt span').textContent;
+function openStep(k,scroll){
+  const li=stepEl(k),open=scroll?true:!li.classList.contains('open');
+  if(scroll)document.querySelectorAll('.st.open').forEach(x=>{x.classList.remove('open');x.querySelector('.sh').setAttribute('aria-expanded','false')});
+  li.classList.toggle('open',open);li.querySelector('.sh').setAttribute('aria-expanded',open);
+  if(scroll){show('path');setTimeout(()=>li.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+}
+document.querySelectorAll('.st .sh').forEach(b=>b.addEventListener('click',()=>openStep(b.closest('.st').dataset.k,false)));
+function dash(){
+  const du=dueIds().length,mi=Object.keys(S.mis).length;
+  $('#bDue').textContent=ar(du+mi);$('#bDue').hidden=!(du+mi);$('#bMis').textContent=ar(mi);
+  const nd=STEPS.filter(x=>isDone(x.k)).length,nx=STEPS.find(x=>!isDone(x.k));
+  $('#pbar').style.width=(nd/STEPS.length*100)+'%';$('#ptxt').textContent=`خلّصت ${ar(nd)} من ${ar(STEPS.length)} خطوات`;
+  STEPS.forEach((x,i)=>{const li=stepEl(x.k),d=isDone(x.k),c=nx&&nx.k===x.k;li.classList.toggle('done',d);li.classList.toggle('cur',!!c);
+    li.querySelector('.n').textContent=d?'✓':ar(i+1);li.querySelector('.tg').textContent=d?'تم':c?'الخطوة الجاية':`${ar(x.m)} دقايق`});
+  const left=STEPS.filter(x=>!isDone(x.k)).reduce((a,x)=>a+x.m,0);
+  let h;
+  if(nx){
+    const v=/^v\d$/.test(nx.k)&&S.done[nx.k+'w']&&!S.done[nx.k+'q'];
+    h=`<small>الخطوة الجاية · ${ar(STEPS.indexOf(nx)+1)} من ${ar(STEPS.length)} · فاضل حوالي ${ar(left)} دقيقة في الدرس</small><h2>${tOf(nx.k)}</h2><p>${v?'شفت الفيديو، فاضل تجاوب ٣ أسئلة سريعة.':subOf(nx.k)}</p><button class="go" data-open="${nx.k}">${nd?'كمّل':'يلا نبدأ'}</button>`;
+  }else h=`<small>الدرس الأول</small><h2>خلّصت الدرس كله</h2><p>دلوقتي المهم المراجعة اليومية علشان المعلومات تثبت.</p>`;
+  const extra=[];if(du)extra.push(`<button data-go="rev">مراجعة النهارده: ${ar(du)} سؤال</button>`);if(mi)extra.push(`<button data-go="rev">بنك الأخطاء: ${ar(mi)}</button>`);
+  const tp=todayPlan();if(tp)extra.push(`<button data-go="plan">النهارده في خطتك: ${tp}</button>`);
+  $('#mission').innerHTML=h+(extra.length?`<div class="also">${extra.join('')}</div>`:'');
+  $('#doneAll').hidden=!!nx;
+}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openStep(o.dataset.open,true);const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);window.scrollTo({top:document.querySelector('.tabs').offsetTop,behavior:'smooth'})}});
+/* quick questions after each video */
+document.querySelectorAll('.vq').forEach(el=>{
+  const ss=el.dataset.s.split(','),k=el.dataset.k;let n=0;
+  const pool=Q.filter(q=>ss.includes(q.s)&&q.t!=='map'&&!['b3','c3','d5','e2','f5'].includes(q.id));
+  const pick=[...shuf(pool.filter(q=>q.t==='mcq')).slice(0,1),...shuf(pool.filter(q=>q.t==='tf')).slice(0,1),...shuf(pool.filter(q=>q.t==='why')).slice(0,1)];
+  pick.forEach(q=>R(q,el,()=>{if(++n===pick.length){mark(k+'q');const nx=STEPS.find(x=>!isDone(x.k));if(nx)el.insertAdjacentHTML('beforeend',`<div class="row"><button class="next" data-open="${nx.k}">الخطوة الجاية: ${tOf(nx.k)}</button></div>`)}}));
+});
+const mmss=t=>ar(Math.floor(t/60))+':'+ar(String(Math.floor(t%60)).padStart(2,'0'));
+document.querySelectorAll('.vbox').forEach(box=>{
+  const vi=+box.dataset.v,V=VIDS[vi],k='v'+(vi+1);
+  box.innerHTML=`<div class="focus"><b>ركّز في الفيديو ده على:</b><ul>${V.focus.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+<div class="vp"><video controls playsinline preload="none" poster="${V.poster}" src="${V.src}" controlslist="nodownload"></video></div><div class="ov" hidden></div>
+<div class="vt"><span>${ar(Math.round(V.meta.dur/60))} دقايق تقريبًا · الفيديو هيقف ويسألك سؤال</span><span class="spd">السرعة ${[1,1.25,1.5].map(r=>`<button data-r="${r}" aria-pressed="${r===1}">${ar(String(r).replace('.','٫'))}x</button>`).join('')}</span></div>
+<ol class="chap">${V.meta.chapters.map(c=>`<li><button data-t="${c.t}"><span>${mmss(c.t)}</span>${c.h}</button></li>`).join('')}</ol>`;
+  const vid=box.querySelector('video'),ov=box.querySelector('.ov');const asked=new Set();let maxT=0;
+  box.querySelectorAll('.spd button').forEach(b=>b.addEventListener('click',()=>{vid.playbackRate=+b.dataset.r;box.querySelectorAll('.spd button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+  box.querySelectorAll('.chap button').forEach(b=>b.addEventListener('click',()=>{vid.currentTime=+b.dataset.t;vid.play().catch(()=>{})}));
+  vid.addEventListener('timeupdate',()=>{
+    const t=vid.currentTime;if(t<=maxT+2)maxT=Math.max(maxT,t);
+    box.querySelectorAll('.chap button').forEach((b,i,a)=>{const n=a[i+1];b.classList.toggle('on',t>=+b.dataset.t&&(!n||t<+n.dataset.t))});
+    if(maxT>=V.meta.dur*0.9&&!S.done[k+'w'])mark(k+'w');
+    const c=V.meta.cues.find(c=>!asked.has(c.id)&&t>=c.t&&t<c.resume);
+    if(c&&QI[c.id]){asked.add(c.id);vid.pause();try{if(document.fullscreenElement)document.exitFullscreen();if(vid.webkitDisplayingFullscreen)vid.webkitExitFullscreen()}catch(e){}
+      ov.hidden=false;ov.innerHTML='<h4>الفيديو وقف: جاوب السؤال ده وبعدين كمّل</h4>';ov.scrollIntoView({behavior:'smooth',block:'center'});R(QI[c.id],ov,()=>{const r=document.createElement('div');r.className='row';r.innerHTML='<button class="next">كمّل الفيديو ▶</button>';ov.appendChild(r);r.firstChild.focus();r.firstChild.addEventListener('click',()=>{ov.hidden=true;vid.currentTime=c.resume;vid.play().catch(()=>{})})})}
+  });
+  vid.addEventListener('ended',()=>{mark(k+'w');stepEl(k).querySelector('.vqw').scrollIntoView({behavior:'smooth',block:'start'})});
+});
+$('#sumDone').addEventListener('click',()=>{mark('sum');const nx=STEPS.find(x=>!isDone(x.k));if(nx)openStep(nx.k,true)});
+/* study plan */
+const LES=[['١','موقع ومظاهر سطح قارات العالم الجديد',1],['١','الحضارات القديمة في الأمريكتين'],['٢','تولية «محمد علي» حكم مصر وتثبيت دعائم حكمه'],['٢','«محمد علي» وبناء الدولة الحديثة في مصر'],['٢','مصر في عصر خلفاء «محمد علي»'],['٣','نظم الغابات والحشائش في قارات العالم الجديد'],['٣','النظم البيئية الصحراوية والمائية في قارات العالم الجديد'],['٣','التغير المناخي وتأثيره على النظم البيئية'],['٤','الثورة العرابية وبداية الاحتلال البريطاني لمصر'],['٤','كفاح الحركة الوطنية وبناء الوعي الوطني']];
+const fmtD=s=>new Date(s+'T00:00:00').toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'short'});
+function buildPlan(){
+  if(!S.exam)return null;const t=today();const days=Math.round((new Date(S.exam+'T00:00:00')-new Date(t+'T00:00:00'))/864e5);
+  if(days<1)return{msg:'ميعاد الامتحان ده عدّى أو النهارده. عدّل التاريخ لو محتاج.'};
+  const l1=STEPS.every(x=>isDone(x.k));const todo=LES.filter((l,i)=>!(i===0&&l1));
+  const rev=days>=6?Math.max(2,Math.round(days*0.2)):days>=3?1:0;const study=Math.max(1,days-rev);const per=study/todo.length;
+  const rows=[];
+  todo.forEach((l,i)=>{const a=Math.floor(i*per),b=Math.max(a,Math.floor((i+1)*per)-1);
+    const what=l[2]?STEPS.filter(x=>!isDone(x.k)).map(x=>tOf(x.k)).join('، '):'الدرس هيتفتح على رحلة قريبًا · لحد ما ينزل ذاكره من الكتاب وحل أسئلة الكراسة';
+    rows.push({a:addD(t,a),b:addD(t,b),h:`الوحدة ${l[0]}: ${l[1]}`,w:what})});
+  if(rev){rows.push({a:addD(t,study),b:addD(t,days-1),h:'مراجعة نهائية',w:'بنك الأخطاء + المراجعة اليومية + الامتحان المصغر لكل درس خلّصته + الملخصات'})}
+  return{days,rows,tight:per<1};
+}
+function todayPlan(){const P=buildPlan();if(!P||!P.rows)return'';const t=today();const r=P.rows.find(r=>r.a<=t&&t<=r.b);return r?r.h.replace(/^الوحدة \S+: /,''):''}
+function renderPlan(){
+  $('#examIn').value=S.exam||'';const P=buildPlan(),o=$('#planOut');
+  if(!P){o.innerHTML='<p class="bank">مفيش تاريخ لسه. اختار ميعاد الامتحان من فوق وهتظهر الخطة هنا.</p>';return}
+  if(P.msg){o.innerHTML=`<p class="bank">${P.msg}</p>`;return}
+  const t=today();
+  o.innerHTML=`<p><b>فاضل ${ar(P.days)} يوم على الامتحان.</b> ${P.tight?'الوقت ضيق: هتذاكر أكتر من درس في اليوم.':'كل يوم كمان: «مراجعة النهارده» حوالي ٥ دقايق.'}</p>
+<ol class="plan">${P.rows.map(r=>`<li class="${r.a<=t&&t<=r.b?'today':r.b<t?'past':''}"><span class="d">${fmtD(r.a)}${r.b!==r.a?' – '+fmtD(r.b):''}</span><span><b>${r.h}</b><br>${r.w}</span></li>`).join('')}</ol>
+<h3 style="font-size:16px;margin:14px 0 4px">منهج الترم الأول</h3><div class="cm2">${LES.map((l,i)=>`<div>الوحدة ${l[0]} · ${l[1]} <span>${i===0?(STEPS.every(x=>isDone(x.k))?'· خلّصته':'· متاح'):'· قريبًا'}</span></div>`).join('')}</div>`;
+}
+$('#examIn').addEventListener('change',e=>{S.exam=e.target.value;save();renderPlan();dash()});
+$('#misGo').addEventListener('click',misStart);
+
+dash();{const nx=STEPS.find(x=>!isDone(x.k));if(nx)openStep(nx.k,false)}
 }
 </script>
 </body>
