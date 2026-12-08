@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>رحلة — دراسات تالتة إعدادي</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="رحلة"><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script><link rel="preload" as="image" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/96e88d9b-a24e-4fec-bd85-8308256c0d7b.webp" fetchpriority="high">
 <meta name="description" content="دراسات تالتة إعدادي الترم الأول على رحلة: ١١ درس، كل درس فيديو قصير بيقف ويسألك، الدرس في صفحة، امتحان ١٠ أسئلة، ومراجعة يومية. الدرس الأول مجانًا.">
 <meta name="theme-color" content="#0b1a3a">
 <link rel="canonical" href="https://rehla-edu.com/g9/">
@@ -247,6 +248,12 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid 
 .wbk .wn{flex:none;background:var(--soft);border-radius:999px;padding:2px 10px;font-size:.85em}
 .wbk .whost:empty{display:none}.wbk .whost{margin:6px 0 12px}
 .uwr{flex-wrap:wrap}.uw.on{outline:2px solid var(--sea)}
+.ghero{position:relative;margin:0}.ghero img{display:block;width:100%;height:auto;aspect-ratio:1200/675;object-fit:cover;background:#1d3a2f;max-height:420px}
+.ghero:after{content:'';position:absolute;inset:0 0 auto;height:55%;background:linear-gradient(rgba(6,25,20,.75),transparent);pointer-events:none}
+.ghero h1{position:absolute;z-index:1;top:14px;inset-inline:0;margin:0;text-align:center;color:#fff;font-size:clamp(26px,6.5vw,44px);text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.night h3{margin:14px 0 6px}.nl{border-top:1px solid var(--line);padding:10px 0}.nl h4{margin:4px 0 6px;font-size:1.05em}.ns{margin:8px 0}.ns ul{margin:4px 0;padding-inline-start:20px}
+.nq{margin-top:8px}.nq>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--sea)}.ures{margin:6px 0;padding-inline-start:20px}.nu.on{outline:2px solid var(--sea)}
+body.gated .nav{display:none}
 
 </style>
 <script src="../config.js"></script>
@@ -257,7 +264,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid 
 <div id="app"></div>
 <footer class="wrap" style="padding:10px 0 30px;color:var(--mut);font-size:13px"><a href="../" style="color:inherit">رحلة</a> · <a href="../terms/" style="color:inherit">الشروط وسياسة الخصوصية</a> · المحتوى مبني على كتاب الطالب وكراسة التدريبات لترم أول ٢٠٢٧</footer>
 <script>
-window.GRADE={id:'g9',name:'تالتة إعدادي',maps:[['am','الأمريكتان'],['au','أستراليا']],units:[
+window.GRADE={hero:{src:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/96e88d9b-a24e-4fec-bd85-8308256c0d7b.webp',h:672,t:'العالم الجديد ومصر الحديثة',alt:'خريطة الأمريكتين وأستراليا وبوصلة قدام ماتشو بيتشو وهرم المايا وسفينة وقلعة القاهرة'},id:'g9',name:'تالتة إعدادي',maps:[['am','الأمريكتان'],['au','أستراليا']],units:[
 {id:'u1',n:'الوحدة الأولى',t:'الملامح الطبيعية والحضارية لقارات العالم الجديد',ls:['l1','l2','l3']},
 {id:'u2',n:'الوحدة الثانية',t:'مصر في عصر «محمد علي» وخلفائه',ls:['l4','l5','l6']},
 {id:'u3',n:'الوحدة الثالثة',t:'النظم البيئية في قارات العالم الجديد',ls:['l7','l8','l9']},
@@ -495,7 +502,7 @@ function videoBox(box,l){
 }
 /* ---------- screens ---------- */
 const app=()=>$('#app');
-let VIEW={s:'home'};
+let VIEW={s:'home'},TO='';
 function go(h){if(location.hash!==h)location.hash=h;else route()}
 function route(){const h=location.hash.replace('#','');
   if(/^l\d+$/.test(h)&&LT[h])VIEW={s:'lesson',l:h};else if(h==='rev'||h==='plan'||h==='acc')VIEW={s:h};else VIEW={s:'home'};render();window.scrollTo(0,0)}
@@ -503,12 +510,14 @@ function render(soft){
   document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===VIEW.s||(VIEW.s==='lesson'&&b.dataset.go==='home')?'page':'false'));
   const du=dueKeys().length+misKeys().length;const bd=$('#nDue');bd.textContent=ar(du);bd.hidden=!du;
   if(soft&&VIEW.s!=='home')return;
+  const gd=GATE.need();document.body.classList.toggle('gated',gd);if(gd)return GATE.front();
   if(VIEW.s==='lesson')return lessonScreen(VIEW.l);
   if(VIEW.s==='rev')return revScreen();
   if(VIEW.s==='plan')return planScreen();
   if(VIEW.s==='acc')return accScreen();
   homeScreen();
 }
+function heroHTML(){const H=GRD.hero;return H?`<div class="ghero"><img src="${H.src}" width="1200" height="${H.h||675}" alt="${H.alt}" fetchpriority="high"><h1>${H.t}</h1></div>`:''}
 function homeScreen(){
   const nx=nextStep(),done=ORDER.filter(coreDone).length,du=dueKeys().length,mi=misKeys().length;
   let hero;
@@ -516,8 +525,9 @@ function homeScreen(){
   else{const u=unitOf(nx.l),open=isOpen(nx.l);
     hero=`<small>خطوتك الجاية · ${u.n} · الدرس ${ORD[lnum(nx.l)-1]}</small><h2>${LT[nx.l]}</h2><p>${open?`${STEPN.find(s=>s[0]===nx.k)[1]} · الخطوة ${ar(['v','sum','test'].indexOf(nx.k)+1)} من ٣`:'الدرس ده محتاج اشتراك في الوحدة. الدرس الأول مجاني للتجربة.'}</p><button class="go" data-l="${nx.l}">${open?(nSteps(nx.l)?'كمّل':'يلا نبدأ'):'🔓 افتح الوحدة'}</button>`}
   const extra=[];if(du)extra.push(`<button data-go="rev">مراجعة النهارده: ${ar(du)} سؤال (٥ دقايق)</button>`);if(mi)extra.push(`<button data-go="rev">بنك الأخطاء: ${ar(mi)}</button>`);
+  if(ORDER.some(l=>isOpen(l)&&st(l).test))extra.push(`<button data-go="rev" data-to="termS">امتحان الترم التجريبي</button>`,`<button data-go="rev" data-to="nightS">ليلة الامتحان: ملخص كل وحدة</button>`);
   const tp=todayPlan();if(tp)extra.push(`<button data-go="plan">النهارده في خطتك: ${tp}</button>`);else if(!ST.exam)extra.push(`<button data-go="plan">حدد ميعاد الامتحان واعمل خطتك</button>`);
-  app().innerHTML=`<section class="top"><div class="wrap"><small>دراسات ${GRD.name} · الترم الأول</small>
+  app().innerHTML=`${heroHTML()}<section class="top"><div class="wrap"><small>دراسات ${GRD.name} · الترم الأول</small>
 ${GRD.route?routeSVG(nx):''}<div class="prog"><div class="pb"><i style="width:${done/ORDER.length*100}%"></i></div><span>خلّصت ${ar(done)} من ${ar(ORDER.length)} درس</span></div>
 <div class="mission">${hero}${extra.length?`<div class="also">${extra.join('')}</div>`:''}</div></div></section>
 <main class="wrap">${GRD.route?passport():''}<div class="howto"><b>طريقتك في كل درس (نفس الترتيب دايمًا):</b><ol><li>شاهد الفيديو وجاوب</li><li>اقرا الدرس في صفحة</li><li>امتحان الدرس</li><li>ثبّت بالمراجعة اليومية</li></ol></div>
@@ -624,16 +634,48 @@ function mapTabInit(l){let mm=GRD.maps[0][0],md='ex';
       el.innerHTML=`<p class="score">سؤال ${ar(i+1)} من ${ar(mq.length)} · صح ${ar(sc)}</p>`;R(QI[l+':m_'+mq[i].id],el,ok=>{if(ok)sc++;const r=document.createElement('div');r.className='row';r.innerHTML='<button class="next">التالي</button>';el.appendChild(r);r.firstChild.addEventListener('click',()=>{i++;step()})})};step()};
   document.querySelectorAll('[data-mm]').forEach(b=>b.addEventListener('click',()=>{mm=b.dataset.mm;document.querySelectorAll('[data-mm]').forEach(y=>y.setAttribute('aria-pressed',y===b));run()}));
   document.querySelectorAll('[data-md]').forEach(b=>b.addEventListener('click',()=>{md=b.dataset.md;document.querySelectorAll('[data-md]').forEach(y=>y.setAttribute('aria-pressed',y===b));run()}));run()}
+function termStart(){
+  const ls=ORDER.filter(isOpen);ls.forEach(register);const h=$('#termHost');h.innerHTML='';
+  const Q=ls.flatMap(l=>CONTENT[l].Q||[]),WB=ls.flatMap(l=>CONTENT[l].WB||[]);
+  const spread=(arr,n)=>{const by={};shuf(arr).forEach(q=>(by[q.l]=by[q.l]||[]).push(q));const out=[];let k=0;const L=shuf(Object.keys(by));while(out.length<n&&L.some(l=>by[l].length)){const l=L[k++%L.length];if(by[l].length)out.push(by[l].pop())}return out};
+  const parts=[['السؤال الأول: اختر الإجابة الصحيحة',spread(Q.filter(q=>q.t==='mcq'),5)],['السؤال الثاني: ضع علامة ✓ أو ✗ مع تصحيح الخطأ',spread(Q.filter(q=>q.t==='tf'),5)],
+    ['السؤال الثالث: أكمل',spread(WB.filter(q=>q.ty==='أكمل'),3)],['السؤال الرابع: بم تفسر؟',spread(Q.filter(q=>q.t==='why'),3)],
+    ['السؤال الخامس: دلل – ما النتائج – ما العلاقة',spread(WB.filter(q=>['دلل وأثبت','ما النتائج','ما العلاقة','ما المقصود'].includes(q.ty)),4)],['السؤال السادس: الخريطة',spread(Q.filter(q=>q.t==='map'),2)]].filter(p=>p[1].length);
+  const T=parts.reduce((a,p)=>a+p[1].length,0);if(!T){h.innerHTML='<p class="empty">مفيش أسئلة كفاية لسه.</p>';return}
+  const t0=Date.now(),clk=document.createElement('p');clk.className='score';h.appendChild(clk);
+  const tick=setInterval(()=>{if(!document.body.contains(clk))return clearInterval(tick);clk.textContent=`${ar(T)} سؤال · الوقت: ${mmss((Date.now()-t0)/1000)} · جاوبت ${ar(ans)}`},1000);
+  if(ls.length<ORDER.length)h.insertAdjacentHTML('beforeend',`<p class="bank">الامتحان ده من الدروس المفتوحة عندك بس (${ar(ls.length)} من ${ar(ORDER.length)} درس).</p>`);
+  let ans=0,sc=0;const byU={},out=document.createElement('div');
+  parts.forEach(([t,its])=>{h.insertAdjacentHTML('beforeend',`<h3>${t}</h3>`);its.forEach(q=>R(q,h,ok=>{const u=unitOf(q.l).id;byU[u]=byU[u]||[0,0];byU[u][1]++;if(ok){sc++;byU[u][0]++}
+    if(++ans===T){clearInterval(tick);ST.term={s:sc,n:T,d:today()};touch();save();const pc=Math.round(sc/T*100);
+      const weak=Object.entries(byU).filter(([,v])=>v[1]>=2).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1])[0];
+      out.innerHTML=`<h3>النتيجة</h3><p class="res">${ar(sc)} / ${ar(T)}</p><p>${pc>=90?'مستوى ممتاز، كمّل كده.':pc>=70?'كويس جدًا. راجع اللي غلطت فيه في بنك الأخطاء.':'محتاج مراجعة. ابدأ بـ «ليلة الامتحان» للوحدة الأضعف، وبعدين بنك الأخطاء.'} الوقت: ${mmss((Date.now()-t0)/1000)}.</p>${weak&&weak[1][0]<weak[1][1]?`<p>أضعف وحدة: <b>${UNITS.find(u=>u.id===weak[0]).n}</b> (${ar(weak[1][0])} من ${ar(weak[1][1])}).</p>`:''}<ul class="ures">${UNITS.filter(u=>byU[u.id]).map(u=>`<li>${u.n}: ${ar(byU[u.id][0])} من ${ar(byU[u.id][1])}</li>`).join('')}</ul>`;
+      out.scrollIntoView({behavior:'smooth',block:'center'});render(true)}}))});
+  h.appendChild(out);
+}
+function nightHTML(u){
+  const ls=u.ls.filter(isOpen);ls.forEach(register);
+  return `<div class="night"><h3>${u.n}: ${u.t}</h3>${ls.map(l=>{const C=CONTENT[l];const qs=C.ques||(C.Q||[]).filter(q=>q.t==='why').map(q=>[q.q,q.m]);
+    return `<article class="nl"><h4>الدرس ${ORD[lnum(l)-1]}: ${LT[l]}</h4>${(C.focus||[]).length?`<p class="hint">أهم حاجة: ${C.focus.join(' · ')}</p>`:''}
+${(C.sec||[]).map(s=>`<div class="ns"><b>${s.h}</b>${s.hook||s.ex?`${s.hook?`<div class="hook"><b>خليها في دماغك</b>${s.hook}</div>`:''}${s.ex?`<div class="ex"><b>اكتبها كده في الامتحان</b>${s.ex}</div>`:''}`:`<ul>${s.pts.slice(0,4).map(p=>`<li>${p}</li>`).join('')}</ul>`}</div>`).join('')}
+${qs.length?`<details class="nq"><summary>الأسئلة المتوقعة (${ar(qs.length)})</summary>${qs.map(([q,a])=>`<details class="qa"><summary>${q}</summary><p>${a}</p></details>`).join('')}</details>`:''}</article>`}).join('')}
+${u.ls.some(l=>!isOpen(l))?`<p class="bank">باقي دروس الوحدة دي محتاجة اشتراك.</p>`:''}</div>`;
+}
 function revScreen(){
   ORDER.filter(isOpen).forEach(register);
   const UW=UNITS.map(u=>[u,u.ls.filter(isOpen).flatMap(l=>(CONTENT[l].WB||[]).filter(q=>!WNO.has(q.ty)))]).filter(x=>x[1].length);
   app().innerHTML=`<section class="top slim"><div class="wrap"><button class="back" data-go="home">→ كل الدروس</button><h1>المراجعة</h1></div></section><main class="wrap">
 <div class="sec"><h2>مراجعة النهارده</h2><p>أسئلة من الدروس اللي ذاكرتها، بترجعلك قبل ما تنساها. حوالي ٥ دقايق.</p><div class="row"><button class="next" id="revGo">ابدأ</button></div><div id="revHost"></div></div>
 <div class="sec"><h2>بنك الأخطاء <span class="badge">${ar(misKeys().length)}</span></h2><p>كل سؤال غلطت فيه بيستناك هنا، وبيخرج لما تجاوبه صح <b>٣ مرات</b>.</p><div class="row"><button class="next" id="misGo">ابدأ أخطائي</button></div><div id="misHost"></div></div>
-${UW.length?`<div class="sec"><h2>راجع وحدة كاملة</h2><p>١٢ سؤال متنوع من كتاب الأداءات والتقييمات على الوحدة كلها، زي التدريب الشهري. الأسئلة اللي لسه ما جاوبتهاش صح بتطلع الأول.</p><div class="row uwr">${UW.map(([u],i)=>`<button class="uw" data-i="${i}">${u.n}</button>`).join('')}</div><div id="uwHost"></div></div>`:''}</main>`;
+<div class="sec" id="termS"><h2>امتحان الترم التجريبي</h2><p>امتحان واحد بنفس ترتيب ورقة امتحان آخر الترم (اختر، صح وخطأ، أكمل، بم تفسر، دلل، الخريطة) من كل الدروس المفتوحة عندك، وفي الآخر هتعرف أضعف وحدة عندك.${ST.term?` آخر نتيجة: <b>${ar(ST.term.s)} من ${ar(ST.term.n)}</b>.`:''}</p><div class="row"><button class="next" id="termGo">${ST.term?'امتحان جديد':'ابدأ الامتحان'}</button></div><div id="termHost"></div></div>
+${UW.length?`<div class="sec"><h2>راجع وحدة كاملة</h2><p>١٢ سؤال متنوع من كتاب الأداءات والتقييمات على الوحدة كلها، زي التدريب الشهري. الأسئلة اللي لسه ما جاوبتهاش صح بتطلع الأول.</p><div class="row uwr">${UW.map(([u],i)=>`<button class="uw" data-i="${i}">${u.n}</button>`).join('')}</div><div id="uwHost"></div></div>`:''}
+<div class="sec" id="nightS"><h2>ليلة الامتحان</h2><p>ملخص الوحدة كلها في صفحة واحدة: أهم النقط، و«اكتبها كده في الامتحان»، والأسئلة المتوقعة بإجاباتها. اقراها قبل الامتحان بيوم.</p><div class="row uwr">${UNITS.filter(u=>u.ls.some(isOpen)).map(u=>`<button class="nu" data-u="${u.id}">${u.n}</button>`).join('')}</div><div id="nightHost"></div></div></main>`;
   $('#revGo').addEventListener('click',()=>{let k=shuf(dueKeys()).slice(0,12);if(k.length<6){const seen=new Set(k);const fresh=shuf(Object.keys(QI).filter(x=>{const q=QI[x];return isOpen(q.l)&&st(q.l).test&&!seen.has(x)&&q.t!=='map'&&!(q.t==='wb'&&WNO.has(q.ty))}));k=k.concat(fresh.slice(0,8-k.length))}
     session($('#revHost'),k,'لسه مفيش أسئلة للمراجعة. خلّص امتحان أول درس وهتلاقي أسئلته هنا.','الصح هيرجعلك بعد فترة أطول، والغلط هيرجع بكرة.')});
   document.querySelectorAll('.uw').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.uw').forEach(x=>x.classList.toggle('on',x===b));session($('#uwHost'),pri(UW[+b.dataset.i][1]).slice(0,12).map(q=>q.key),'','اللي غلطت فيه راح بنك الأخطاء.')}));
+  $('#termGo').addEventListener('click',termStart);
+  document.querySelectorAll('.nu').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nu').forEach(x=>x.classList.toggle('on',x===b));$('#nightHost').innerHTML=nightHTML(UNITS.find(u=>u.id===b.dataset.u))}));
+  if(TO){const el=document.getElementById(TO);TO='';if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),60)}
   $('#misGo').addEventListener('click',()=>session($('#misHost'),shuf(misKeys()),'البنك فاضي. أي سؤال تغلط فيه هيتحفظ هنا لحد ما تتقنه.','اللي وصل لـ ٣ مرات صح خرج من البنك.'));
 }
 function buildPlan(){
@@ -644,7 +686,7 @@ function buildPlan(){
   const rows=todo.map((l,i)=>{const a=Math.floor(i*per),b=Math.max(a,Math.floor((i+1)*per)-1);const s=st(l);
     const w=!isOpen(l)?'محتاج اشتراك الوحدة':[!s.v&&'الفيديو',!s.sum&&'الدرس في صفحة',!s.test&&'امتحان الدرس'].filter(Boolean).join(' ← ');
     return{a:addD(t,a),b:addD(t,b),h:LT[l],w,l}});
-  if(rev)rows.push({a:addD(t,study),b:addD(t,days-1),h:'مراجعة نهائية',w:'بنك الأخطاء + المراجعة اليومية + امتحان جديد لكل درس'});
+  if(rev)rows.push({a:addD(t,study),b:addD(t,days-1),h:'مراجعة نهائية',w:'امتحان الترم التجريبي + «ليلة الامتحان» لكل وحدة + بنك الأخطاء'});
   return{days,rows,tight:todo.length&&per<1};
 }
 function todayPlan(){const P=buildPlan();if(!P||!P.rows)return'';const t=today();const r=P.rows.find(r=>r.a<=t&&t<=r.b);return r?r.h:''}
@@ -664,7 +706,7 @@ function planScreen(){
 }
 /* ---------- account / gate (filled by auth module) ---------- */
 const LOADING='<main class="wrap"><p class="empty">جاري التحميل…</p></main>';
-let GATE={lock:l=>{app().innerHTML=LOADING},acc:()=>{app().innerHTML=LOADING}};
+let GATE={lock:l=>{app().innerHTML=LOADING},acc:()=>{app().innerHTML=LOADING},need:()=>true,front:()=>{app().innerHTML=LOADING}};
 function lockScreen(l){GATE.lock(l)}
 function accScreen(){GATE.acc()}
 /* ---------- events ---------- */
@@ -672,11 +714,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-l],[data-g
   if(t.classList.contains('sh')){openStep(t.closest('.st').dataset.k,false);return}
   if(t.dataset.open){openStep(t.dataset.open,true);return}
   if(t.dataset.l){go('#'+t.dataset.l);return}
-  if(t.dataset.go){go(t.dataset.go==='home'?'#':'#'+t.dataset.go)}});
+  if(t.dataset.go){TO=t.dataset.to||'';go(t.dataset.go==='home'?'#':'#'+t.dataset.go)}});
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('g[data-l]')){e.preventDefault();go('#'+e.target.dataset.l)}});
 register('l1');
-window.G9={ORDER,route,render,CONTENT,register,setEnt:(s,me)=>{ENT=s;ME=me;Object.keys(CONTENT).forEach(register)},GATE,UNITS,LT,isOpen,esc,ar,go,isPaidUnit};
+window.G9={heroHTML,ORDER,route,render,CONTENT,register,setEnt:(s,me)=>{ENT=s;ME=me;Object.keys(CONTENT).forEach(register)},GATE,UNITS,LT,isOpen,esc,ar,go,isPaidUnit};
 route();
 
 </script>
@@ -698,7 +740,7 @@ const DEV=(()=>{let d=null;try{d=localStorage.getItem('rehla-dev')}catch(e){}if(
 let auth=null,db=null,S={st:'boot'},ENT=new Set();
 try{const fb=initializeApp(CFG.firebase||{});auth=getAuth(fb);db=getFirestore(fb)}catch(e){S={st:'err'}}
 
-const shell=(title,body,back=true)=>{app().innerHTML=`<section class="top slim"><div class="wrap">${back?'<button class="back" data-go="home">→ كل الدروس</button>':''}<h1>${title}</h1></div></section><main class="wrap"><div class="sec gate">${body}</div></main>`;window.scrollTo(0,0)};
+const shell=(title,body,back=true)=>{app().innerHTML=`${back?'':G.heroHTML()}<section class="top slim"><div class="wrap">${back?'<button class="back" data-go="home">→ كل الدروس</button>':''}<h1>${title}</h1></div></section><main class="wrap"><div class="sec gate">${body}</div></main>`;window.scrollTo(0,0)};
 const whatsBtn=t=>CFG.whatsappLink?`<a class="wa" href="${esc(CFG.whatsappLink)}" target="_blank" rel="noopener">${t||'كلّمنا على واتساب'}</a>`:'';
 const terms=`<div class="note"><b>مهم قبل الدفع</b><ul><li>الاشتراك ساري لحد <b>نهاية الترم الأول</b>.</li><li>كل اشتراك <b>لطالب واحد</b> وبيشتغل على <b>${devTxt}</b>، ومينفعش يتشارك.</li><li>لو غيّرت الموبايل، كلّمنا على واتساب وننقلك الحساب.</li><li><b>استرجاع كامل خلال ٣ أيام</b> من التفعيل لو الموقع مش مناسب.</li><li><a href="../terms/" target="_blank" rel="noopener">اقرا الشروط وسياسة الخصوصية كاملة</a></li></ul></div>`;
 const what=`<ul class="inc"><li><b>${G.ar(G.ORDER.length)} درس</b> في ${G.ar(UNITS.length)} وحدات، كل درس: فيديو قصير بيقف ويسألك ← الدرس في صفحة ← امتحان ١٠ أسئلة ← مراجعة يومية.</li><li>كل نقطة في كتاب المدرسة، وجمل جاهزة تكتبها في الامتحان، وأسئلة الامتحان المتوقعة، وكل أسئلة كتاب الأداءات والتقييمات بإجاباتها النموذجية.</li><li>بنك أخطاء، وخطة لحد يوم الامتحان، وتقرير لولي الأمر.</li></ul>`;
@@ -711,8 +753,9 @@ async function login(){if(!auth)return;const p=new GoogleAuthProvider();p.setCus
 const out=()=>signOut(auth).then(()=>{location.hash='';location.reload()});
 
 function loginView(l){
-  shell(l?'افتح الدرس ده':'حسابي',`${l?`<p><b>${LT[l]}</b> جزء من ${G.UNITS.find(u=>u.ls.includes(l)).n}. الدرس الأول مجاني، وباقي الدروس بالاشتراك.</p>`:'<p>الدرس الأول مجاني من غير حساب. علشان تفتح باقي الدروس، ادخل بحساب Google.</p>'}${what}${priceLine}
-<button class="next big" id="lg">الدخول بحساب Google</button>${S.msg?`<p class="err">${S.msg}</p>`:''}<p class="hint">لو الزرار ماشتغلش، افتح اللينك من Chrome أو Safari مش من جوه تطبيق تاني.</p>`);
+  const lsn=l&&G.UNITS.find(u=>u.ls.includes(l));
+  shell(lsn?'افتح الدرس ده':'ابدأ رحلتك',`${lsn?`<p><b>${LT[l]}</b> جزء من ${lsn.n}. ادخل بحساب Google الأول؛ الدرس الأول مجاني، وباقي الدروس بالاشتراك.</p>`:`<p>ادخل بحساب Google علشان تبدأ. <b>الدرس الأول مجاني</b>، وباقي الدروس بالاشتراك.</p>`}${what}${priceLine}
+<button class="next big" id="lg">الدخول بحساب Google</button>${S.msg?`<p class="err">${S.msg}</p>`:''}<p class="hint">لو الزرار ماشتغلش، افتح اللينك من Chrome أو Safari مش من جوه تطبيق تاني.</p>`,false);
   document.getElementById('lg').onclick=login}
 
 function regView(){const u=S.u;
@@ -721,7 +764,7 @@ function regView(){const u=S.u;
 <label class="dl" for="rc">المدرسة</label><input class="in" type="text" id="rc" maxlength="40" autocomplete="off">
 <label class="dl" for="rp">رقم واتساب ولي الأمر</label><input class="in" type="text" id="rp" maxlength="15" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
 <label class="ck"><input type="checkbox" id="rk"><span>أنا <b>ولي أمر الطالب</b> (أو الطالب بموافقة ولي أمره)، وموافق على <a href="../terms/" target="_blank" rel="noopener">الشروط وسياسة الخصوصية</a>.</span></label>
-<div class="row"><button class="next big" id="rg">تسجيل</button><button id="lo">خروج</button></div><p class="err" id="re" aria-live="polite"></p>`);
+<div class="row"><button class="next big" id="rg">تسجيل</button><button id="lo">خروج</button></div><p class="err" id="re" aria-live="polite"></p>`,false);
   document.getElementById('lo').onclick=out;
   document.getElementById('rg').onclick=async()=>{const v=id=>document.getElementById(id).value.trim(),er=document.getElementById('re');
     const student=v('rs'),school=v('rc'),phone=v('rp').replace(/[^0-9+]/g,'');
@@ -802,6 +845,7 @@ async function load(u){
   S={st:'active',u,p};G.setEnt(ENT,p);mark(p.student);G.render();
 }
 G.GATE.lock=l=>view(l);G.GATE.acc=()=>accView();
+G.GATE.need=()=>['boot','loading','err','anon','noreg'].includes(S.st);G.GATE.front=()=>view(null);
 if(auth){getRedirectResult(auth).catch(()=>{});
   onAuthStateChanged(auth,u=>{if(u)load(u);else{S={st:'anon'};ENT=new Set();G.setEnt(ENT,null);G.render()}})}
 else G.render();
