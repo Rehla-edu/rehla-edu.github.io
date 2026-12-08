@@ -104,14 +104,14 @@ app.innerHTML=`<header><h1>لوحة الأدمن 🔐</h1><button class="btn o" 
 ${list.length?list.map(u=>{const k=state(u),wa=String(u.phone||'').replace(/[^0-9]/g,'').replace(/^0/,'20');return `<div class="card u" data-id="${esc(u.id)}">
 <div><div class="nm">${esc(u.student)} <span class="tag ${k}">${LBL[k]}</span> ${gradesOf(u).map(g=>`<span class="tag">${GR.find(x=>x[0]===g)[1]}</span>`).join(' ')}</div><div class="small">🏫 ${esc(u.school)}</div><div class="small" dir="ltr" style="text-align:right">📧 ${esc(u.email)}</div><div class="small">📱 <a href="https://wa.me/${wa}" target="_blank" rel="noopener" dir="ltr">${esc(u.phone)}</a> • سجّل ${fmtD(u.createdAt)} • الأجهزة: ${(u.devices||[]).length}/2</div><div class="row2"><button class="btn o" data-a="dev">مسح الأجهزة 📱</button><button class="btn o" data-a="del">حذف 🗑️</button></div></div>
 <div class="acts">${GR.map(([g,gn])=>{const a=acc(u,g),rel=gradesOf(u).includes(g);const body=`<div class="gb" data-g="${g}"><div class="small"><b>${gn}</b> ${a.has?`<span class="tag ${a.on?'active':a.stopped?'stopped':'exp'}">${a.on?'مفعّل':a.stopped?'موقوف':'خلص'}</span> لحد ${fmtD(a.until)} • ${uTxt1(a)}`:'<span class="tag pending">مش مفعّل</span>'}${(u.want||[]).includes(g)&&!a.on?' • <b>طالب الصف ده</b>':''}</div><div class="uchk" role="group" aria-label="وحدات ${gn}">${UN.map(x=>`<label><input type="checkbox" value="${x[0]}"${a.has&&a.units.includes(x[0])?' checked':''}> ${x[1]}</label>`).join('')}</div><div class="row2"><input type="date" class="dt" value="${a.until?a.until.toDate().toISOString().slice(0,10):(CFG.defaultUntil||'')}" aria-label="لحد إمتى"><button class="btn g" data-a="on">${a.on?'تحديث':'تفعيل ✅'}</button>${a.on?'<button class="btn r" data-a="off">إيقاف ⛔</button>':''}</div></div>`;return rel?body:`<details class="gx"><summary>تفعيل ${gn}</summary>${body}</details>`}).join('')}</div></div></div>`}).join(''):'<div class="card small">مفيش حد هنا.</div>'}
-<div class="card"><h2 style="font-size:24px">📦 رفع المحتوى</h2><p class="small">اختار ملف <b>rehla-content.json</b> من على جهازك وارفعه مرة واحدة – بيرفع الوحدات الأربعة والدرس المجاني مع بعض. ولتالتة إعدادي ارفع ملف <b>rehla-g9-content.json</b> بنفس الطريقة. (ماتحطهمش أبداً على GitHub.)</p><input type="file" id="cf" accept=".json,application/json"><button class="btn y" id="cu" style="margin-top:10px">رفع ⬆️</button><p class="msg" id="cm"></p></div>`;
+<div class="card"><h2 style="font-size:24px">📦 رفع المحتوى</h2><p class="small">اختار ملفات المحتوى كلها مرة واحدة (أولى <b>rehla-content.json</b> • تانية <b>rehla-g8-content.json</b> • تالتة <b>rehla-g9-content.json</b>) ودوس رفع. ممكن تختار ملف واحد بس كمان. كل صف بيترفع لوحده، ورفع صف <b>مش بيمسح</b> صف تاني. (ماتحطهمش أبداً على GitHub.)</p><input type="file" id="cf" accept=".json,application/json" multiple><p class="small" id="cfl"></p><button class="btn y" id="cu" style="margin-top:10px">رفع ⬆️</button><p class="msg" id="cm"></p></div>`;
 document.getElementById('lo').onclick=()=>signOut(auth).then(()=>location.reload());
 document.getElementById('rl').onclick=load;
 app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
 app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gf=b.dataset.g;render()});
 const qi=document.getElementById('q');qi.oninput=()=>{q=qi.value.trim().toLowerCase();const p=qi.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)};
 app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.closest('[data-id]'),b.dataset.a,b.closest('[data-g]')));
-document.getElementById('cu').onclick=upload}
+document.getElementById('cu').onclick=upload;document.getElementById('cf').onchange=e=>{const n=[...e.target.files].map(f=>f.name);document.getElementById('cfl').textContent=n.length>1?'هيترفع: '+n.join(' • '):''}}
 
 async function act(card,a,gbox){const id=card.dataset.id,u=users.find(x=>x.id===id),ref=doc(db,'users',id),g=gbox&&gbox.dataset.g;
 card.querySelectorAll('button').forEach(b=>b.disabled=true);
@@ -129,18 +129,21 @@ function uTxt1(a){return a.units.includes('all')?'🌟 الترم كله':a.unit
 function uTxt(u){return GR.map(([g,gn])=>{const a=acc(u,g);return a.on?gn+': '+uTxt1(a):''}).filter(Boolean).join(' | ')||'—'}
 function alertBox(card,t){card.querySelectorAll('button').forEach(b=>b.disabled=false);let m=card.querySelector('.msg');if(!m){m=document.createElement('p');m.className='msg';card.appendChild(m)}m.style.color='var(--bad)';m.textContent=t}
 
-async function upload(){const f=document.getElementById('cf').files[0],m=document.getElementById('cm');
-if(!f){m.textContent='اختار الملف الأول';return}
-const txt=await f.text();let d;try{d=JSON.parse(txt)}catch(e){m.textContent='الملف ده مش JSON سليم';return}
+async function upload(){const fs=[...document.getElementById('cf').files],m=document.getElementById('cm');
+if(!fs.length){m.textContent='اختار الملف الأول';return}
+m.style.color='';const res=[];let bad=false;
+for(const f of fs){const r=await upOne(f,t=>{m.textContent=f.name+': '+t});res.push(r);if(r.startsWith('❌'))bad=true}
+m.style.color=bad?'var(--bad)':'var(--ok)';m.innerHTML=res.map(esc).join('<br>')}
+async function upOne(f,say){let d;try{d=JSON.parse(await f.text())}catch(e){return '❌ '+f.name+': الملف ده مش JSON سليم'}
 const docs=d.docs&&typeof d.docs==='object'?d.docs:(Array.isArray(d.S)?{[d.preview===true?'preview':(d.unit||CFG.contentId||'g7-t1')]:d}:null);
-if(!docs){m.textContent='ده مش ملف المحتوى الصح';return}
-m.style.color='';m.textContent='جاري الرفع…';const done=[];
+if(!docs)return '❌ '+f.name+': ده مش ملف المحتوى الصح';
+const done=[];
 try{for(const [id,v] of Object.entries(docs)){const j=JSON.stringify(v);if(j.length>950000)throw new Error(id+' كبير أوي');
-await setDoc(doc(db,'content',id),{json:j,updatedAt:serverTimestamp()});done.push(v.L?`${id} (${Object.keys(v.L).length} درس)`:`${id} (${(v.S||[]).length} درس • ${(v.W||[]).length} عنصر)`);m.textContent='جاري الرفع… '+done.length+'/'+Object.keys(docs).length}
+await setDoc(doc(db,'content',id),{json:j,updatedAt:serverTimestamp()});done.push(v.L?`${id} (${Object.keys(v.L).length} درس)`:`${id} (${(v.S||[]).length} درس • ${(v.W||[]).length} عنصر)`);say('جاري الرفع… '+done.length+'/'+Object.keys(docs).length)}
 const im=d.imgs&&typeof d.imgs==='object'?Object.entries(d.imgs):[];let ic=0;
-for(const [n,u] of im){if(u.length>950000)throw new Error('صورة '+n+' كبيرة');await setDoc(doc(db,'img',n),{d:u});ic++;if(ic%5===0)m.textContent='جاري رفع الخرايط… '+ic+'/'+im.length}
-m.style.color='var(--ok)';m.textContent='✅ اترفع: '+done.join(' – ')+(im.length?` • و${ic} خريطة/صورة 🗺️`:'')}
-catch(e){m.style.color='var(--bad)';m.textContent='مارفعش: '+(e.code||e.message)+(done.length?' (اللي اترفع: '+done.join(' – ')+')':'')}}
+for(const [n,u] of im){if(u.length>950000)throw new Error('صورة '+n+' كبيرة');await setDoc(doc(db,'img',n),{d:u});ic++;if(ic%5===0)say('جاري رفع الخرايط… '+ic+'/'+im.length)}
+return '✅ '+f.name+': '+done.join(' – ')+(im.length?` • و${ic} خريطة/صورة 🗺️`:'')}
+catch(e){return '❌ '+f.name+': مارفعش: '+(e.code||e.message)+(done.length?' (اللي اترفع: '+done.join(' – ')+')':'')}}
 
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 onAuthStateChanged(auth,async u=>{if(!u)return login();
