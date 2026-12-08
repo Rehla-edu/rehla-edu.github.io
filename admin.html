@@ -38,6 +38,7 @@ input[type=search]{width:100%;margin-top:12px}
 a{color:inherit}
 .msg{margin-top:10px;font-weight:800}
 @media(max-width:700px){.u{grid-template-columns:1fr}.acts{justify-content:flex-start}}
+.gb{border:1px solid #ddd;border-radius:12px;padding:8px 10px;margin-bottom:8px;width:100%}.gx{width:100%}.gx summary{cursor:pointer;font-size:14px;padding:4px 0}.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
 .uchk{display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:8px;font-size:15px}.uchk label{display:flex;align-items:center;gap:4px;background:var(--bg,#f5f5f5);padding:4px 10px;border-radius:10px}
 </style>
 </head>
@@ -47,16 +48,21 @@ a{color:inherit}
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,deleteField,collection,getDocs,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
 {
 const CFG=window.APP_CONFIG||{};
 const fb=initializeApp(CFG.firebase||{}),auth=getAuth(fb),db=getFirestore(fb);
 const app=document.getElementById('app');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let users=[],filter='pending',q='',gf='';
-const gr=u=>u.grade==='g9'?'g9':'g7';const GL={g7:'أولى إعدادي',g9:'تالتة إعدادي'};
 const fmtD=t=>t?t.toDate().toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}):'—';
-const state=u=>u.status==='active'?(u.until&&u.until.toDate()>new Date()?'active':'exp'):(u.status||'pending');
+const GR=[['g7','أولى إعدادي'],['g8','تانية إعدادي'],['g9','تالتة إعدادي']];
+function acc(u,g){const s=(u.subs||{})[g],now=new Date();
+if(s&&s.until)return{has:1,on:s.until.toDate()>now,until:s.until,units:Array.isArray(s.units)&&s.units.length?s.units:['all'],src:'sub'};
+if((u.grade||'g7')===g&&(u.status==='active'||u.status==='stopped'))return{has:1,on:u.status==='active'&&!!u.until&&u.until.toDate()>now,stopped:u.status==='stopped',until:u.until,units:Array.isArray(u.units)&&u.units.length?u.units:['all'],src:'legacy'};
+return{has:0,on:false}}
+const state=u=>{const a=GR.map(g=>acc(u,g[0]));if(a.some(x=>x.on))return'active';if(a.some(x=>x.has&&!x.stopped))return'exp';if(a.some(x=>x.stopped))return'stopped';return'pending'};
+const gradesOf=u=>{const r=GR.map(g=>g[0]).filter(g=>acc(u,g).has||(u.want||[]).includes(g)||u.grade===g);return r.length?r:['g7']};
 const LBL={pending:'مستني التفعيل',active:'مفعّل',exp:'الاشتراك خلص',stopped:'موقوف'};
 
 function login(msg){app.innerHTML=`<header><h1>لوحة الأدمن 🔐</h1></header><div class="card"><p>ادخل بحساب الأدمن.</p><button class="btn" id="lg">الدخول بحساب Google</button>${msg?`<p class="msg" style="color:var(--bad)">${msg}</p>`:''}</div>`;
@@ -89,38 +95,38 @@ const bl=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});cons
 function render(){
 if(filter==='schools')return schools();
 const c=k=>users.filter(u=>state(u)===k).length;
-const list=users.filter(u=>(!gf||gr(u)===gf)&&(filter==='all'||state(u)===filter)&&(!q||[u.student,u.school,u.email,u.phone].join(' ').toLowerCase().includes(q)));
+const list=users.filter(u=>(!gf||gradesOf(u).includes(gf))&&(filter==='all'||state(u)===filter)&&(!q||[u.student,u.school,u.email,u.phone].join(' ').toLowerCase().includes(q)));
 app.innerHTML=`<header><h1>لوحة الأدمن 🔐</h1><button class="btn o" id="lo">خروج</button></header>
 <div class="stats"><div class="stat"><b>${c('pending')}</b>مستنيين</div><div class="stat"><b>${c('active')}</b>مفعّلين</div><div class="stat"><b>${users.length}</b>الكل</div></div>
 <div class="tabs">${[['pending','⏳ مستنيين'],['active','✅ مفعّلين'],['exp','⌛ خلص'],['stopped','⛔ موقوفين'],['all','الكل'],['schools','📊 المدارس والدرجات']].map(t=>`<button data-f="${t[0]}" aria-pressed="${filter===t[0]}">${t[1]}</button>`).join('')}<button id="rl" class="btn o">تحديث 🔄</button></div>
-<div class="tabs">${[['','كل الصفوف'],['g7','أولى إعدادي'],['g9','تالتة إعدادي']].map(t=>`<button data-g="${t[0]}" aria-pressed="${gf===t[0]}">${t[1]}</button>`).join('')}</div>
+<div class="tabs">${[['','كل الصفوف'],...GR].map(t=>`<button data-g="${t[0]}" aria-pressed="${gf===t[0]}">${t[1]}</button>`).join('')}</div>
 <input type="search" id="q" placeholder="🔍 دوّر باسم الطالب أو المدرسة أو الإيميل أو الرقم" value="${esc(q)}">
 ${list.length?list.map(u=>{const k=state(u),wa=String(u.phone||'').replace(/[^0-9]/g,'').replace(/^0/,'20');return `<div class="card u" data-id="${esc(u.id)}">
-<div><div class="nm">${esc(u.student)} <span class="tag ${k}">${LBL[k]}</span> <span class="tag">${GL[gr(u)]}</span></div><div class="small">🏫 ${esc(u.school)}</div><div class="small" dir="ltr" style="text-align:right">📧 ${esc(u.email)}</div><div class="small">📱 <a href="https://wa.me/${wa}" target="_blank" rel="noopener" dir="ltr">${esc(u.phone)}</a> • سجّل ${fmtD(u.createdAt)}</div><div class="small">📅 الاشتراك لحد: ${fmtD(u.until)} • الأجهزة: ${(u.devices||[]).length}/2</div><div class="small">📚 الوحدات: <b>${uTxt(u)}</b></div></div>
-<div class="acts"><div class="uchk" role="group" aria-label="الوحدات">${UN.map(x=>`<label><input type="checkbox" value="${x[0]}"${hasU(u,x[0])?' checked':''}> ${x[1]}</label>`).join('')}</div><input type="date" class="dt" value="${u.until?u.until.toDate().toISOString().slice(0,10):(CFG.defaultUntil||'')}" aria-label="لحد إمتى"><button class="btn g" data-a="on">${k==='active'?'تحديث المدة':'تفعيل ✅'}</button>${k==='active'?'<button class="btn r" data-a="off">إيقاف ⛔</button>':''}<button class="btn o" data-a="dev">مسح الأجهزة 📱</button><button class="btn o" data-a="del">حذف 🗑️</button></div></div>`}).join(''):'<div class="card small">مفيش حد هنا.</div>'}
+<div><div class="nm">${esc(u.student)} <span class="tag ${k}">${LBL[k]}</span> ${gradesOf(u).map(g=>`<span class="tag">${GR.find(x=>x[0]===g)[1]}</span>`).join(' ')}</div><div class="small">🏫 ${esc(u.school)}</div><div class="small" dir="ltr" style="text-align:right">📧 ${esc(u.email)}</div><div class="small">📱 <a href="https://wa.me/${wa}" target="_blank" rel="noopener" dir="ltr">${esc(u.phone)}</a> • سجّل ${fmtD(u.createdAt)} • الأجهزة: ${(u.devices||[]).length}/2</div><div class="row2"><button class="btn o" data-a="dev">مسح الأجهزة 📱</button><button class="btn o" data-a="del">حذف 🗑️</button></div></div>
+<div class="acts">${GR.map(([g,gn])=>{const a=acc(u,g),rel=gradesOf(u).includes(g);const body=`<div class="gb" data-g="${g}"><div class="small"><b>${gn}</b> ${a.has?`<span class="tag ${a.on?'active':a.stopped?'stopped':'exp'}">${a.on?'مفعّل':a.stopped?'موقوف':'خلص'}</span> لحد ${fmtD(a.until)} • ${uTxt1(a)}`:'<span class="tag pending">مش مفعّل</span>'}${(u.want||[]).includes(g)&&!a.on?' • <b>طالب الصف ده</b>':''}</div><div class="uchk" role="group" aria-label="وحدات ${gn}">${UN.map(x=>`<label><input type="checkbox" value="${x[0]}"${a.has&&a.units.includes(x[0])?' checked':''}> ${x[1]}</label>`).join('')}</div><div class="row2"><input type="date" class="dt" value="${a.until?a.until.toDate().toISOString().slice(0,10):(CFG.defaultUntil||'')}" aria-label="لحد إمتى"><button class="btn g" data-a="on">${a.on?'تحديث':'تفعيل ✅'}</button>${a.on?'<button class="btn r" data-a="off">إيقاف ⛔</button>':''}</div></div>`;return rel?body:`<details class="gx"><summary>تفعيل ${gn}</summary>${body}</details>`}).join('')}</div></div></div>`}).join(''):'<div class="card small">مفيش حد هنا.</div>'}
 <div class="card"><h2 style="font-size:24px">📦 رفع المحتوى</h2><p class="small">اختار ملف <b>rehla-content.json</b> من على جهازك وارفعه مرة واحدة – بيرفع الوحدات الأربعة والدرس المجاني مع بعض. ولتالتة إعدادي ارفع ملف <b>rehla-g9-content.json</b> بنفس الطريقة. (ماتحطهمش أبداً على GitHub.)</p><input type="file" id="cf" accept=".json,application/json"><button class="btn y" id="cu" style="margin-top:10px">رفع ⬆️</button><p class="msg" id="cm"></p></div>`;
 document.getElementById('lo').onclick=()=>signOut(auth).then(()=>location.reload());
 document.getElementById('rl').onclick=load;
 app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
 app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gf=b.dataset.g;render()});
 const qi=document.getElementById('q');qi.oninput=()=>{q=qi.value.trim().toLowerCase();const p=qi.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)};
-app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.closest('[data-id]'),b.dataset.a));
+app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.closest('[data-id]'),b.dataset.a,b.closest('[data-g]')));
 document.getElementById('cu').onclick=upload}
 
-async function act(card,a){const id=card.dataset.id,u=users.find(x=>x.id===id),ref=doc(db,'users',id);
+async function act(card,a,gbox){const id=card.dataset.id,u=users.find(x=>x.id===id),ref=doc(db,'users',id),g=gbox&&gbox.dataset.g;
 card.querySelectorAll('button').forEach(b=>b.disabled=true);
 try{
-if(a==='on'){const d=card.querySelector('.dt').value;if(!d){alertBox(card,'اختار تاريخ');return}
-let units=[...card.querySelectorAll('.uchk input:checked')].map(x=>x.value);if(units.includes('all'))units=['all'];if(!units.length){alertBox(card,'اختار وحدة واحدة على الأقل (أو الترم كله)');return}
-const until=Timestamp.fromDate(new Date(d+'T23:59:59'));await updateDoc(ref,{status:'active',until,units});Object.assign(u,{status:'active',until,units})}
-if(a==='off'){await updateDoc(ref,{status:'stopped'});u.status='stopped'}
+if(a==='on'){const d=gbox.querySelector('.dt').value;if(!d){alertBox(card,'اختار تاريخ');return}
+let units=[...gbox.querySelectorAll('.uchk input:checked')].map(x=>x.value);if(units.includes('all'))units=['all'];if(!units.length){alertBox(card,'اختار وحدة واحدة على الأقل (أو الترم كله)');return}
+const until=Timestamp.fromDate(new Date(d+'T23:59:59'));await updateDoc(ref,{['subs.'+g]:{until,units}});u.subs={...(u.subs||{}),[g]:{until,units}}}
+if(a==='off'){const up={['subs.'+g]:deleteField()};if((u.grade||'g7')===g&&(u.status==='active'))up.status='stopped';await updateDoc(ref,up);if(u.subs)delete u.subs[g];if(up.status)u.status='stopped'}
 if(a==='dev'){await updateDoc(ref,{devices:[]});u.devices=[]}
 if(a==='del'){if(card.dataset.sure!=='1'){card.dataset.sure='1';card.querySelectorAll('button').forEach(b=>b.disabled=false);card.querySelector('[data-a=del]').textContent='متأكد؟ دوس تاني';return}
 await deleteDoc(ref);try{await deleteDoc(doc(db,'board',id))}catch(e){}users=users.filter(x=>x.id!==id)}
 render()}catch(e){alertBox(card,'حصلت مشكلة: '+(e.code||e.message))}}
 const UN=[['u1','الأولى'],['u2','التانية'],['u3','التالتة'],['u4','الرابعة'],['all','🌟 الترم كله']];
-function hasU(u,k){return Array.isArray(u.units)?u.units.includes(k):(u.status==='active'&&k==='all')}
-function uTxt(u){if(!Array.isArray(u.units)||!u.units.length)return u.status==='active'?'الترم كله (اشتراك قديم)':'—';return u.units.includes('all')?'🌟 الترم كله':u.units.map(k=>(UN.find(x=>x[0]===k)||[0,k])[1]).join(' + ')}
+function uTxt1(a){return a.units.includes('all')?'🌟 الترم كله':a.units.map(k=>(UN.find(x=>x[0]===k)||[0,k])[1]).join(' + ')}
+function uTxt(u){return GR.map(([g,gn])=>{const a=acc(u,g);return a.on?gn+': '+uTxt1(a):''}).filter(Boolean).join(' | ')||'—'}
 function alertBox(card,t){card.querySelectorAll('button').forEach(b=>b.disabled=false);let m=card.querySelector('.msg');if(!m){m=document.createElement('p');m.className='msg';card.appendChild(m)}m.style.color='var(--bad)';m.textContent=t}
 
 async function upload(){const f=document.getElementById('cf').files[0],m=document.getElementById('cm');

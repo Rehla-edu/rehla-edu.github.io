@@ -288,7 +288,7 @@ show(`<div class="band" style="background:#5b2a86"><button class="back" id="bk">
 document.getElementById('bk').onclick=()=>{if(k===0||k>=its.length||confirmBack())examPick()};
 const B=document.getElementById('exb');
 const model=a=>`<div class="model"><small>الإجابة النموذجية:</small>✍️ ${a}</div>`;
-const after=(q,ok,extra)=>{const m=B.querySelector('.msg');m.className='msg '+(ok?'ok':'bad');res[k]=ok;
+const after=(q,ok,extra)=>{const m=B.querySelector('.msg');m.className='msg '+(ok?'ok':'bad');res[k]=ok;mbItem(q,ok,'');
 m.innerHTML=`${ok?praise():oops()}${extra||''}${q.fix&&q.k==='mc'?`<div style="font-weight:500;margin-top:4px">💡 ${q.fix}</div>`:q.fix?`<div class="fixn">⚠️ ${q.fix}</div>`:''}<button class="btn wide" id="nq" style="margin-top:12px">${k+1<its.length?'السؤال اللي بعده ←':'شوف النتيجة 🎉'}</button>`;
 document.getElementById('nq').onclick=()=>{k++;r()};document.getElementById('nq').focus();setTimeout(()=>zoomify(B),0)};
 const selfG=(q,html)=>{const m=B.querySelector('.msg');m.className='msg';m.innerHTML=`${html}<p style="margin:10px 0 0">إجابتك نفس المعنى؟</p><div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" id="sy" style="background:#1d8a4a">أيوه صح ✅</button><button class="btn ghost" id="sn">لأ ❌</button></div>`;
@@ -366,6 +366,28 @@ document.getElementById('go').onclick=()=>{st.name=document.getElementById('nm')
 }
 
 function uProg(u){const ss=uS(u),t=ss.reduce((a,x)=>a+(st.stars[x[0].id]||0),0),sets=ss.flatMap(x=>SETS[x[0].id]||[]),wd=sets.filter(x=>st.wb[x.id]!=null).length;return{t,T:ss.length*3,wd,ws:sets.length,n:ss.length,pct:ss.length?Math.round((t/(ss.length*3)*50)+(sets.length?wd/sets.length*50:0)):0}}
+const mbKey=q=>String(q).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().slice(0,90);
+function mbAdd(it,ok){st.mb=st.mb||{};const k=mbKey(it.q);const e=st.mb[k];if(ok){if(e){e.c=(e.c||0)+1;if(e.c>=3)delete st.mb[k];save()}}else{st.mb[k]={...it,c:0};save()}}
+const mbItem=(q,ok,sn)=>{if(q.k==='mc')mbAdd({...mbM(q.q,[q.o[q.a],...q.o.filter((_,j)=>j!==q.a)],q.fix||'',sn),img:q.img,ctx:q.ctx},ok);else if(q.k==='tf')mbAdd({t:'tf',q:q.q,a:!!q.ok,ex:typeof q.a==='string'?q.a:'',s:sn,img:q.img,ctx:q.ctx},ok);else if(q.k!=='tbl'&&typeof q.a==='string'&&q.a)mbAdd({t:'w',q:q.q,a:q.a,s:sn,img:q.img,ctx:q.ctx},ok)};
+const mbN=()=>Object.keys(st.mb||{}).length;
+const mbM=(q,opts,ex,sn)=>({t:'m',q,o:opts,ex:ex||'',s:sn});
+function mbank(){const keys=shuf(Object.keys(st.mb||{})).slice(0,10);
+show(`<div class="band" style="background:#b03a2e"><button class="back" id="bk">→ الرئيسية</button><h2 style="margin-top:12px">🧠 بنك الأخطاء</h2><p style="margin:4px 0 0">كل سؤال ${g('غلطت','غلطتي')} فيه بيستناك هنا، وبيخرج لما ${g('تجاوبه','تجاوبيه')} صح <b>3 مرات</b>. عندك <b>${mbN()}</b> سؤال.</p></div><div id="body"></div>`,'home');
+document.getElementById('bk').onclick=home;const body=document.getElementById('body');
+if(!keys.length){body.innerHTML=`<section class="card" style="text-align:center"><div class="big">🎉</div><p>البنك فاضي! أي سؤال ${g('تغلط','تغلطي')} فيه في الاختبارات وأسئلة الكراسة هيتحفظ هنا لحد ما ${g('تتقنه','تتقنيه')}.</p></section>`;return}
+let i=0,sc=0;
+const r=()=>{if(i>=keys.length){if(sc===keys.length)boom();body.innerHTML=`<section class="card" style="text-align:center"><div class="big">${sc===keys.length?'🏆':'💪'}</div><h3 style="justify-content:center;font-size:28px">${sc} من ${keys.length}</h3><p>${mbN()?`فاضل في البنك ${mbN()} سؤال. ${g('كمّل','كمّلي')} لحد ما يفضى!`:'البنك فضي! 🎉'}</p><div class="row"><button class="btn wide" id="ag">جولة تانية 🔁</button><button class="btn ghost wide" id="hm">الرئيسية</button></div></section>`;document.getElementById('ag').onclick=mbank;document.getElementById('hm').onclick=home;return}
+const it=(st.mb||{})[keys[i]];if(!it){i++;return r()}
+let h=`<section class="card"><div class="small">${it.s?esc(it.s)+' • ':''}سؤال ${i+1} من ${keys.length} • صح ${it.c||0} من 3</div><div class="bar"><i style="width:${i/keys.length*100}%"></i></div>${it.ctx?`<div class="ctx">${it.ctx}</div>`:''}${it.img?`<img class="qimg" data-img="${it.img}" alt="الخريطة أو الصورة الخاصة بالسؤال">`:''}<p class="q">${it.q}</p>`;
+if(it.t==='m'){const o=shuf(it.o.map((t,j)=>[t,j===0]));h+=`<div class="opts">${o.map(x=>`<button class="opt" data-ok="${x[1]?1:0}">${x[0]}</button>`).join('')}</div>`}
+else if(it.t==='tf')h+=`<div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" data-v="1" style="background:#1d8a4a">✅ صح</button><button class="btn" data-v="0" style="background:#c0392b">❌ غلط</button></div>`;
+else h+=`<label class="small" for="ta">اكتب إجابتك في كلمتين تلاتة:</label><textarea id="ta" placeholder="✍️ اكتب هنا…"></textarea><button class="btn wide" id="ck">وريني الإجابة 👀</button>`;
+body.innerHTML=h+'<div class="msg" aria-live="polite"></div></section>';zoomify(body);
+const fin=ok=>{if(ok)sc++;mbAdd(it,ok);const m=body.querySelector('.msg');m.className='msg '+(ok?'ok':'bad');m.innerHTML=`${ok?praise():oops()}${it.ex?`<div style="font-weight:500;color:var(--ink);margin-top:4px">💡 ${it.ex}</div>`:''}<button class="btn wide" id="nq" style="margin-top:12px">${i+1<keys.length?'اللي بعده ←':'النتيجة 🎉'}</button>`;document.getElementById('nq').onclick=()=>{i++;r()};document.getElementById('nq').focus()};
+if(it.t==='m')body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.ok==='1';body.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('right')});if(!ok)b.classList.add('wrong');fin(ok)});
+else if(it.t==='tf')body.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{body.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);fin((b.dataset.v==='1')===it.a)});
+else document.getElementById('ck').onclick=()=>{document.getElementById('ta').readOnly=true;document.getElementById('ck').remove();const m=body.querySelector('.msg');m.className='msg';m.innerHTML=`<div class="model"><small>الإجابة النموذجية:</small>✍️ ${it.a}</div><p style="margin:10px 0 0">إجابتك نفس المعنى؟</p><div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" id="sy" style="background:#1d8a4a">أيوه صح ✅</button><button class="btn ghost" id="sn">لأ، هراجعها 🔁</button></div>`;document.getElementById('sy').onclick=()=>fin(true);document.getElementById('sn').onclick=()=>fin(false)}};
+r()}
 function home(){
 const t=total(),TS=S.length*3,ws=allSets().length,lockedU=UNITS.filter(u=>!isOpen(u));
 show(`<div class="hero">${HERO}<h1>رحلة عبر الزمن</h1></div>
@@ -375,13 +397,13 @@ ${lockedU.length?`<div class="promo"><b>${PREVIEW?'🎁 نسخة تجريبية:
 <details class="panel"><summary>🗓️ إزاي ${g('تذاكر','تذاكري')} بالرحلة دي؟</summary><ol style="margin:6px 0 0;padding-inline-start:20px"><li>اختار <b>الوحدة</b> وبعدين <b>الدرس</b>: درس واحد كل قعدة (<b>20 دقيقة</b> وبعدها <b>5 دقايق</b> راحة).</li><li>الترتيب: <b>📖 اقرا</b> ← <b>🎮 العب</b> ← <b>✅ اختبر</b> (الاختبار السريع وبعده <b>أسئلة الكراسة</b> كلها).</li><li>في أسئلة الكراسة <b>اكتب إجابتك</b> في كلمتين تلاتة، والتطبيق هيقولك صح ولا لأ ويوريك الإجابة النموذجية – وأسئلة الخرايط فيها <b>الخريطة</b> 🗺️.</li><li>قبل الامتحان: <b>⚡ مراجعة ليلة الامتحان</b> جوه كل وحدة.</li><li>في الآخر خلّي ماما تسألك من <b>«ماما تسأل»</b> 👩‍🏫.</li></ol></details>
 <h3 class="qhead disp" style="margin-top:18px">📚 الوحدات</h3>
 ${UNITS.map((u,k)=>{const op=isOpen(u),pr=uProg(u),pv=!op&&uS(u).length;return `<button class="unit${op?'':' locked'}" data-u="${k}" style="background:linear-gradient(135deg,${u.c},${u.c}cc)"><span class="em" aria-hidden="true">${u.e}</span><div class="small">${u.n}</div><h3>${u.t}</h3><span class="tag">${op?`${u.ls.length} دروس • ⭐ ${pr.t}/${pr.T}`:pv?'🎁 درس مجاني + 🔒 الباقي':'🔒 '+egp(PR.unit)}</span>${op?`<div class="ubar"><i style="width:${pr.pct}%"></i></div>`:''}</button>`}).join('')}
-<button class="btn wide" id="exm" style="margin-top:14px;background:#5b2a86">📝 امتحان تجريبي (زي امتحان المدرسة)</button><button class="btn gold wide" id="ct" style="margin-top:12px">🏆 الشهادة</button>
+<button class="btn wide" id="mbk" style="margin-top:14px;background:#b03a2e">🧠 بنك الأخطاء${mbN()?` (${mbN()} سؤال)`:''}</button><button class="btn wide" id="exm" style="margin-top:14px;background:#5b2a86">📝 امتحان تجريبي (زي امتحان المدرسة)</button><button class="btn gold wide" id="ct" style="margin-top:12px">🏆 الشهادة</button>
 <p class="small" style="text-align:center;margin-top:24px">رحلة عبر الزمن 💛 – الدراسات الاجتماعية، الصف الأول الإعدادي، الترم الأول 2026/2027</p>${legalLink()}`,'home');bindLegal();
 app.querySelectorAll('.unit').forEach(b=>b.onclick=()=>unitScreen(+b.dataset.u));
 const ub=document.getElementById('unl');if(ub)ub.onclick=()=>unlock();syncBoard();
 document.getElementById('ed').onclick=start;document.getElementById('lo2').onclick=()=>signOut(auth).then(()=>location.reload());
 document.getElementById('ct').onclick=()=>PREVIEW?unlock():cert();
-document.getElementById('exm').onclick=()=>S.length?examPick():unlock();
+document.getElementById('exm').onclick=()=>S.length?examPick():unlock();document.getElementById('mbk').onclick=mbank;
 }
 function unitScreen(k){
 const u=UNITS[k],op=isOpen(u),pr=uProg(u);
@@ -402,7 +424,7 @@ show(`<div class="band" style="background:#c0392b"><button class="back" id="bk">
 document.getElementById('bk').onclick=()=>unitScreen(k);const body=document.getElementById('body');
 const r=()=>{res.length=i;if(i>=qs.length){const sc=res.filter(Boolean).length,miss=qs.filter((x,j)=>!res[j]).map(x=>x.s.n);const p=sc/qs.length;if(p>=.8)boom();body.innerHTML=`<section class="card" style="text-align:center"><div class="big">${p>=.9?'🏆':p>=.6?'😎':'💪'}</div><h3 style="justify-content:center;font-size:28px">${sc} من ${qs.length}</h3>${miss.length?`<div style="text-align:start"><p><b style="background:none">ارجع للدروس دي:</b></p><ul>${[...new Set(miss)].map(n=>`<li>${n}</li>`).join('')}</ul></div>`:'<p>جاهز للامتحان! 🎉</p>'}<button class="btn wide" id="ag">جرّب تاني 🔁</button>${shareBtn(`${st.name||''} جاب ${sc} من ${qs.length} في «مراجعة ليلة الامتحان» – ${u.n} ⚡`)}</section>`;document.getElementById('ag').onclick=()=>night(k);return}
 const q=qs[i];body.innerHTML=`<section class="card"><div class="small">${q.s.e} ${q.s.n} • سؤال ${i+1} من ${qs.length}</div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div><p class="q">${q.q}</p><div class="opts">${q.o.map((x,j)=>`<button class="opt" data-ok="${x[1]?1:0}">${x[0]}</button>`).join('')}</div><div class="msg" aria-live="polite"></div>${i>0?'<button class="btn ghost wide" id="pv" style="margin-top:10px">→ ارجع للسؤال اللي قبله</button>':''}</section>`;const pv=document.getElementById('pv');if(pv)pv.onclick=()=>{i--;r()};
-body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.ok==='1';body.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('right')});if(!ok)b.classList.add('wrong');res[i]=ok;const m=body.querySelector('.msg');m.className='msg '+(ok?'ok':'bad');m.innerHTML=`${ok?praise():oops()}<div style="font-weight:500">${q.ex||''}</div><button class="btn wide" id="nq" style="margin-top:12px">${i+1<qs.length?'اللي بعده ←':'النتيجة 🎉'}</button>`;document.getElementById('nq').onclick=()=>{i++;r()};document.getElementById('nq').focus()})};
+body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.ok==='1';body.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('right')});if(!ok)b.classList.add('wrong');res[i]=ok;mbAdd(mbM(q.q,[...q.o.filter(x=>x[1]),...q.o.filter(x=>!x[1])].map(x=>x[0]),q.ex,q.s.n),ok);const m=body.querySelector('.msg');m.className='msg '+(ok?'ok':'bad');m.innerHTML=`${ok?praise():oops()}<div style="font-weight:500">${q.ex||''}</div><button class="btn wide" id="nq" style="margin-top:12px">${i+1<qs.length?'اللي بعده ←':'النتيجة 🎉'}</button>`;document.getElementById('nq').onclick=()=>{i++;r()};document.getElementById('nq').focus()})};
 r()}
 
 const goUnit=id=>{const k=UNITS.findIndex(u=>u.ls.some(l=>l[0]===id));k>=0?unitScreen(k):home()};
@@ -460,7 +482,7 @@ const sc=()=>res.filter(Boolean).length;
 const r=()=>{if(k>=qs.length)return end();const q=qs[k];res.length=k;
 body.innerHTML=`<section class="card"><div class="small">سؤال ${k+1} من ${qs.length} • ${sc()} صح لحد دلوقتي</div><div class="bar"><i style="width:${k/qs.length*100}%"></i></div>${q.t==='tf'?'<div class="small" style="font-weight:800">✔️✖️ صح ولا غلط؟</div>':''}<p class="q">${q.q}</p>${q.t==='tf'?`<div class="row" style="grid-template-columns:1fr 1fr"><button class="btn tfb" data-v="1" style="background:#1d8a4a">✅ صح</button><button class="btn tfb" data-v="0" style="background:#c0392b">❌ غلط</button></div>`:`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o[0]}</button>`).join('')}</div>`}<div class="msg" aria-live="polite"></div>${k>0?'<button class="btn ghost wide" id="pv" style="margin-top:10px">→ ارجع للسؤال اللي قبله</button>':''}</section>`;
 const pv=document.getElementById('pv');if(pv)pv.onclick=()=>{k--;r()};
-const fb=ok=>{res[k]=ok;const m=body.querySelector('.msg');m.className='msg '+(ok?'ok':'bad');m.innerHTML=`${ok?praise():oops()}<div style="font-weight:500;color:var(--ink);margin-top:4px">💡 ${q.t==='tf'?(q.a?'العبارة صح. ':'العبارة غلط. '):''}${q.ex||''}</div><button class="btn wide" id="nq" style="margin-top:12px">${k+1<qs.length?'السؤال اللي بعده ←':'شوف النتيجة 🎉'}</button>`;document.getElementById('nq').onclick=()=>{k++;r()}};
+const fb=ok=>{res[k]=ok;mbAdd(q.t==='tf'?{t:'tf',q:q.q,a:q.a,ex:q.ex||'',s:s.n}:mbM(q.q,[...q.o.filter(x=>x[1]),...q.o.filter(x=>!x[1])].map(x=>x[0]),q.ex,s.n),ok);const m=body.querySelector('.msg');m.className='msg '+(ok?'ok':'bad');m.innerHTML=`${ok?praise():oops()}<div style="font-weight:500;color:var(--ink);margin-top:4px">💡 ${q.t==='tf'?(q.a?'العبارة صح. ':'العبارة غلط. '):''}${q.ex||''}</div><button class="btn wide" id="nq" style="margin-top:12px">${k+1<qs.length?'السؤال اللي بعده ←':'شوف النتيجة 🎉'}</button>`;document.getElementById('nq').onclick=()=>{k++;r()}};
 if(q.t==='tf')body.querySelectorAll('.tfb').forEach(b=>b.onclick=()=>{body.querySelectorAll('.tfb').forEach(x=>x.disabled=true);b.style.outline='4px solid var(--gold)';fb((b.dataset.v==='1')===q.a)});
 else body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=q.o[+b.dataset.j][1];body.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(q.o[j][1])x.classList.add('right')});if(!ok)b.classList.add('wrong');fb(ok)})};
 const end=()=>{const SC=sc(),p=SC/qs.length,n=p>=.9?3:p>=.7?2:p>=.5?1:0;if(n>(st.stars[s.id]||0)){st.stars[s.id]=n;save()}if(n)boom();
@@ -494,7 +516,8 @@ const s=S[i],set=(SETS[s.id]||[])[+tab.slice(3)];if(!set)return qmenu(i,body);
 const its=set.it;let k=0;const res=[];const scN=()=>res.filter(Boolean).length;
 const after=(q,ok,extra)=>{const m=body.querySelector('.msg');m.className='msg '+(ok?'ok':'bad');setTimeout(()=>zoomify(body),0);
 m.innerHTML=`${ok?praise():oops()}${extra||''}${q.fix?`<div class="fixn">⚠️ ${q.fix}</div>`:''}${q.note?`<div class="fixn">📝 ${q.note}</div>`:''}<button class="btn wide" id="nq" style="margin-top:12px">${k+1<its.length?'السؤال اللي بعده ←':'شوف النتيجة 🎉'}</button>`;
-res[k]=ok;document.getElementById('nq').onclick=()=>{k++;r()};document.getElementById('nq').focus()};
+res[k]=ok;document.getElementById('nq').onclick=()=>{k++;r()};document.getElementById('nq').focus();
+mbItem(q,ok,s.n)};
 const model=a=>`<div class="model"><small>الإجابة النموذجية:</small>✍️ ${a}</div>${its[k]&&its[k].aimg?`<img class="qimg" data-img="${its[k].aimg}" alt="خريطة الإجابة النموذجية">`:''}`;
 const tblH=q=>`<table><thead><tr>${q.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${q.r.map(rw=>`<tr>${rw.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const selfG=(q,html)=>{const m=body.querySelector('.msg');m.className='msg';m.innerHTML=`${html}<p style="margin:10px 0 0">${g('إجابتك','إجابتك')} نفس المعنى؟</p><div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" id="sy" style="background:#1d8a4a">أيوه صح ✅</button><button class="btn ghost" id="sn">لأ، هراجعها 🔁</button></div>`;
@@ -588,7 +611,7 @@ document.getElementById('rg').onclick=async()=>{const v=id=>document.getElementB
 const student=v('rs'),school=v('rc'),phone=v('rp').replace(/[^0-9+]/g,'');
 if(student.length<2)return er.textContent='اكتب اسم الطالب';if(school.length<2)return er.textContent='اكتب اسم المدرسة';if(phone.length<10)return er.textContent='اكتب رقم واتساب صحيح';if(!document.getElementById('rk').checked)return er.textContent='لازم موافقة ولي الأمر على الشروط وسياسة الخصوصية';
 document.getElementById('rg').disabled=true;
-try{const base={email:u.email,student,school,phone,status:'pending',devices:[],createdAt:serverTimestamp()};try{await setDoc(doc(db,'users',u.uid),{...base,consent:true})}catch(e1){if(String(e1&&e1.code).includes('permission'))await setDoc(doc(db,'users',u.uid),base);else throw e1}route(u)}
+try{const base={email:u.email,student,school,phone,status:'pending',devices:[],createdAt:serverTimestamp()};try{await setDoc(doc(db,'users',u.uid),{...base,consent:true,want:['g7']})}catch(e1){if(String(e1&&e1.code).includes('permission'))await setDoc(doc(db,'users',u.uid),base);else throw e1}route(u)}
 catch(e){document.getElementById('rg').disabled=false;er.textContent='حصلت مشكلة، جرّب تاني.'}}}
 function payScreen(u,p,title,pre){
 const WL=String(CFG.whatsappLink||'').trim(),lk=UNITS.filter(x=>!isOpen(x)),own=UNITS.length-lk.length;
@@ -602,7 +625,7 @@ const hn=document.getElementById('hn');if(hn)hn.textContent=ALL?'✅ اخترت 
 document.getElementById('sum').innerHTML=n?`<b>${n===lk.length&&!own?'🌟 الترم كله':names.join(' + ')}</b><br>الإجمالي: <b style="font-size:22px">${egp(tot)}</b>${save>0?` <span class="badge">وفّرت ${egp(save)}</span>`:''}`:'اختار الوحدة أو الوحدات اللي عايزها 👆';
 document.getElementById('steps').style.display=n?'':'none';
 const am=document.getElementById('am');if(am)am.textContent=egp(tot);
-const txt=`عايز أفعّل «رحلة عبر الزمن»\nالوحدات: ${n===lk.length&&!own?'الترم كله':names.join(' + ')}\nالمبلغ: ${egp(tot)}\nاسم الطالب: ${p.student}\nالمدرسة: ${p.school||''}\nالإيميل: ${u.email}\n(مرفق سكرين التحويل)`;
+const txt=`عايز أفعّل «رحلة عبر الزمن» أولى إعدادي\nالوحدات: ${n===lk.length&&!own?'الترم كله':names.join(' + ')}\nالمبلغ: ${egp(tot)}\nاسم الطالب: ${p.student}\nالمدرسة: ${p.school||''}\nالإيميل: ${u.email}\n(مرفق سكرين التحويل)`;
 const w=document.getElementById('wa');if(w){w.href=WL?(/wa\.me\/\d+\/?$/.test(WL)?WL.replace(/\/$/,'')+'?text='+encodeURIComponent(txt):WL):'#';w.dataset.msg=txt}};
 gate(`<div class="panel"><h2 style="font-size:28px">${title||(ENT.size?'🔓 افتح وحدات جديدة':'⏳ اختار الوحدات وفعّل حسابك')}</h2>
 <div class="def" style="margin-top:8px">💰 الوحدة <b>${egp(PR.unit)}</b> • أي 3 وحدات <b>${egp(PR.three)}</b> • الترم كله (4 وحدات) <b>${egp(PR.all)}</b></div>
@@ -629,9 +652,11 @@ async function route(u){
 gate('<p style="text-align:center;padding:30px">جاري التحميل…</p>');
 let snap;try{snap=await getDoc(doc(db,'users',u.uid))}catch(e){return loginScreen('مشكلة في الاتصال، اتأكد من النت وجرّب تاني.')}
 if(!snap.exists())return regScreen(u);
-const p=snap.data();if(p.grade==='g9')return gate(`<div class="panel"><h2 style="font-size:26px">الحساب ده لتالتة إعدادي</h2><p>الحساب <span dir="ltr">${esc(u.email)}</span> مسجّل على <b>دراسات تالتة إعدادي</b>. كل حساب لصف واحد.</p><a class="btn gold wide" style="text-decoration:none" href="../g9/">روح لتالتة إعدادي</a><button class="btn ghost wide" id="lo" style="margin-top:10px">خروج</button></div>`),bindOut();ME={u,p};
-const active=p.status==='active'&&p.until&&p.until.toDate()>=new Date(),expired=p.status==='active'&&!active;
-ENT=new Set(active?(Array.isArray(p.units)&&p.units.length?p.units:['all']):[]);
+const p=snap.data();ME={u,p};
+const A=(()=>{const sb=(p.subs||{}).g7,now=new Date();if(sb&&sb.until)return{on:sb.until.toDate()>=now,ex:true,units:sb.units};const lg=(p.grade||'g7')==='g7'&&p.status==='active';return{on:lg&&!!p.until&&p.until.toDate()>=now,ex:lg,units:p.units}})();
+const active=A.on,expired=A.ex&&!active;
+ENT=new Set(active?(Array.isArray(A.units)&&A.units.length?A.units:['all']):[]);
+if(!active&&!(p.want||[]).includes('g7'))updateDoc(doc(db,'users',u.uid),{want:arrayUnion('g7')}).catch(()=>{});
 const ttl=expired?'⌛ الاشتراك خلص – جدّد علشان تكمّل':null;
 unlock=pre=>payScreen(u,p,ttl,pre);
 if(active){const dv=p.devices||[];
