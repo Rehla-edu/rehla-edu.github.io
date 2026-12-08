@@ -397,14 +397,22 @@ ${lockedU.length?`<div class="promo"><b>${PREVIEW?'🎁 نسخة تجريبية:
 <details class="panel"><summary>🗓️ إزاي ${g('تذاكر','تذاكري')} بالرحلة دي؟</summary><ol style="margin:6px 0 0;padding-inline-start:20px"><li>اختار <b>الوحدة</b> وبعدين <b>الدرس</b>: درس واحد كل قعدة (<b>20 دقيقة</b> وبعدها <b>5 دقايق</b> راحة).</li><li>الترتيب: <b>📖 اقرا</b> ← <b>🎮 العب</b> ← <b>✅ اختبر</b> (الاختبار السريع وبعده <b>أسئلة الكراسة</b> كلها).</li><li>في أسئلة الكراسة <b>اكتب إجابتك</b> في كلمتين تلاتة، والتطبيق هيقولك صح ولا لأ ويوريك الإجابة النموذجية – وأسئلة الخرايط فيها <b>الخريطة</b> 🗺️.</li><li>قبل الامتحان: <b>⚡ مراجعة ليلة الامتحان</b> جوه كل وحدة.</li><li>في الآخر خلّي ماما تسألك من <b>«ماما تسأل»</b> 👩‍🏫.</li></ol></details>
 <h3 class="qhead disp" style="margin-top:18px">📚 الوحدات</h3>
 ${UNITS.map((u,k)=>{const op=isOpen(u),pr=uProg(u),pv=!op&&uS(u).length;return `<button class="unit${op?'':' locked'}" data-u="${k}" style="background:linear-gradient(135deg,${u.c},${u.c}cc)"><span class="em" aria-hidden="true">${u.e}</span><div class="small">${u.n}</div><h3>${u.t}</h3><span class="tag">${op?`${u.ls.length} دروس • ⭐ ${pr.t}/${pr.T}`:pv?'🎁 درس مجاني + 🔒 الباقي':'🔒 '+egp(PR.unit)}</span>${op?`<div class="ubar"><i style="width:${pr.pct}%"></i></div>`:''}</button>`}).join('')}
-<button class="btn wide" id="mbk" style="margin-top:14px;background:#b03a2e">🧠 بنك الأخطاء${mbN()?` (${mbN()} سؤال)`:''}</button><button class="btn wide" id="exm" style="margin-top:14px;background:#5b2a86">📝 امتحان تجريبي (زي امتحان المدرسة)</button><button class="btn gold wide" id="ct" style="margin-top:12px">🏆 الشهادة</button>
+${wkSets().length?`<button class="btn wide" id="wkr" style="margin-top:14px;background:#0f6b5c">📄 ورقة مراجعة الامتحان (${wkSets().reduce((n,o)=>n+o.x.it.length,0)} سؤال)</button>`:''}<button class="btn wide" id="mbk" style="margin-top:14px;background:#b03a2e">🧠 بنك الأخطاء${mbN()?` (${mbN()} سؤال)`:''}</button><button class="btn wide" id="exm" style="margin-top:14px;background:#5b2a86">📝 امتحان تجريبي (زي امتحان المدرسة)</button><button class="btn gold wide" id="ct" style="margin-top:12px">🏆 الشهادة</button>
 <p class="small" style="text-align:center;margin-top:24px">رحلة عبر الزمن 💛 – الدراسات الاجتماعية، الصف الأول الإعدادي، الترم الأول 2026/2027</p>${legalLink()}`,'home');bindLegal();
 app.querySelectorAll('.unit').forEach(b=>b.onclick=()=>unitScreen(+b.dataset.u));
 const ub=document.getElementById('unl');if(ub)ub.onclick=()=>unlock();syncBoard();
 document.getElementById('ed').onclick=start;document.getElementById('lo2').onclick=()=>signOut(auth).then(()=>location.reload());
 document.getElementById('ct').onclick=()=>PREVIEW?unlock():cert();
-document.getElementById('exm').onclick=()=>S.length?examPick():unlock();document.getElementById('mbk').onclick=mbank;
+document.getElementById('exm').onclick=()=>S.length?examPick():unlock();document.getElementById('mbk').onclick=mbank;const wkb=document.getElementById('wkr');if(wkb)wkb.onclick=wkScreen;
 }
+const WKT='📄 ورقة مراجعة الامتحان';
+const wkSets=()=>Object.entries(SETS).flatMap(([sid,arr])=>arr.map((x,j)=>({sid,j,x}))).filter(o=>o.x.t.startsWith(WKT));
+function wkScreen(){const all=wkSets(),lk=UNITS.filter(u=>!isOpen(u));
+show(`<div class="band" style="background:#0f6b5c"><button class="back" id="bk">→ الرئيسية</button><h2 style="margin-top:12px">📄 ورقة مراجعة الامتحان</h2><p style="margin:4px 0 0">أسئلة مراجعة الترم الأول بإجاباتها النموذجية، متقسمة بالوحدة ونوع السؤال زي ورقة الامتحان. ${g('اكتب','اكتبي')} إجابتك والتطبيق هيقولك صح ولا لأ ✍️</p></div>
+${UNITS.map(u=>{const its=all.filter(o=>unitOf(o.sid)===u);if(!its.length)return '';const i=S.findIndex(s=>s.id===its[0].sid);return `<h3 class="qhead disp">${u.e} ${u.n}</h3>${its.map(o=>{const r=st.wb[o.x.id];return `<button class="setb" data-i="${i}" data-j="${o.j}"><span>${o.x.t.replace(WKT+' • ','')}<br><span class="small">${o.x.it.length} سؤال</span></span><span class="st${r!=null?' ok':''}">${r!=null?'✅ '+r+'/'+o.x.it.length:'لسه'}</span></button>`}).join('')}`}).join('')}
+${lk.length?`<div class="promo"><b>🔒 أسئلة ${lk.map(u=>u.n).join(' و')} بتتفتح مع الاشتراك.</b><button class="btn gold wide" id="unl">🔓 افتح الوحدات</button></div>`:''}`,'home');
+document.getElementById('bk').onclick=home;const ub=document.getElementById('unl');if(ub)ub.onclick=()=>unlock();
+app.querySelectorAll('.setb[data-j]').forEach(b=>b.onclick=()=>station(+b.dataset.i,'set'+b.dataset.j))}
 function unitScreen(k){
 const u=UNITS[k],op=isOpen(u),pr=uProg(u);
 show(`<div class="band" style="background:${u.c}"><button class="back" id="bk">→ الوحدات</button><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px"><div><div class="small" style="color:#fff;opacity:.85">${u.n}</div><h2>${u.t}</h2>${op?`<div>⭐ ${pr.t}/${pr.T} • 📒 ${pr.wd}/${pr.ws}</div>`:''}</div><div style="font-size:54px" aria-hidden="true">${u.e}</div></div></div>
