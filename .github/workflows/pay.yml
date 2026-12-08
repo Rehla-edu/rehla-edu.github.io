@@ -1,0 +1,39 @@
+# بينزّل سيرفر الدفع (_pay/worker.js) على Cloudflare لوحده كل ما يتغير.
+# المفاتيح كلها في GitHub → Settings → Secrets and variables → Actions (مش في الكود).
+name: Deploy payment server
+on:
+  push:
+    branches: [main]
+    paths: ['_pay/**', '.github/workflows/pay.yml']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check secrets are set
+        id: chk
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: if [ -z "$T" ]; then echo "ready=no" >> "$GITHUB_OUTPUT"; echo "Cloudflare token not set yet, skipping"; else echo "ready=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.ready == 'yes'
+      - uses: cloudflare/wrangler-action@v3
+        if: steps.chk.outputs.ready == 'yes'
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: _pay
+          secrets: |
+            PAYMOB_SECRET_KEY
+            PAYMOB_PUBLIC_KEY
+            PAYMOB_HMAC
+            PAYMOB_CARD_ID
+            PAYMOB_WALLET_ID
+            FIREBASE_SA
+        env:
+          PAYMOB_SECRET_KEY: ${{ secrets.PAYMOB_SECRET_KEY }}
+          PAYMOB_PUBLIC_KEY: ${{ secrets.PAYMOB_PUBLIC_KEY }}
+          PAYMOB_HMAC: ${{ secrets.PAYMOB_HMAC }}
+          PAYMOB_CARD_ID: ${{ secrets.PAYMOB_CARD_ID }}
+          PAYMOB_WALLET_ID: ${{ secrets.PAYMOB_WALLET_ID }}
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
