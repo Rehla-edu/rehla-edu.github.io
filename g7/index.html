@@ -629,7 +629,7 @@ async function route(u){
 gate('<p style="text-align:center;padding:30px">جاري التحميل…</p>');
 let snap;try{snap=await getDoc(doc(db,'users',u.uid))}catch(e){return loginScreen('مشكلة في الاتصال، اتأكد من النت وجرّب تاني.')}
 if(!snap.exists())return regScreen(u);
-const p=snap.data();ME={u,p};
+const p=snap.data();if(p.grade==='g9')return gate(`<div class="panel"><h2 style="font-size:26px">الحساب ده لتالتة إعدادي</h2><p>الحساب <span dir="ltr">${esc(u.email)}</span> مسجّل على <b>دراسات تالتة إعدادي</b>. كل حساب لصف واحد.</p><a class="btn gold wide" style="text-decoration:none" href="../g9/">روح لتالتة إعدادي</a><button class="btn ghost wide" id="lo" style="margin-top:10px">خروج</button></div>`),bindOut();ME={u,p};
 const active=p.status==='active'&&p.until&&p.until.toDate()>=new Date(),expired=p.status==='active'&&!active;
 ENT=new Set(active?(Array.isArray(p.units)&&p.units.length?p.units:['all']):[]);
 const ttl=expired?'⌛ الاشتراك خلص – جدّد علشان تكمّل':null;
