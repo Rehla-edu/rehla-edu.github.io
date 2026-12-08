@@ -117,7 +117,7 @@ async function pay(tot){const pm=document.getElementById('pm'),b=document.getEle
   if(!CFG.payApi){pm.innerHTML='<p class="msg">الدفع بالكارت والمحفظة بيتفعّل خلال أيام. دلوقتي تقدر تدفع بـ InstaPay من تحت.</p>';return}
   b.disabled=true;b.textContent='جاري تحويلك لصفحة الدفع…';
   try{const t=await user.getIdToken();const r=await fetch(CFG.payApi,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({g,units:[...sel],amount:tot})});
-    const d=await r.json();if(!r.ok||!d.url)throw new Error(d.error||r.status);location.href=d.url}
+    const d=await r.json();if(r.status===403&&d.error==='test mode'){b.disabled=false;b.textContent='ادفع بالكارت أو المحفظة';pm.innerHTML='<p class="msg">الدفع بالكارت والمحفظة لسه في مرحلة التجربة وهيتفعّل لكل الناس قريب. دلوقتي تقدر تدفع بـ InstaPay من تحت.</p>';return}if(!r.ok||!d.url)throw new Error(d.error||r.status);location.href=d.url}
   catch(e){b.disabled=false;b.textContent='ادفع بالكارت أو المحفظة';pm.innerHTML='<p class="msg bad">ما قدرناش نفتح صفحة الدفع دلوقتي. جرّب تاني بعد شوية أو ادفع بـ InstaPay.</p>'}}
 if(auth){getRedirectResult(auth).catch(()=>{});onAuthStateChanged(auth,async u=>{user=u;prof=null;if(!u)return loginView();box.innerHTML='<p>جاري التحميل…</p>';
   let ok=true;try{const s=await getDoc(doc(db,'users',u.uid));prof=s.exists()?s.data():null}catch(e){ok=false}

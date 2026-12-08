@@ -31,6 +31,9 @@ window.APP_CONFIG = {
     u3rev:"https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/18ee5415-b692-4884-ac17-46ff27d5e3aa.mp4",
     u4l1:"", u4l2:"", u4rev:""
   },
+  // سيرفر الدفع (Paymob). payLive: false = لسه في التجربة، زرار الكارت مش بيظهر للطلبة جوه الصفوف
+  payApi: "https://rehla-pay.rehla-edu.workers.dev/intent",
+  payLive: false,
   maxDevices: 2,
   defaultUntil: "2027-02-15"
 };

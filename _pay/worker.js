@@ -100,6 +100,8 @@ async function intent(req, env) {
   const doc = await fsGet(env, 'users/' + tok.sub);
   if (!doc) return json({ error: 'register first' }, 409);
   const user = Object.fromEntries(Object.entries(doc.fields || {}).map(([k, x]) => [k, val(x)]));
+  // وضع التجربة: الدفع متاح بس للحسابات اللي عليها tester = true
+  if (env.MODE !== 'live' && user.tester !== true) return json({ error: 'test mode' }, 403);
   const own = ownedUnits(user, g), units = want.filter(u => !own.includes(u));
   if (!units.length) return json({ error: 'already active' }, 409);
   const egp = priceOf(units.length + own.length) - (own.length ? priceOf(own.length) : 0);
