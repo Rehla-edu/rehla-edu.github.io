@@ -25,15 +25,9 @@ jobs:
           workingDirectory: _pay
           secrets: |
             PAYMOB_SECRET_KEY
-            PAYMOB_PUBLIC_KEY
             PAYMOB_HMAC
-            PAYMOB_CARD_ID
-            PAYMOB_WALLET_ID
             FIREBASE_SA
         env:
           PAYMOB_SECRET_KEY: ${{ secrets.PAYMOB_SECRET_KEY }}
-          PAYMOB_PUBLIC_KEY: ${{ secrets.PAYMOB_PUBLIC_KEY }}
           PAYMOB_HMAC: ${{ secrets.PAYMOB_HMAC }}
-          PAYMOB_CARD_ID: ${{ secrets.PAYMOB_CARD_ID }}
-          PAYMOB_WALLET_ID: ${{ secrets.PAYMOB_WALLET_ID }}
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
