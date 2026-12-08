@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاشتراك والدفع — رحلة</title>
+<meta name="description" content="اشترك في رحلة وادفع بالكارت أو المحفظة. الأسعار بالجنيه المصري.">
+<meta name="theme-color" content="#0b1a3a">
+<link rel="canonical" href="https://rehla-edu.com/checkout/">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b1a3a'/%3E%3Cpath d='M32 10l7 22-7 22-7-22z' fill='%23d9a521'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, formal and readable — a well-set policy page
+   IDEA: the Rehla navy bar over a clean sheet of paper
+   PICTURE: none needed; the type is the page
+   COLOUR and TYPE: navy bar, white sheet, gold rule; Readex Pro headings, IBM Plex Sans Arabic text
+   LAYOUT: one 720px column, numbered sections, contact at the end */
+:root{color-scheme:light dark;--bg:light-dark(#f7f3ea,#081126);--card:light-dark(#fff,#0f1c3b);--ink:light-dark(#16213f,#eef1f7);--mut:light-dark(#5d6680,#a3adc6);--line:light-dark(#e7dfcd,#1f2e55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2{font-family:"Readex Pro",sans-serif;line-height:1.3;margin:0;text-wrap:balance}
+.sb{background:#0b1a3a;color:#fff}.sb .in{max-width:760px;margin:0 auto;padding:0 18px;min-height:56px;display:flex;align-items:center;justify-content:space-between}
+.sb a{color:#fff;text-decoration:none;font:700 20px "Readex Pro",sans-serif;display:flex;gap:8px;align-items:center}.sb svg{width:28px;height:28px}
+.sb .bk{font:500 15px "IBM Plex Sans Arabic",sans-serif;opacity:.85}
+main{max-width:760px;margin:0 auto;padding:36px 18px 60px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px)}
+h1{font-size:clamp(28px,4.4vw,38px)}
+.up{color:var(--mut);font-size:15px;margin:6px 0 22px;padding-bottom:18px;border-bottom:2px solid #d9a521}
+h2{font-size:20px;margin:26px 0 6px}
+ul{margin:0;padding-inline-start:22px}li{margin:4px 0}
+a{color:light-dark(#1d3a8a,#9fc0ff)}
+.wa{display:inline-flex;align-items:center;min-height:48px;margin-top:26px;padding:8px 20px;border-radius:12px;background:#18804a;color:#fff;text-decoration:none;font-weight:600}
+a:focus-visible{outline:3px solid #d9a521;outline-offset:3px}
+.en{direction:ltr;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.7;margin-top:34px;padding-top:22px;border-top:1px dashed var(--line)}
+.en h2{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.pol{max-width:760px;margin:0 auto;padding:0 18px 40px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:15px}
+.pol a{color:var(--mut);text-decoration:none}.pol a:hover,.pol a[aria-current]{color:var(--ink);text-decoration:underline}
+.ct{display:grid;gap:12px;margin:18px 0}.ct div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.ct b{min-width:110px}
+.ml{direction:ltr;unicode-bidi:isolate}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid var(--line);padding:8px 10px;text-align:start}
+</style>
+<style>.gp,.ul{display:grid;gap:10px;margin:10px 0 4px}.gp{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gp button,.ul label{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;min-height:52px;padding:10px 12px;cursor:pointer;text-align:start}
+.gp button{text-align:center;font-weight:600}.gp button[aria-pressed=true]{border-color:#d9a521;background:light-dark(#fff7df,#2a2410)}
+.ul label{display:flex;gap:10px;align-items:center}.ul input{width:22px;height:22px;accent-color:#d9a521;flex:none}
+.ul label.own{opacity:.65;cursor:default}.ul small{color:var(--mut);display:block;font-size:14px;line-height:1.5}
+.sum{margin:18px 0;padding:16px 18px;border-radius:16px;background:light-dark(#fbf7ee,#0b1733);border:1px solid var(--line)}
+.sum .tot{font:700 30px/1.2 "Readex Pro",sans-serif}.sum s{color:var(--mut);font-size:17px;margin-inline-start:8px}
+.ok{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.ok input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:#d9a521}
+.pay,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 22px;border-radius:14px;border:0;background:#d9a521;color:#1d1600;font:700 18px "Readex Pro",sans-serif;cursor:pointer;text-decoration:none;width:100%}
+.pay:disabled{opacity:.45;cursor:not-allowed}.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-size:16px;min-height:48px}
+.methods{color:var(--mut);font-size:15px;margin:10px 0 0}.msg{margin:12px 0;padding:12px 14px;border-radius:12px;background:light-dark(#eef6ff,#0f2547)}
+.msg.bad{background:light-dark(#fdecec,#3a1414)}.msg.good{background:light-dark(#e8f7ee,#0f3320)}
+.who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:15px;margin-bottom:6px}.who button{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
+.lf{display:grid;gap:10px;margin-top:10px}.lf input{font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);direction:ltr}
+details.em{margin-top:14px}details.em summary{cursor:pointer;color:var(--mut);min-height:44px;display:flex;align-items:center}
+</style>
+
+</head>
+<body>
+<header class="sb"><div class="in"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#d9a521" stroke-width="3"/><path d="M32 11l7 21-7 21-7-21z" fill="#d9a521"/><path d="M32 32h7l-7 21z" fill="#f6e7b8"/></svg>رحلة</a><a class="bk" href="../">الرئيسية ←</a></div></header>
+<main>
+<article class="sheet">
+<h1>الاشتراك والدفع <span style="font-size:.55em;color:var(--mut);font-weight:500" lang="en">Checkout</span></h1>
+<p class="up">الوحدة <b data-p="unit">199</b> جنيه · أي ٣ وحدات <b data-p="three">499</b> جنيه · الترم كله <b data-p="all">649</b> جنيه</p>
+
+<p>اختار الصف والوحدات، وادفع بالكارت أو المحفظة. الحساب بيتفعّل أول ما الدفع ينجح.</p>
+<div id="co"><p>جاري التحميل…</p></div>
+<p class="methods">طرق الدفع: كارت (Visa / Mastercard / ميزة) • محافظ الموبايل • InstaPay. الأسعار بالجنيه المصري وشاملة.</p>
+<p class="methods">بالدفع إنت موافق على <a href="../terms/">الشروط والأحكام</a> و<a href="../refund/">سياسة الاسترجاع</a>. أسئلة؟ <a href="../contact/">تواصل معانا</a>.</p>
+<section class="en" lang="en" dir="ltr"><h2>Checkout</h2><p>Choose your grade and units and pay by card (Visa / Mastercard / Meeza) or mobile wallet through Paymob's secure checkout. Prices are in Egyptian pounds (EGP): one unit 199, any three units 499, the full term (four units) 649. Your account is activated automatically once the payment succeeds. Sign in with Google first (reviewers: use the email sign-in option).</p></section>
+</article>
+</main>
+<nav class="pol" aria-label="سياسات الموقع"><a href="../terms/">الشروط والأحكام</a><a href="../privacy/">سياسة الخصوصية</a><a href="../refund/">سياسة الاسترجاع</a><a href="../contact/">تواصل معانا</a><a href="../checkout/" aria-current="page">الاشتراك والدفع</a></nav>
+<script src="../config.js"></script>
+<script>{const c=window.APP_CONFIG||{};const w=document.getElementById('wa');if(w&&c.whatsappLink)w.href=c.whatsappLink;const P=c.prices||{};document.querySelectorAll('[data-p]').forEach(e=>{const v=P[e.dataset.p];if(v)e.textContent=v});const n=c.maxDevices||2;if(n!==2)document.querySelectorAll('b').forEach(b=>{if(b.textContent==='جهازين بس')b.textContent=n===1?'جهاز واحد بس':n+' أجهزة بالكتير'})}</script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signInWithEmailAndPassword,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
+import {getFirestore,doc,getDoc} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
+const CFG=window.APP_CONFIG||{},PR=CFG.prices||{unit:199,three:499,all:649},U={"g7": ["أولى إعدادي", "رحلة عبر الزمن", ["الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة", "الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا", "النظم البيئية في قارة إفريقيا", "علاقة مصر بإفريقيا خلال العصور الوسطى"]], "g8": ["تانية إعدادي", "طريق الحرير", ["الملامح الطبيعية لقارتي آسيا وأوروبا", "الحضارات القديمة في قارة آسيا وعلاقتها بمصر", "النظم البيئية في قارتي آسيا وأوروبا", "الحضارات القديمة في قارة أوروبا وعلاقتها بمصر"]], "g9": ["تالتة إعدادي", "العالم الجديد ومصر الحديثة", ["الملامح الطبيعية والحضارية لقارات العالم الجديد", "مصر في عصر «محمد علي» وخلفائه", "النظم البيئية في قارات العالم الجديد", "الحركة الوطنية في مواجهة الاحتلال البريطاني"]]};
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const priceOf=n=>n>=4?PR.all:n===3?PR.three:n*PR.unit;
+const q=new URLSearchParams(location.search),box=document.getElementById('co');
+let app,auth,db;try{app=initializeApp(CFG.firebase);auth=getAuth(app);db=getFirestore(app)}catch(e){box.innerHTML='<p class="msg bad">فيه مشكلة في التحميل. جرّب تاني.</p>'}
+let user=null,prof=null,g=U[q.get('g')]?q.get('g'):'g8',sel=new Set((q.get('u')||'').split(',').filter(x=>/^u[1-4]$/.test(x))),agree=false,msg='';
+const owned=gr=>{const s=prof&&prof.subs&&prof.subs[gr];if(!s||!s.until||s.until.toDate()<new Date())return[];return (s.units||[]).includes('all')?['u1','u2','u3','u4']:s.units||[]};
+function back(){const s=q.get('success');if(s===null)return'';const ok=s==='true';const id=q.get('id')||q.get('order')||'';
+  return ok?`<div class="msg good"><b>تم الدفع بنجاح ✅</b><br>${id?`رقم العملية: <span dir="ltr">${esc(id)}</span><br>`:''}الحساب بيتفعّل خلال دقيقة. لو ما اتفعّلش، ابعتلنا رقم العملية على <a href="../contact/">صفحة التواصل</a>.<br><a href="../${esc(q.get('g')||g)}/">افتح الصف ←</a></div>`
+    :`<div class="msg bad"><b>الدفع ما تمّش.</b> مفيش أي فلوس اتخصمت. تقدر تجرب تاني أو تختار طريقة دفع تانية.</div>`}
+function loginView(){box.innerHTML=`${back()}<button class="pay" id="lg">الدخول بحساب Google</button>
+<details class="em"><summary>الدخول بالإيميل وكلمة السر (لحسابات المراجعة)</summary><form class="lf" id="ef"><input type="email" id="em" placeholder="email" autocomplete="username" required><input type="password" id="pw" placeholder="password" autocomplete="current-password" required><button class="btn sec" type="submit">دخول</button></form></details>${msg?`<p class="msg bad">${msg}</p>`:''}`;
+  document.getElementById('lg').onclick=async()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await signInWithPopup(auth,p)}catch(e){const c=e&&e.code||'';if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return signInWithRedirect(auth,p);if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request'){msg='الدخول ما نجحش، جرّب تاني.';loginView()}}};
+  document.getElementById('ef').onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,document.getElementById('em').value.trim(),document.getElementById('pw').value)}catch(x){msg='الإيميل أو كلمة السر غلط.';loginView()}}}
+function draw(){const own=owned(g),lk=['u1','u2','u3','u4'].filter(u=>!own.includes(u));[...sel].forEach(u=>{if(own.includes(u))sel.delete(u)});
+  const n=sel.size,tot=n?priceOf(n+own.length)-(own.length?priceOf(own.length):0):0,full=n*PR.unit;
+  box.innerHTML=`${back()}<div class="who"><span>داخل بـ <b dir="ltr">${esc(user.email||'')}</b></span><button id="lo">خروج</button></div>
+<h2>١. الصف</h2><div class="gp">${Object.entries(U).map(([k,v])=>`<button data-g="${k}" aria-pressed="${k===g}">${v[0]}</button>`).join('')}</div>
+<h2>٢. الوحدات</h2><div class="ul">${lk.length>1?`<label><input type="checkbox" id="all" ${lk.every(u=>sel.has(u))?'checked':''}><span><b>${own.length?'كل الوحدات الباقية':'الترم كله (٤ وحدات)'}</b><small>الأوفر</small></span></label>`:''}
+${U[g][2].map((t,i)=>{const u='u'+(i+1),o=own.includes(u);return `<label class="${o?'own':''}"><input type="checkbox" data-u="${u}" ${o?'checked disabled':sel.has(u)?'checked':''}><span>الوحدة ${['الأولى','الثانية','الثالثة','الرابعة'][i]}${o?' · مفعّلة عندك':''}<small>${t}</small></span></label>`}).join('')}</div>
+${lk.length?'':'<p class="msg good">كل وحدات الصف ده مفعّلة عندك.</p>'}
+<div class="sum"><div>الإجمالي</div><div class="tot">${n?`${ar(tot)} جنيه`:'—'}${n&&full>tot?`<s>${ar(full)}</s>`:''}</div><small>${n?`${ar(n)} وحدة · ${U[g][0]} · ساري لحد نهاية الترم الأول`:'اختار وحدة واحدة على الأقل'}</small></div>
+<label class="ok"><input type="checkbox" id="ag" ${agree?'checked':''}><span>قريت ووافقت على <a href="../terms/" target="_blank">الشروط والأحكام</a> و<a href="../refund/" target="_blank">سياسة الاسترجاع</a>.</span></label>
+<button class="pay" id="pay" ${n&&agree?'':'disabled'}>ادفع ${n?ar(tot)+' جنيه':''} بالكارت أو المحفظة</button>
+<div id="pm"></div>
+<details class="em"><summary>تفضّل InstaPay؟</summary><p>حوّل المبلغ على InstaPay وابعت صورة التحويل مع إيميلك على واتساب، ونفعّل حسابك يدويًا.</p><a class="btn sec" href="${esc(CFG.instapayLink||'#')}" target="_blank" rel="noopener">افتح InstaPay</a> <a class="btn sec" style="margin-top:8px" href="${esc(CFG.whatsappLink||'../contact/')}" target="_blank" rel="noopener">ابعت على واتساب</a></details>`;
+  document.getElementById('lo').onclick=()=>signOut(auth);
+  box.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=b.dataset.g;sel.clear();draw()});
+  box.querySelectorAll('[data-u]').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.u):sel.delete(c.dataset.u);draw()});
+  const al=document.getElementById('all');if(al)al.onchange=()=>{lk.forEach(u=>al.checked?sel.add(u):sel.delete(u));draw()};
+  document.getElementById('ag').onchange=e=>{agree=e.target.checked;draw()};
+  document.getElementById('pay').onclick=()=>pay(tot)}
+async function pay(tot){const pm=document.getElementById('pm'),b=document.getElementById('pay');
+  if(!CFG.payApi){pm.innerHTML='<p class="msg">الدفع بالكارت والمحفظة بيتفعّل خلال أيام. دلوقتي تقدر تدفع بـ InstaPay من تحت.</p>';return}
+  b.disabled=true;b.textContent='جاري تحويلك لصفحة الدفع…';
+  try{const t=await user.getIdToken();const r=await fetch(CFG.payApi,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({g,units:[...sel],amount:tot})});
+    const d=await r.json();if(!r.ok||!d.url)throw new Error(d.error||r.status);location.href=d.url}
+  catch(e){b.disabled=false;b.textContent='ادفع بالكارت أو المحفظة';pm.innerHTML='<p class="msg bad">ما قدرناش نفتح صفحة الدفع دلوقتي. جرّب تاني بعد شوية أو ادفع بـ InstaPay.</p>'}}
+if(auth){getRedirectResult(auth).catch(()=>{});onAuthStateChanged(auth,async u=>{user=u;prof=null;if(!u)return loginView();box.innerHTML='<p>جاري التحميل…</p>';
+  let ok=true;try{const s=await getDoc(doc(db,'users',u.uid));prof=s.exists()?s.data():null}catch(e){ok=false}
+  if(ok&&!prof){box.innerHTML=`${back()}<div class="who"><span>داخل بـ <b dir="ltr">${esc(u.email||'')}</b></span><button id="lo">خروج</button></div><p class="msg">قبل الدفع كمّل تسجيل بيانات الطالب (خطوة واحدة: اسم الطالب والمدرسة ورقم ولي الأمر)، وبعدين ارجع هنا.</p><a class="pay" href="../${g}/">كمّل التسجيل في ${U[g][0]}</a>`;document.getElementById('lo').onclick=()=>signOut(auth);return}
+  draw()})}
+</script>
+</body>
+</html>
