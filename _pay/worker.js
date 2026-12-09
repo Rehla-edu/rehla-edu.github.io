@@ -6,7 +6,7 @@
 const PROJECT = 'rehla-g7';
 const SITE = 'https://rehla-edu.com';
 const PAYMOB = 'https://accept.paymob.com';
-const PR = { unit: 199, three: 499, all: 649 };
+const PR = { unit: 99, three: 249, all: 299 };
 const GRADES = { g7: 'أولى إعدادي', g8: 'تانية إعدادي', g9: 'تالتة إعدادي' };
 const ALL_UNITS = ['u1', 'u2', 'u3', 'u4'];
 const priceOf = n => (n >= 4 ? PR.all : n === 3 ? PR.three : n * PR.unit);

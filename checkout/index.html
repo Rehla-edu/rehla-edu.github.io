@@ -65,13 +65,13 @@ details.em{margin-top:14px}details.em summary{cursor:pointer;color:var(--mut);mi
 <main>
 <article class="sheet">
 <h1>الاشتراك والدفع <span style="font-size:.55em;color:var(--mut);font-weight:500" lang="en">Checkout</span></h1>
-<p class="up">الوحدة <b data-p="unit">199</b> جنيه · أي ٣ وحدات <b data-p="three">499</b> جنيه · الترم كله <b data-p="all">649</b> جنيه</p>
+<p class="up">الوحدة <b data-p="unit">99</b> جنيه · أي ٣ وحدات <b data-p="three">249</b> جنيه · الترم كله <b data-p="all">299</b> جنيه</p>
 
 <p>اختار الصف والوحدات، وادفع بالكارت أو المحفظة. الحساب بيتفعّل أول ما الدفع ينجح.</p>
 <div id="co"><p>جاري التحميل…</p></div>
 <p class="methods">طرق الدفع: كارت (Visa / Mastercard / ميزة) • محافظ الموبايل • InstaPay. الأسعار بالجنيه المصري وشاملة.</p>
 <p class="methods">بالدفع إنت موافق على <a href="../terms/">الشروط والأحكام</a> و<a href="../refund/">سياسة الاسترجاع</a>. أسئلة؟ <a href="../contact/">تواصل معانا</a>.</p>
-<section class="en" lang="en" dir="ltr"><h2>Checkout</h2><p>Choose your grade and units and pay by card (Visa / Mastercard / Meeza) or mobile wallet through Paymob's secure checkout. Prices are in Egyptian pounds (EGP): one unit 199, any three units 499, the full term (four units) 649. Your account is activated automatically once the payment succeeds. Sign in with Google first (reviewers: use the email sign-in option).</p></section>
+<section class="en" lang="en" dir="ltr"><h2>Checkout</h2><p>Choose your grade and units and pay by card (Visa / Mastercard / Meeza) or mobile wallet through Paymob's secure checkout. Prices are in Egyptian pounds (EGP): one unit 99, any three units 249, the full term (four units) 299. Your account is activated automatically once the payment succeeds. Sign in with Google first (reviewers: use the email sign-in option).</p></section>
 </article>
 </main>
 <nav class="pol" aria-label="سياسات الموقع"><a href="../terms/">الشروط والأحكام</a><a href="../privacy/">سياسة الخصوصية</a><a href="../refund/">سياسة الاسترجاع</a><a href="../contact/">تواصل معانا</a><a href="../checkout/" aria-current="page">الاشتراك والدفع</a></nav>
@@ -81,7 +81,7 @@ details.em{margin-top:14px}details.em summary{cursor:pointer;color:var(--mut);mi
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signInWithEmailAndPassword,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
 import {getFirestore,doc,getDoc} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
-const CFG=window.APP_CONFIG||{},PR=CFG.prices||{unit:199,three:499,all:649},U={"g7": ["أولى إعدادي", "رحلة عبر الزمن", ["الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة", "الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا", "النظم البيئية في قارة إفريقيا", "علاقة مصر بإفريقيا خلال العصور الوسطى"]], "g8": ["تانية إعدادي", "آسيا وأوروبا", ["الملامح الطبيعية لقارتي آسيا وأوروبا", "الحضارات القديمة في قارة آسيا وعلاقتها بمصر", "النظم البيئية في قارتي آسيا وأوروبا", "الحضارات القديمة في قارة أوروبا وعلاقتها بمصر"]], "g9": ["تالتة إعدادي", "العالم الجديد ومصر الحديثة", ["الملامح الطبيعية والحضارية لقارات العالم الجديد", "مصر في عصر «محمد علي» وخلفائه", "النظم البيئية في قارات العالم الجديد", "الحركة الوطنية في مواجهة الاحتلال البريطاني"]]};
+const CFG=window.APP_CONFIG||{},PR=CFG.prices||{unit:99,three:249,all:299},U={"g7": ["أولى إعدادي", "رحلة عبر الزمن", ["الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة", "الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا", "النظم البيئية في قارة إفريقيا", "علاقة مصر بإفريقيا خلال العصور الوسطى"]], "g8": ["تانية إعدادي", "آسيا وأوروبا", ["الملامح الطبيعية لقارتي آسيا وأوروبا", "الحضارات القديمة في قارة آسيا وعلاقتها بمصر", "النظم البيئية في قارتي آسيا وأوروبا", "الحضارات القديمة في قارة أوروبا وعلاقتها بمصر"]], "g9": ["تالتة إعدادي", "العالم الجديد ومصر الحديثة", ["الملامح الطبيعية والحضارية لقارات العالم الجديد", "مصر في عصر «محمد علي» وخلفائه", "النظم البيئية في قارات العالم الجديد", "الحركة الوطنية في مواجهة الاحتلال البريطاني"]]};
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const priceOf=n=>n>=4?PR.all:n===3?PR.three:n*PR.unit;
 const q=new URLSearchParams(location.search),box=document.getElementById('co');

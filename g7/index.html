@@ -195,7 +195,7 @@ const NST=i=>{const u=unitOf(S[i].id);return u?u.ls.length:S.length};
 const posIn=i=>{const u=unitOf(S[i].id);return u?u.ls.findIndex(l=>l[0]===S[i].id)+1:i+1};
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:''};
 const vidRaw=id=>String((((window.APP_CONFIG||{}).videos||{})[id])||'').trim();const vidOf=id=>{const r=vidRaw(id);return ytId(r)||(/^https:\/\/.+\.mp4(\?.*)?$/i.test(r)?'mp4':'')};
-const PR=(window.APP_CONFIG||{}).prices||{unit:199,three:499,all:649};
+const PR=(window.APP_CONFIG||{}).prices||{unit:99,three:249,all:299};
 const priceOf=n=>n>=4?PR.all:n===3?PR.three:n*PR.unit;
 const egp=n=>n.toLocaleString('ar-EG')+' جنيه';
 const uHasVid=u=>u.ls.some(l=>vidOf(l[0]));
