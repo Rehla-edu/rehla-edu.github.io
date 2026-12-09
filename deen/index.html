@@ -114,6 +114,21 @@ textarea:focus,input:focus{outline:2px solid var(--em2);border-color:transparent
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.seg button{flex:1;min-width:120px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px;font:600 14px "Readex Pro";cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--em);color:#fff;border-color:var(--em)}
 .gap{display:inline-block;min-width:80px;border-bottom:2px solid var(--gold);color:var(--gold2)}
+.shb{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:16px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1d7a65,#0d3b33);border:1.5px solid var(--gold);box-shadow:var(--sh)}
+.shb b{display:block;font:700 18px "Readex Pro"}.shb small{display:block;opacity:.85;font-size:13px}.shb .ic{font-size:34px}.shb .go{margin-inline-start:auto;font-size:22px}
+.shtabs{display:flex;gap:6px;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;margin:12px 0 14px;position:sticky;top:64px;z-index:10;box-shadow:var(--sh);scrollbar-width:none}
+.shtabs button{flex:1 0 auto;border:0;background:none;border-radius:12px;padding:8px 12px;font:600 14px "Readex Pro";color:var(--mut);cursor:pointer;white-space:nowrap}
+.shtabs button[aria-selected="true"]{background:var(--em);color:#fff}
+.shl{display:flex;align-items:center;gap:10px;margin:22px 0 10px}.shl .le{font-size:28px}.shl h2{font:700 19px "Readex Pro";margin:0;flex:1}.shl a{font:600 13px "Readex Pro";color:var(--em2);white-space:nowrap}
+.act .an{display:inline-block;font:700 13px "Readex Pro";background:var(--gold);color:#1d1600;padding:2px 12px;border-radius:99px}
+.act .ad{font:600 16px/1.7 "Readex Pro";margin:8px 0 2px}
+.si{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}.act .an+.si,.act .ad+.si{border-top:0;margin-top:6px}
+.act .card{box-shadow:none;border:0;padding:0;margin:0;background:transparent}
+.rvb{margin-top:4px}.model ul{margin:4px 0 0;padding-inline-start:18px}.model li{margin:3px 0}
+ol.nopt{margin:0 0 6px;padding-inline-start:22px;list-style:arabic-indic}ol.nopt li{margin:2px 0}
+.hw{margin:10px 0}.hw .vn{font:600 13px "Readex Pro";color:var(--mut)}.hw .ws{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.hw .w{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:2px 10px;font-family:HafsQ,"Amiri Quran",Amiri,serif;font-size:21px;line-height:1.9}.hw .w i{font:600 11px "Readex Pro";font-style:normal;color:var(--gold2);margin-inline-start:4px}
+.ayk{margin:10px 0}.ayk .ref{font:600 13px "Readex Pro";color:var(--em2)}
 .cta{margin-top:26px;display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;text-decoration:none;box-shadow:var(--sh)}
 .cta b{display:block;font:700 16px "Readex Pro"}.cta small{color:var(--mut)}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin:22px 0 0}
@@ -132,6 +147,7 @@ textarea:focus,input:focus{outline:2px solid var(--em2);border-color:transparent
 <main class="wrap" id="app" tabindex="-1"></main>
 <div class="toast" id="toast" role="status"></div>
 <script src="data.js"></script>
+<script src="sheet.js"></script>
 <script>
 (function(){
 const {U,REV}=window.DEEN, app=document.getElementById('app');
@@ -259,7 +275,7 @@ async function quranTool(el,seg){el.innerHTML='<div class="card"><p class="small
 const QSEG=ALL.filter(l=>l.quran).map(l=>({l,...l.quran}));
 function home(){const done=ALL.filter(l=>ST.best[l.id]>=50).length,st=ALL.reduce((a,l)=>a+stars(ST.best[l.id]||0),0),mb=Object.keys(ST.mb).filter(k=>QK[k]).length;
  app.innerHTML='<section class="hero"><span class="free">🎁 مجانًا للجميع — من غير تسجيل</span><h1>التربية الإسلامية</h1><p>أولى إعدادي • الترم الأول — خلاصة كل درس، طرق سهلة للحفظ، ألعاب، وأسئلة بإجابات.</p><div class="prog"><span>⭐ '+ar(st)+' من '+ar(ALL.length*3)+' نجمة</span><span>✅ '+ar(done)+' من '+ar(ALL.length)+' درس</span></div><div class="bar"><i style="width:'+(done/ALL.length*100)+'%"></i></div></section>'+
- '<div class="quick"><a class="qk" href="#quran"><b>📿</b><span>سمّع الآيات</span><small>التحريم والطلاق</small></a><a class="qk" href="#exam"><b>📝</b><span>امتحان سريع</span><small>٢٠ سؤال من كل المنهج</small></a><a class="qk" href="#mb"><b>🔁</b><span>بنك الأخطاء</span><small>'+(mb?ar(mb)+' سؤال':'فاضي 👌')+'</small></a></div>'+
+ '<a class="shb" href="#sheet"><span class="ic">📝</span><span><b>المراجعة الشاملة</b><small>ورقة المراجعة كاملة بالترتيب • بالإجابات'+(ST.best.sheet!=null?' • أعلى نتيجة '+ar(ST.best.sheet)+'٪':'')+'</small></span><span class="go">←</span></a><div class="quick"><a class="qk" href="#quran"><b>📿</b><span>سمّع الآيات</span><small>التحريم والطلاق</small></a><a class="qk" href="#exam"><b>⏱️</b><span>امتحان سريع</span><small>٢٠ سؤال من كل المنهج</small></a><a class="qk" href="#mb"><b>🔁</b><span>بنك الأخطاء</span><small>'+(mb?ar(mb)+' سؤال':'فاضي 👌')+'</small></a></div>'+
  U.map(u=>'<section class="sec"><div class="uh"><div class="ue">'+u.e+'</div><div><small>'+u.n+'</small><h2>'+u.t+'</h2></div></div><div class="ls">'+u.ls.map(l=>'<a class="lc" href="#l/'+l.id+'"><span class="le">'+l.e+'</span><span class="lx"><b>'+l.t+'</b><small>'+l.c+(l.quran?' • 📿 تسميع':'')+'</small></span>'+starHTML(stars(ST.best[l.id]||0))+'</a>').join('')+'</div><a class="urev" href="#rev/'+u.id+'">📋 مراجعة '+u.n+' (أسئلة الكتاب)</a></section>').join('')+
  '<a class="cta" href="/"><span style="font-size:34px">🧭</span><span><b>بتذاكر دراسات كمان؟</b><small>رحلة بتحوّل الدراسات الاجتماعية لأولى وتانية وتالتة إعدادي لرحلة ممتعة — أول درس مجانًا ←</small></span></a><p class="foot">المحتوى مأخوذ من كتاب التربية الدينية الإسلامية (وزارة التربية والتعليم) بصياغة مختصرة.<br>تقدمك محفوظ على الجهاز ده.</p>'}
 function lesson(id,tab){const l=L[id];if(!l)return home();tab=tab||'sum';
@@ -286,9 +302,47 @@ function exam(){app.innerHTML='<div class="lh"><span class="cat">امتحان س
 function mb(){const ks=Object.keys(ST.mb).filter(k=>QK[k]);app.innerHTML='<div class="lh"><span class="cat">بنك الأخطاء</span><h1>🔁 راجع أخطاءك</h1><p class="small">أي سؤال تغلط فيه بييجي هنا، ويخرج لما تجاوبه صح مرتين.</p></div><div id="rn"></div>';
  if(!ks.length){$('#rn').innerHTML='<div class="card end"><div class="big">👌</div><p>البنك فاضي! جاوب أسئلة الدروس، وأي غلطة هتلاقيها هنا.</p><a class="btn" href="#">ارجع للدروس</a></div>';return}
  run(shuf(ks.map(k=>QK[k])).slice(0,15),$('#rn'),'بنك الأخطاء')}
+/* ---------- المراجعة الشاملة (ورقة المراجعة) ---------- */
+const SHEET=window.DEEN.SHEET||[];const SHQ=[];
+SHEET.forEach((sec,si)=>sec.ls.forEach(l=>l.acts.forEach(a=>a.it.forEach(it=>{if(['mcq','tf','fill'].includes(it.t)){it.key='sh:'+SHQ.length;it.l=null;QK[it.key]=it;SHQ.push(it)}}))));
+const bul=x=>Array.isArray(x)?'<ul>'+x.map(y=>'<li>'+esc(y)+'</li>').join('')+'</ul>':esc(x);
+const tblH=t=>'<div style="overflow-x:auto"><table><tr>'+t.h.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr>'+t.r.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function reveal(box,head,body,lbl){box.innerHTML=head+'<button class="btn ghost rvb">👁 '+(lbl?'شوف '+lbl:'شوف الإجابة')+'</button><div class="rvx" hidden></div>';const b=$('.rvb',box),x=$('.rvx',box);
+ b.onclick=()=>{x.hidden=!x.hidden;if(!x.innerHTML)x.innerHTML=body;b.textContent=x.hidden?'👁 '+(lbl?'شوف '+lbl:'شوف الإجابة'):'🙈 خبّي'}}
+const HW=new Set('ءأإآؤئهعحغخٕٔ');
+const hwName=c=>({'ه':'هـ','ع':'ع','ح':'ح','غ':'غ','خ':'خ'}[c]||'ء');
+async function halqWords(box,it){box.innerHTML='<p class="small">كل كلمة فيها حرف حلقي (ء هـ ع ح غ خ) من الآيات ('+ar(it.a)+' – '+ar(it.b)+') — والحرف مكتوب جنبها. اكتبهم في ورقتك الأول وبعدين قارن 👇</p><button class="btn ghost rvb">👁 اعرض الكلمات</button><div class="rvx"></div>';
+ const x=$('.rvx',box),b=$('.rvb',box);b.onclick=async()=>{if(x.innerHTML){x.hidden=!x.hidden;b.textContent=x.hidden?'👁 اعرض الكلمات':'🙈 خبّي';return}
+  x.innerHTML='<p class="small">⏳ بنجيب الآيات…</p>';let ay;try{ay=await getSurah(it.s)}catch(e){x.innerHTML='<p class="small">📶 محتاج إنترنت. جرّب تاني.</p>';return}
+  let tot=0;x.innerHTML=ay.slice(it.a-1,it.b).map((v,k)=>{const ws=v.split(' ').filter(w=>[...w].some(c=>HW.has(c))).map(w=>{const ls=[...new Set([...w].filter(c=>HW.has(c)).map(hwName))];tot++;return '<span class="w">'+esc(w)+'<i>'+ls.join(' ')+'</i></span>'});return '<div class="hw"><div class="vn">الآية '+ar(it.a+k)+'</div><div class="ws">'+ws.join('')+'</div></div>'}).join('')+'<p class="small">المجموع: '+ar(tot)+' كلمة 👌</p>';b.textContent='🙈 خبّي'}}
+async function ayatBox(box,it){box.innerHTML='<p class="small">ورد ذكر أيوب عليه السلام في: '+it.keys.map(k=>{const [s,a]=k.split(':');return 'سورة '+it.names[s]+' ('+ar(a)+')'}).join(' • ')+'</p><button class="btn ghost rvb">📖 اعرض الآيات</button><div class="rvx"></div>';
+ const x=$('.rvx',box),b=$('.rvb',box);b.onclick=async()=>{if(x.innerHTML){x.hidden=!x.hidden;b.textContent=x.hidden?'📖 اعرض الآيات':'🙈 خبّي';return}x.innerHTML='<p class="small">⏳ بنجيب الآيات…</p>';
+  try{const out=await Promise.all(it.keys.map(async k=>{const c='deen-ak-'+k;let t=null;try{t=localStorage.getItem(c)}catch(e){}if(!t){const r=await fetch('https://api.quran.com/api/v4/quran/verses/uthmani?verse_key='+k);if(!r.ok)throw 0;t=(await r.json()).verses[0].text_uthmani.replace(/^۞\s*/,'').trim();try{localStorage.setItem(c,t)}catch(e){}}return [k,t]}));
+   x.innerHTML=out.map(([k,t])=>{const [s,a]=k.split(':');return '<div class="ayk"><div class="ref">سورة '+it.names[s]+' — الآية '+ar(a)+'</div><div class="verse" style="font-size:22px">﴿'+esc(t)+'﴾</div></div>'}).join('');b.textContent='🙈 خبّي'}catch(e){x.innerHTML='<p class="small">📶 محتاج إنترنت. جرّب تاني.</p>'}}}
+function shItem(box,it){const q='<div class="q">'+esc(it.q||'')+'</div>';
+ if(['mcq','tf','fill'].includes(it.t))return Q1(it,box,null);
+ if(it.t==='ans')return reveal(box,q,'<div class="model"><small>'+esc(it.lbl)+':</small>'+bul(it.ans)+'</div>',it.lbl.startsWith('أفكار')?'أفكار':it.lbl==='الإجابة'?'':esc(it.lbl));
+ if(it.t==='note')return reveal(box,q+'<ol class="nopt">'+it.o.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ol>','<div class="msg hint">⚠️ '+esc(it.note)+'</div>');
+ if(it.t==='tbl')return reveal(box,q,'<div class="model" style="padding:8px">'+tblH(it.tbl)+(it.foot?'<p class="small" style="margin:8px 4px 0">'+esc(it.foot)+'</p>':'')+'</div>');
+ if(it.t==='hunt')return huntG(box,it.h);
+ if(it.t==='ord')return orderG(box,it.o);
+ if(it.t==='halqw')return halqWords(box,it);
+ if(it.t==='ayat')return ayatBox(box,it);
+ if(it.t==='tasmee'){box.innerHTML='<p>جرّب تكتبها في ورقة من حفظك، وبعدين افتح أداة التسميع: اسمع الشيخ الحصري، وخبّي الآيات وسمّع، وكمّل الكلمة الناقصة.</p><a class="btn" href="#q/'+it.q+'">📿 سمّع التحريم ١ – ٥ دلوقتي</a>'}}
+function sheet(si){si=Math.min(Math.max(+si||0,0),SHEET.length-1);const sec=SHEET[si];
+ app.innerHTML='<div class="lh"><span class="cat">المراجعة الشاملة</span><h1>📝 ورقة المراجعة الشاملة</h1><p class="small">كل أسئلة ورقة المراجعة بالترتيب ومعاها الإجابات. حاول تجاوب الأول، وبعدين دوس «شوف الإجابة».</p></div>'+
+  '<button class="btn wide" id="shx">🎯 امتحن نفسك في كل أسئلة الاختيار والصح والغلط والإكمال ('+ar(SHQ.length)+' سؤال)</button>'+(ST.best.sheet!=null?'<p class="small" style="text-align:center;margin:6px 0 0">أعلى نتيجة: '+ar(ST.best.sheet)+'٪ '+starHTML(stars(ST.best.sheet))+'</p>':'')+'<div id="shr"></div>'+
+  '<div class="shtabs" role="tablist">'+SHEET.map((x,i)=>'<button role="tab" data-i="'+i+'" aria-selected="'+(i===si)+'">'+esc(x.s)+'</button>').join('')+'</div>'+
+  '<h2 style="font:700 21px Readex Pro;margin:4px 0 0">'+esc(sec.h)+'</h2>'+
+  sec.ls.map((l,li)=>'<div class="shl"><span class="le">'+l.e+'</span><h2>'+esc(l.t)+'</h2>'+(l.l?'<a href="#l/'+l.l+'">📖 خلاصة الدرس</a>':'')+'</div>'+l.acts.map((a,ai)=>'<div class="card act"><span class="an">'+esc(a.n)+'</span>'+(a.d?'<div class="ad">'+esc(a.d)+'</div>':'')+a.it.map((x,k)=>'<div class="si" data-p="'+li+'.'+ai+'.'+k+'"></div>').join('')+'</div>').join('')).join('')+
+  (si<SHEET.length-1?'<a class="btn wide" style="margin-top:8px" href="#sheet/'+(si+1)+'">الجزء اللي بعده: '+esc(SHEET[si+1].s)+' ←</a>':'<button class="btn wide" style="margin-top:8px" id="shx2">🎯 خلصت الورقة؟ امتحن نفسك فيها كلها</button>');
+ $$('.si',app).forEach(b=>{const [li,ai,k]=b.dataset.p.split('.').map(Number);shItem(b,sec.ls[li].acts[ai].it[k])});
+ $$('.shtabs button',app).forEach(b=>b.onclick=()=>{location.hash='#sheet/'+b.dataset.i});
+ const ex=()=>{const h=$('#shr');h.style.marginTop='12px';run(shuf(SHQ),h,'المراجعة الشاملة',p=>{if(ST.best.sheet==null||p>ST.best.sheet){ST.best.sheet=p;save()}});h.scrollIntoView({block:'start',behavior:'smooth'})};
+ $('#shx').onclick=ex;const x2=$('#shx2');if(x2)x2.onclick=ex}
 function route(){stopAudio();const h=decodeURIComponent(location.hash.replace(/^#/,'')),p=h.split('/');$('#bk').hidden=!h;
  if(p[0]==='l')lesson(p[1],p[2]);else if(p[0]==='quran')quranHub();else if(p[0]==='q'){const s=QSEG[+p[1]];if(!s)return home();app.innerHTML='<div class="lh"><span class="cat">تسميع</span><h1>📿 سورة '+SN[s.s]+'</h1></div><div id="qt"></div>';quranTool($('#qt'),s)}
- else if(p[0]==='rev')rev(p[1]);else if(p[0]==='exam')exam();else if(p[0]==='mb')mb();else home();
+ else if(p[0]==='rev')rev(p[1]);else if(p[0]==='sheet')sheet(p[1]);else if(p[0]==='exam')exam();else if(p[0]==='mb')mb();else home();
  window.scrollTo(0,0)}
 $('#bk').onclick=()=>{const p=location.hash.replace(/^#/,'').split('/');if(p[0]==='l'&&p[2])location.hash='#';else if(p[0]==='q')location.hash='#quran';else location.hash='#'};
 addEventListener('hashchange',route);route();
