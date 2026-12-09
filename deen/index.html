@@ -128,6 +128,7 @@ textarea:focus,input:focus{outline:2px solid var(--em2);border-color:transparent
 ol.nopt{margin:0 0 6px;padding-inline-start:22px;list-style:arabic-indic}ol.nopt li{margin:2px 0}
 .hw{margin:10px 0}.hw .vn{font:600 13px "Readex Pro";color:var(--mut)}.hw .ws{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .hw .w{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:2px 10px;font-family:HafsQ,"Amiri Quran",Amiri,serif;font-size:21px;line-height:1.9}.hw .w i{font:600 11px "Readex Pro";font-style:normal;color:var(--gold2);margin-inline-start:4px}
+body.qfb .verse,body.qfb .bism,body.qfb .hw .w,body.qfb .ch.v{font-family:"Amiri Quran",Amiri,serif!important}
 .ayk{margin:10px 0}.ayk .ref{font:600 13px "Readex Pro";color:var(--em2)}
 .cta{margin-top:26px;display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;text-decoration:none;box-shadow:var(--sh)}
 .cta b{display:block;font:700 16px "Readex Pro"}.cta small{color:var(--mut)}
@@ -234,12 +235,14 @@ function speedG(el,list){const L2=shuf(list).slice(0,10);let i=0,sc=0;const t0=D
   const it=L2[i];el.innerHTML='<div class="card"><h3>⚡ صح ولا غلط؟</h3><div class="small">'+ar(i+1)+' من '+ar(L2.length)+' • صح '+ar(sc)+'</div><div class="q" style="margin-top:8px">'+esc(it.q)+'</div><div class="tf"><button class="tfb" data-v="1">صح ✓</button><button class="tfb" data-v="0">غلط ✗</button></div><div class="fb"></div></div>';
   $$('.tfb',el).forEach(b=>b.onclick=()=>{const ok=(b.dataset.v==='1')===it.a;if(ok)sc++;$$('.tfb',el).forEach(x=>{x.disabled=true;if((x.dataset.v==='1')===it.a)x.classList.add('ok')});if(!ok)b.classList.add('no');if(!ok&&it.f)$('.fb',el).innerHTML='<div class="model"><small>التصويب:</small>'+esc(it.f)+'</div>';setTimeout(()=>{i++;step()},ok?650:2200)})};step()}
 
-/* ---------- Quran (text: quran.com Uthmani Hafs = Madinah mushaf; fallback alquran.cloud; audio: Husary Muallim) ---------- */
+/* ---------- Quran (text: quran.com text_qpc_hafs = KFGQPC Madinah mushaf text, made for the KFGQPC Hafs font; fallback alquran.cloud + Amiri Quran; audio: Husary Muallim) ---------- */
 const SN={66:'التحريم',65:'الطلاق'};
-async function getSurah(s){const k='deen-q2-'+s;try{const c=JSON.parse(localStorage.getItem(k));if(c&&c.length)return c}catch(e){}
+const qpc=t=>t.replace(/\s*[٠-٩]+\s*$/,'').trim();
+const qfb=()=>document.body.classList.add('qfb');
+async function getSurah(s){const k='deen-q3-'+s;try{const c=JSON.parse(localStorage.getItem(k));if(c&&c.length)return c}catch(e){}
  let ay=null;
- try{const r=await fetch('https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number='+s);if(r.ok){const d=await r.json();ay=d.verses.map(v=>v.text_uthmani.trim());if(!ay.length)ay=null}}catch(e){}
- if(!ay){const r=await fetch('https://api.alquran.cloud/v1/surah/'+s+'/quran-uthmani');if(!r.ok)throw new Error('net');const d=await r.json();
+ try{const r=await fetch('https://api.quran.com/api/v4/quran/verses/qpc_hafs?chapter_number='+s);if(r.ok){const d=await r.json();ay=d.verses.map(v=>qpc(v.text_qpc_hafs));if(!ay.length)ay=null}}catch(e){}
+ if(!ay){qfb();const r=await fetch('https://api.alquran.cloud/v1/surah/'+s+'/quran-uthmani');if(!r.ok)throw new Error('net');const d=await r.json();
   ay=d.data.ayahs.map(a=>{let t=a.text;if(a.numberInSurah===1){const w=t.split(' ');if(w[0].startsWith('بِسْمِ'))t=w.slice(4).join(' ')}return t.trim()});return ay}
  try{localStorage.setItem(k,JSON.stringify(ay))}catch(e){}return ay}
 const pad=n=>String(n).padStart(3,'0');
@@ -255,7 +258,7 @@ async function quranTool(el,seg){el.innerHTML='<div class="card"><p class="small
  const R=[];for(let a=seg.a;a<=seg.b;a++)R.push({a,t:ay[a-1]});const hk=seg.s+':'+seg.a;let mode='read',rep=1;
  const draw=()=>{stopAudio();el.innerHTML='<div class="card"><h3>📿 سورة '+SN[seg.s]+' (الآيات '+ar(seg.a)+' – '+ar(seg.b)+')</h3><div class="seg" role="group">'+[['read','📖 اقرأ واسمع'],['hide','🙈 سمّع لنفسك'],['gap','🧩 كمّل الكلمة'],['ord','🔢 رتّب الآيات']].map(m=>'<button data-m="'+m[0]+'" aria-pressed="'+(mode===m[0])+'">'+m[1]+'</button>').join('')+'</div><div class="qz"></div></div>';
   $$('.seg button',el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});const z=$('.qz',el);
-  if(mode==='read'){z.innerHTML='<p class="small">اسمع كل آية بصوت الشيخ الحصري (المصحف المعلم) ورددها وراه. اختار عدد مرات التكرار:</p><div class="seg">'+[1,3,5].map(n=>'<button data-r="'+n+'" aria-pressed="'+(rep===n)+'">كرر '+ar(n)+'×</button>').join('')+'</div>'+(seg.a===1?'<div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>':'')+R.map(v=>'<div class="vb"><span class="verse">'+esc(v.t)+'</span><span class="vn">'+ar(v.a)+'</span> <button class="pl" data-a="'+v.a+'">▶ استمع</button></div>').join('')+'<div class="row" style="margin-top:12px"><button class="btn gold all">▶ شغّل الكل بالترتيب</button></div>';
+  if(mode==='read'){z.innerHTML='<p class="small">اسمع كل آية بصوت الشيخ الحصري (المصحف المعلم) ورددها وراه. اختار عدد مرات التكرار:</p><div class="seg">'+[1,3,5].map(n=>'<button data-r="'+n+'" aria-pressed="'+(rep===n)+'">كرر '+ar(n)+'×</button>').join('')+'</div>'+(seg.a===1?'<div class="bism">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>':'')+R.map(v=>'<div class="vb"><span class="verse">'+esc(v.t)+'</span><span class="vn">'+ar(v.a)+'</span> <button class="pl" data-a="'+v.a+'">▶ استمع</button></div>').join('')+'<div class="row" style="margin-top:12px"><button class="btn gold all">▶ شغّل الكل بالترتيب</button></div>';
    $$('[data-r]',z).forEach(b=>b.onclick=()=>{rep=+b.dataset.r;$$('[data-r]',z).forEach(x=>x.setAttribute('aria-pressed',x===b))});
    $$('.pl',z).forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return stopAudio();let n=rep;const go=()=>playAy(seg.s,+b.dataset.a,b,()=>{if(--n>0)go()});go()});
    $('.all',z).onclick=()=>{let idx=0,n=rep;const go=()=>{if(idx>=R.length)return;const b=$('.pl[data-a="'+R[idx].a+'"]',z);b.scrollIntoView({block:'center',behavior:'smooth'});playAy(seg.s,R[idx].a,b,()=>{if(--n>0)go();else{n=rep;idx++;go()}})};go()}}
@@ -317,7 +320,7 @@ async function halqWords(box,it){box.innerHTML='<p class="small">كل كلمة �
   let tot=0;x.innerHTML=ay.slice(it.a-1,it.b).map((v,k)=>{const ws=v.split(' ').filter(w=>[...w].some(c=>HW.has(c))).map(w=>{const ls=[...new Set([...w].filter(c=>HW.has(c)).map(hwName))];tot++;return '<span class="w">'+esc(w)+'<i>'+ls.join(' ')+'</i></span>'});return '<div class="hw"><div class="vn">الآية '+ar(it.a+k)+'</div><div class="ws">'+ws.join('')+'</div></div>'}).join('')+'<p class="small">المجموع: '+ar(tot)+' كلمة 👌</p>';b.textContent='🙈 خبّي'}}
 async function ayatBox(box,it){box.innerHTML='<p class="small">ورد ذكر أيوب عليه السلام في: '+it.keys.map(k=>{const [s,a]=k.split(':');return 'سورة '+it.names[s]+' ('+ar(a)+')'}).join(' • ')+'</p><button class="btn ghost rvb">📖 اعرض الآيات</button><div class="rvx"></div>';
  const x=$('.rvx',box),b=$('.rvb',box);b.onclick=async()=>{if(x.innerHTML){x.hidden=!x.hidden;b.textContent=x.hidden?'📖 اعرض الآيات':'🙈 خبّي';return}x.innerHTML='<p class="small">⏳ بنجيب الآيات…</p>';
-  try{const out=await Promise.all(it.keys.map(async k=>{const c='deen-ak-'+k;let t=null;try{t=localStorage.getItem(c)}catch(e){}if(!t){const r=await fetch('https://api.quran.com/api/v4/quran/verses/uthmani?verse_key='+k);if(!r.ok)throw 0;t=(await r.json()).verses[0].text_uthmani.replace(/^۞\s*/,'').trim();try{localStorage.setItem(c,t)}catch(e){}}return [k,t]}));
+  try{const out=await Promise.all(it.keys.map(async k=>{const c='deen-ak2-'+k;let t=null;try{t=localStorage.getItem(c)}catch(e){}if(!t){const r=await fetch('https://api.quran.com/api/v4/quran/verses/qpc_hafs?verse_key='+k);if(!r.ok)throw 0;t=qpc((await r.json()).verses[0].text_qpc_hafs.replace(/^۞\s*/,''));try{localStorage.setItem(c,t)}catch(e){}}return [k,t]}));
    x.innerHTML=out.map(([k,t])=>{const [s,a]=k.split(':');return '<div class="ayk"><div class="ref">سورة '+it.names[s]+' — الآية '+ar(a)+'</div><div class="verse" style="font-size:22px">﴿'+esc(t)+'﴾</div></div>'}).join('');b.textContent='🙈 خبّي'}catch(e){x.innerHTML='<p class="small">📶 محتاج إنترنت. جرّب تاني.</p>'}}}
 function shItem(box,it){const q='<div class="q">'+esc(it.q||'')+'</div>';
  if(['mcq','tf','fill'].includes(it.t))return Q1(it,box,null);
