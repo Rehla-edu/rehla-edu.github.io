@@ -177,6 +177,7 @@ textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <header class="sb"><div class="in"><a class="br" href="../" aria-label="رحلة — الصفحة الرئيسية"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#d9a521" stroke-width="3"/><path d="M32 11l7 21-7 21-7-21z" fill="#d9a521"/><path d="M32 32h7l-7 21z" fill="#f6e7b8"/></svg>رحلة<small>أولى إعدادي</small></a><a class="sw" href="../">كل الصفوف</a></div></header>
 <main id="app"><p style="padding:40px;text-align:center">جاري التحميل…</p></main>
 <script src="../config.js"></script>
+<script src="../track.js"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
@@ -650,7 +651,7 @@ async function route(u){
 gate('<p style="text-align:center;padding:30px">جاري التحميل…</p>');
 let snap;try{snap=await getDoc(doc(db,'users',u.uid))}catch(e){return loginScreen('مشكلة في الاتصال، اتأكد من النت وجرّب تاني.')}
 if(!snap.exists())return regScreen(u);
-const p=snap.data();ME={u,p};
+const p=snap.data();ME={u,p};if(window.rehlaSrc)rehlaSrc(u);
 const A=(()=>{const sb=(p.subs||{}).g7,now=new Date();if(sb&&sb.until)return{on:sb.until.toDate()>=now,ex:true,units:sb.units};const lg=(p.grade||'g7')==='g7'&&p.status==='active';return{on:lg&&!!p.until&&p.until.toDate()>=now,ex:lg,units:p.units}})();
 const active=A.on,expired=A.ex&&!active;
 ENT=new Set(active?(Array.isArray(A.units)&&A.units.length?A.units:['all']):[]);

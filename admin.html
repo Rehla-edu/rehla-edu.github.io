@@ -39,6 +39,7 @@ a{color:inherit}
 .msg{margin-top:10px;font-weight:800}
 @media(max-width:700px){.u{grid-template-columns:1fr}.acts{justify-content:flex-start}}
 .gb{border:1px solid #ddd;border-radius:12px;padding:8px 10px;margin-bottom:8px;width:100%}.gx{width:100%}.gx summary{cursor:pointer;font-size:14px;padding:4px 0}.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.st{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}.st th,.st td{padding:8px 6px;border-top:1px solid var(--line);text-align:center}.st th:first-child,.st td:first-child{text-align:right}.st th{font-size:13px;color:var(--mut)}.st tbody tr{cursor:pointer}.st tbody tr[aria-pressed=true]{background:var(--bg);font-weight:800}.src summary{cursor:pointer}
 .uchk{display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:8px;font-size:15px}.uchk label{display:flex;align-items:center;gap:4px;background:var(--bg,#f5f5f5);padding:4px 10px;border-radius:10px}
 </style>
 </head>
@@ -54,7 +55,7 @@ const CFG=window.APP_CONFIG||{};
 const fb=initializeApp(CFG.firebase||{}),auth=getAuth(fb),db=getFirestore(fb);
 const app=document.getElementById('app');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let users=[],filter='pending',q='',gf='';
+let users=[],filter='pending',q='',gf='',sf='',srcOpen=false;try{srcOpen=localStorage.getItem('rehla-admin-src')==='1'}catch(e){}
 const fmtD=t=>t?t.toDate().toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}):'—';
 const GR=[['g7','أولى إعدادي'],['g8','تانية إعدادي'],['g9','تالتة إعدادي']];
 function acc(u,g){const s=(u.subs||{})[g],now=new Date();
@@ -64,6 +65,11 @@ return{has:0,on:false}}
 const state=u=>{const a=GR.map(g=>acc(u,g[0]));if(a.some(x=>x.on))return'active';if(a.some(x=>x.has&&!x.stopped))return'exp';if(a.some(x=>x.stopped))return'stopped';return'pending'};
 const gradesOf=u=>{const r=GR.map(g=>g[0]).filter(g=>acc(u,g).has||(u.want||[]).includes(g)||u.grade===g);return r.length?r:['g7']};
 const LBL={pending:'مستني التفعيل',active:'مفعّل',exp:'الاشتراك خلص',stopped:'موقوف'};
+// جه منين: الكود بييجي من اللينك (?s=fb) أو من الموقع اللي فتح منه. ممكن تزوّد كلمة بعد شَرطة: ?s=fb-offer
+const SRC_FROM=new Date('2026-12-10T14:40:00Z');
+const SRCN={fb:'فيسبوك',fbg:'جروبات فيسبوك',wa:'واتساب',st:'ستوري واتساب',ig:'إنستجرام',tt:'تيك توك',yt:'يوتيوب',ad:'إعلان ممول',google:'جوجل',web:'موقع تاني',direct:'مباشر (لينك من غير كود)',old:'قبل التتبع',none:'مش معروف'};
+const srcK=u=>u.src||(!u.createdAt||u.createdAt.toDate()<SRC_FROM?'old':'none');
+const srcL=k=>{if(SRCN[k])return SRCN[k];const [b,...r]=String(k).split(/[-_]/);return SRCN[b]&&r.length?SRCN[b]+' · '+r.join('-'):String(k)};
 
 function login(msg){app.innerHTML=`<header><h1>لوحة الأدمن 🔐</h1></header><div class="card"><p>ادخل بحساب الأدمن.</p><button class="btn" id="lg">الدخول بحساب Google</button>${msg?`<p class="msg" style="color:var(--bad)">${msg}</p>`:''}</div>`;
 document.getElementById('lg').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>{})}
@@ -88,27 +94,38 @@ ${list.map(gp=>{const rs=gp.rs.sort((a,b)=>b.pt-a.pt),act=rs.filter(r=>r.k==='ac
 return `<details class="card"><summary><b>🏫 ${esc(gp.name)}</b> — ${rs.length} طالب • ${act} مفعّل • متوسط ${avg} نقطة</summary><table style="width:100%;margin-top:8px;border-collapse:collapse">${rs.map((r,i)=>`<tr style="border-top:1px solid #ddd"><td>${i+1}</td><td>${esc(r.u.student)}</td><td>${{pending:'⏳',active:'✅',exp:'⌛',stopped:'⛔'}[r.k]||''}</td><td style="text-align:left"><b>${r.pt}</b></td></tr>`).join('')}</table></details>`}).join('')||'<p>لسه مفيش طلاب.</p>'}`;
 document.getElementById('bk').onclick=()=>{filter='all';render()};
 document.getElementById('csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-const lines=[['المدرسة','الطالب','الإيميل','رقم ولي الأمر','الحالة','الوحدات','النقاط','آخر نشاط'].map(q).join(',')];
-list.forEach(gp=>gp.rs.forEach(r=>{const b=BOARD[r.u.id]||{};lines.push([gp.name,r.u.student,r.u.email,r.u.phone,LBL[r.k]||r.k,uTxt(r.u),r.pt,b.updatedAt?b.updatedAt.toDate().toLocaleDateString('ar-EG'):''].map(q).join(','))}));
+const lines=[['المدرسة','الطالب','الإيميل','رقم ولي الأمر','الحالة','الوحدات','النقاط','آخر نشاط','جه منين','تاريخ التسجيل'].map(q).join(',')];
+list.forEach(gp=>gp.rs.forEach(r=>{const b=BOARD[r.u.id]||{};lines.push([gp.name,r.u.student,r.u.email,r.u.phone,LBL[r.k]||r.k,uTxt(r.u),r.pt,b.updatedAt?b.updatedAt.toDate().toLocaleDateString('ar-EG'):'',srcL(srcK(r.u)),r.u.createdAt?r.u.createdAt.toDate().toLocaleDateString('ar-EG'):''].map(q).join(','))}));
 const bl=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='rehla-schools-'+new Date().toISOString().slice(0,10)+'.csv';a.click()}}
 
 function render(){
 if(filter==='schools')return schools();
 const c=k=>users.filter(u=>state(u)===k).length;
-const list=users.filter(u=>(!gf||gradesOf(u).includes(gf))&&(filter==='all'||state(u)===filter)&&(!q||[u.student,u.school,u.email,u.phone].join(' ').toLowerCase().includes(q)));
+const wk=Date.now()-7*864e5,SR={},lateK=k=>k==='old'||k==='none';
+users.filter(u=>!gf||gradesOf(u).includes(gf)).forEach(u=>{const k=srcK(u),r=SR[k]=SR[k]||{k,n:0,w:0,a:0};r.n++;if(u.createdAt&&u.createdAt.toDate().getTime()>=wk)r.w++;if(state(u)==='active')r.a++});
+const srows=Object.values(SR).sort((a,b)=>(lateK(a.k)-lateK(b.k))||b.n-a.n||b.a-a.a);
+const stop=srows.filter(r=>!lateK(r.k)).slice(0,3).map(r=>esc(srcL(r.k).replace(/ \(.*\)$/,''))+' '+r.n).join(' • ')||'لسه مفيش تسجيلات بعد التتبع';
+const list=users.filter(u=>(!gf||gradesOf(u).includes(gf))&&(!sf||srcK(u)===sf)&&(filter==='all'||state(u)===filter)&&(!q||[u.student,u.school,u.email,u.phone].join(' ').toLowerCase().includes(q)));
 app.innerHTML=`<header><h1>لوحة الأدمن 🔐</h1><button class="btn o" id="lo">خروج</button></header>
 <div class="stats"><div class="stat"><b>${c('pending')}</b>مستنيين</div><div class="stat"><b>${c('active')}</b>مفعّلين</div><div class="stat"><b>${users.length}</b>الكل</div></div>
+<details class="card src" id="srcd"${srcOpen?' open':''}><summary><b>📍 الناس جت منين؟</b> <span class="small">${stop}</span></summary>
+<table class="st"><thead><tr><th>المصدر</th><th>سجّلوا</th><th>آخر ٧ أيام</th><th>مفعّلين</th><th>نسبة التفعيل</th></tr></thead><tbody>${srows.map(r=>`<tr data-sf="${esc(r.k)}" aria-pressed="${sf===r.k}"><td>${esc(srcL(r.k))}</td><td>${r.n}</td><td>${r.w}</td><td>${r.a}</td><td>${r.n?Math.round(100*r.a/r.n):0}%</td></tr>`).join('')}</tbody></table>
+<p class="small">دوس على أي سطر علشان تشوف الطلاب اللي جم منه بس.${gf?' الأرقام دي للصف اللي مختاره بس.':''}<br><b>مباشر</b> = فتح لينك من غير كود (غالبًا من واتساب أو حد نسخ اللينك). <b>قبل التتبع</b> = سجّل قبل ١٠ ديسمبر ٢٠٢٦. «مفعّلين» = عليهم اشتراك شغال دلوقتي.</p></details>
 <div class="tabs">${[['pending','⏳ مستنيين'],['active','✅ مفعّلين'],['exp','⌛ خلص'],['stopped','⛔ موقوفين'],['all','الكل'],['schools','📊 المدارس والدرجات']].map(t=>`<button data-f="${t[0]}" aria-pressed="${filter===t[0]}">${t[1]}</button>`).join('')}<button id="rl" class="btn o">تحديث 🔄</button></div>
-<div class="tabs">${[['','كل الصفوف'],...GR].map(t=>`<button data-g="${t[0]}" aria-pressed="${gf===t[0]}">${t[1]}</button>`).join('')}</div>
+<div class="tabs">${[['','كل الصفوف'],...GR].map(t=>`<button data-gt="${t[0]}" aria-pressed="${gf===t[0]}">${t[1]}</button>`).join('')}</div>
+${sf?`<div class="tabs"><button id="sfx" aria-pressed="true">📍 ${esc(srcL(sf))} — ${list.length} ✕</button></div>`:''}
 <input type="search" id="q" placeholder="🔍 دوّر باسم الطالب أو المدرسة أو الإيميل أو الرقم" value="${esc(q)}">
 ${list.length?list.map(u=>{const k=state(u),wa=String(u.phone||'').replace(/[^0-9]/g,'').replace(/^0/,'20');return `<div class="card u" data-id="${esc(u.id)}">
-<div><div class="nm">${esc(u.student)} <span class="tag ${k}">${LBL[k]}</span> ${gradesOf(u).map(g=>`<span class="tag">${GR.find(x=>x[0]===g)[1]}</span>`).join(' ')}</div><div class="small">🏫 ${esc(u.school)}</div><div class="small" dir="ltr" style="text-align:right">📧 ${esc(u.email)}</div><div class="small">📱 <a href="https://wa.me/${wa}" target="_blank" rel="noopener" dir="ltr">${esc(u.phone)}</a> • سجّل ${fmtD(u.createdAt)} • الأجهزة: ${(u.devices||[]).length}/2</div><div class="row2"><button class="btn o" data-a="dev">مسح الأجهزة 📱</button><button class="btn o" data-a="del">حذف 🗑️</button></div></div>
+<div><div class="nm">${esc(u.student)} <span class="tag ${k}">${LBL[k]}</span> ${gradesOf(u).map(g=>`<span class="tag">${GR.find(x=>x[0]===g)[1]}</span>`).join(' ')}</div><div class="small">🏫 ${esc(u.school)}</div><div class="small" dir="ltr" style="text-align:right">📧 ${esc(u.email)}</div><div class="small">📱 <a href="https://wa.me/${wa}" target="_blank" rel="noopener" dir="ltr">${esc(u.phone)}</a> • سجّل ${fmtD(u.createdAt)} • الأجهزة: ${(u.devices||[]).length}/2</div><div class="small" title="${esc([u.srcRef,u.srcLand].filter(Boolean).join(' • '))}">📍 جه من: <b>${esc(srcL(srcK(u)))}</b>${u.srcRef?` <span dir="ltr">(${esc(u.srcRef)})</span>`:''}</div><div class="row2"><button class="btn o" data-a="dev">مسح الأجهزة 📱</button><button class="btn o" data-a="del">حذف 🗑️</button></div></div>
 <div class="acts">${GR.map(([g,gn])=>{const a=acc(u,g),rel=gradesOf(u).includes(g);const body=`<div class="gb" data-g="${g}"><div class="small"><b>${gn}</b> ${a.has?`<span class="tag ${a.on?'active':a.stopped?'stopped':'exp'}">${a.on?'مفعّل':a.stopped?'موقوف':'خلص'}</span> لحد ${fmtD(a.until)} • ${uTxt1(a)}`:'<span class="tag pending">مش مفعّل</span>'}${(u.want||[]).includes(g)&&!a.on?' • <b>طالب الصف ده</b>':''}</div><div class="uchk" role="group" aria-label="وحدات ${gn}">${UN.map(x=>`<label><input type="checkbox" value="${x[0]}"${a.has&&a.units.includes(x[0])?' checked':''}> ${x[1]}</label>`).join('')}</div><div class="row2"><input type="date" class="dt" value="${a.until?a.until.toDate().toISOString().slice(0,10):(CFG.defaultUntil||'')}" aria-label="لحد إمتى"><button class="btn g" data-a="on">${a.on?'تحديث':'تفعيل ✅'}</button>${a.on?'<button class="btn r" data-a="off">إيقاف ⛔</button>':''}</div></div>`;return rel?body:`<details class="gx"><summary>تفعيل ${gn}</summary>${body}</details>`}).join('')}</div></div></div>`}).join(''):'<div class="card small">مفيش حد هنا.</div>'}
 <div class="card"><h2 style="font-size:24px">📦 رفع المحتوى</h2><p class="small">اختار ملفات المحتوى كلها مرة واحدة (أولى <b>rehla-content.json</b> • تانية <b>rehla-g8-content.json</b> • تالتة <b>rehla-g9-content.json</b>) ودوس رفع. ممكن تختار ملف واحد بس كمان. كل صف بيترفع لوحده، ورفع صف <b>مش بيمسح</b> صف تاني. (ماتحطهمش أبداً على GitHub.)</p><input type="file" id="cf" accept=".json,application/json" multiple><p class="small" id="cfl"></p><button class="btn y" id="cu" style="margin-top:10px">رفع ⬆️</button><p class="msg" id="cm"></p></div>`;
 document.getElementById('lo').onclick=()=>signOut(auth).then(()=>location.reload());
 document.getElementById('rl').onclick=load;
 app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
-app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gf=b.dataset.g;render()});
+app.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{gf=b.dataset.gt;render()});
+app.querySelectorAll('[data-sf]').forEach(r=>r.onclick=()=>{sf=sf===r.dataset.sf?'':r.dataset.sf;if(sf)filter='all';render()});
+const sx=document.getElementById('sfx');if(sx)sx.onclick=()=>{sf='';render()};
+const sd=document.getElementById('srcd');sd.ontoggle=()=>{srcOpen=sd.open;try{localStorage.setItem('rehla-admin-src',srcOpen?'1':'0')}catch(e){}};
 const qi=document.getElementById('q');qi.oninput=()=>{q=qi.value.trim().toLowerCase();const p=qi.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)};
 app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.closest('[data-id]'),b.dataset.a,b.closest('[data-g]')));
 document.getElementById('cu').onclick=upload;document.getElementById('cf').onchange=e=>{const n=[...e.target.files].map(f=>f.name);document.getElementById('cfl').textContent=n.length>1?'هيترفع: '+n.join(' • '):''}}

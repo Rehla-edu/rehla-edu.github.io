@@ -1,6 +1,7 @@
 // رحلة — سيرفر الدفع (Cloudflare Worker)
 // POST /intent   : الطالب (داخل بحساب Firebase) بيطلب يدفع وحدات → بنحسب المبلغ هنا ونفتح صفحة Paymob
 // POST /webhook  : Paymob بيبلغنا إن الدفع نجح → بنتأكد من الـ HMAC ونفعّل الوحدات لوحدها
+// POST /src      : الطالب جه منين (فيسبوك/واتساب/…) → بيتكتب في حسابه مرة واحدة علشان صفحة الأدمن
 // المفاتيح السرية (Secret Key / HMAC / حساب Firebase) متخزنة كـ secrets في Cloudflare، مش في الكود.
 
 const PROJECT = 'rehla-g7';
@@ -134,6 +135,27 @@ async function intent(req, env) {
   return json({ url: `${PAYMOB}/unifiedcheckout/?publicKey=${encodeURIComponent(env.PAYMOB_PUBLIC_KEY)}&clientSecret=${encodeURIComponent(d.client_secret)}` });
 }
 
+// ---------- POST /src ----------
+// الطالب جه منين (fb / wa / st / …): بيتكتب في حسابه مرة واحدة بس، وللحسابات الجديدة بس (اللي اتعملت بعد ما التتبع اشتغل)
+const SRC_FROM = '2026-12-10T14:40:00Z';
+async function src(req, env) {
+  let tok;
+  try { tok = await verifyIdToken((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return json({ error: 'auth' }, 401); }
+  const body = await req.json().catch(() => null);
+  if (!body || typeof body !== 'object') return json({ error: 'bad request' }, 400);
+  const s = String(body.s || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24) || 'direct';
+  const r = String(body.r || '').toLowerCase().replace(/[^a-z0-9.-]/g, '').slice(0, 60);
+  const l = String(body.l || '').replace(/[^A-Za-z0-9/_.-]/g, '').slice(0, 40);
+  const doc = await fsGet(env, 'users/' + tok.sub);
+  if (!doc) return json({ error: 'register first' }, 409);
+  const f = doc.fields || {};
+  if (f.src) return json({ ok: true, skip: 'already set' });
+  const made = val(f.createdAt);
+  if (made && new Date(made) < new Date(SRC_FROM)) return json({ ok: true, skip: 'before tracking' });
+  await fsPatch(env, 'users/' + tok.sub, { src: S(s), srcRef: S(r), srcLand: S(l), srcAt: { timestampValue: new Date().toISOString() } }, ['src', 'srcRef', 'srcLand', 'srcAt']);
+  return json({ ok: true, src: s });
+}
+
 // ---------- POST /webhook ----------
 const HKEYS = ['amount_cents', 'created_at', 'currency', 'error_occured', 'has_parent_transaction', 'id', 'integration_id', 'is_3d_secure', 'is_auth', 'is_capture', 'is_refunded', 'is_standalone_payment', 'is_voided', 'order.id', 'owner', 'pending', 'source_data.pan', 'source_data.sub_type', 'source_data.type', 'success'];
 async function hmacOk(obj, given, secret) {
@@ -173,6 +195,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: h });
     try {
       if (req.method === 'POST' && url.pathname === '/intent') { const r = await intent(req, env); Object.entries(h).forEach(([k, v]) => r.headers.set(k, v)); return r; }
+      if (req.method === 'POST' && url.pathname === '/src') { const r = await src(req, env); Object.entries(h).forEach(([k, v]) => r.headers.set(k, v)); return r; }
       if (req.method === 'POST' && url.pathname === '/webhook') return await webhook(req, env);
       if (url.pathname === '/') return json({ ok: true, service: 'rehla-pay' });
       return json({ error: 'not found' }, 404);

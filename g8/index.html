@@ -254,6 +254,7 @@ table.stack{font-size:14px}
 
 </style>
 <script src="../config.js"></script>
+<script src="../track.js"></script>
 </head>
 <body>
 <header class="sb"><div class="in"><a class="br" href="#" data-go="" aria-label="رحلة — الرئيسية"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3" style="color:var(--gold)"/><path d="M32 11l7 21-7 21-7-21z" fill="var(--gold)"/><path d="M32 32h7l-7 21z" fill="var(--gold2)"/></svg>رحلة<small>تانية إعدادي</small></a><details class="gsw"><summary>🔁 غيّر الصف ▾</summary><div class="gm"><a href="../g7/">أولى إعدادي</a><a href="../g8/" aria-current="page">✓ تانية إعدادي</a><a href="../g9/">تالتة إعدادي</a><hr><a href="../">🏠 صفحة رحلة الرئيسية</a></div></details></div></header>
@@ -895,7 +896,7 @@ async function load(u){
   S={st:'loading',u};G.render();
   let snap;try{snap=await getDoc(doc(db,'users',u.uid))}catch(e){S={st:'err',u,msg:'مشكلة في الاتصال، اتأكد من النت وجرّب تاني.'};return G.render()}
   if(!snap.exists()){S={st:'noreg',u};return G.render()}
-  const p=snap.data();
+  const p=snap.data();if(window.rehlaSrc)rehlaSrc(u);
   const A=(()=>{const sb=(p.subs||{})[GRD.id],now=new Date();if(sb&&sb.until)return{on:sb.until.toDate()>=now,ex:true,units:sb.units,until:sb.until};const lg=p.grade===GRD.id&&p.status==='active';return{on:lg&&!!p.until&&p.until.toDate()>=now,ex:lg,units:p.units,until:p.until}})();
   const active=A.on;p._until=A.until;
   ENT=new Set(active?(Array.isArray(A.units)&&A.units.length?A.units:['all']):[]);
