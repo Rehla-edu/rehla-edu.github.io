@@ -3,126 +3,241 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الاشتراك والدفع — رحلة</title>
-<meta name="description" content="اشترك في رحلة وادفع بالكارت أو المحفظة. الأسعار بالجنيه المصري.">
+<title>الاشتراك والدفع (Checkout) — رحلة</title>
+<meta name="description" content="صفحة الاشتراك والدفع في رحلة: اختار الصف والوحدات، راجع طلبك، وادفع بالكارت على صفحة الدفع الآمنة من Paymob. الأسعار بالجنيه المصري.">
 <meta name="theme-color" content="#0b1a3a">
 <link rel="canonical" href="https://rehla-edu.com/checkout/">
-<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b1a3a'/%3E%3Cpath d='M32 10l7 22-7 22-7-22z' fill='%23d9a521'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: plain, formal and readable — a well-set policy page
-   IDEA: the Rehla navy bar over a clean sheet of paper
-   PICTURE: none needed; the type is the page
-   COLOUR and TYPE: navy bar, white sheet, gold rule; Readex Pro headings, IBM Plex Sans Arabic text
-   LAYOUT: one 720px column, numbered sections, contact at the end */
-:root{color-scheme:light dark;--bg:light-dark(#f7f3ea,#081126);--card:light-dark(#fff,#0f1c3b);--ink:light-dark(#16213f,#eef1f7);--mut:light-dark(#5d6680,#a3adc6);--line:light-dark(#e7dfcd,#1f2e55)}
+/* VOICE: plain and reassuring, like a good shop's cash desk
+   IDEA: the choices on one side, the bill on the other, nothing hidden behind a sign-in
+   COLOUR and TYPE: navy bar, warm paper, gold for the one action; Readex Pro headings, IBM Plex Sans Arabic text
+   LAYOUT: two columns (choices + order summary), one column on phones; delivery, refund and contact under it */
+:root{color-scheme:light dark;--bg:light-dark(#f7f3ea,#081126);--card:light-dark(#fff,#0f1c3b);--ink:light-dark(#16213f,#eef1f7);--mut:light-dark(#5d6680,#a3adc6);--line:light-dark(#e7dfcd,#1f2e55);--soft:light-dark(#fbf7ee,#0b1733);--gold:#d9a521}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "IBM Plex Sans Arabic",Tahoma,sans-serif}
-h1,h2{font-family:"Readex Pro",sans-serif;line-height:1.3;margin:0;text-wrap:balance}
-.sb{background:#0b1a3a;color:#fff}.sb .in{max-width:760px;margin:0 auto;padding:0 18px;min-height:56px;display:flex;align-items:center;justify-content:space-between}
-.sb a{color:#fff;text-decoration:none;font:700 20px "Readex Pro",sans-serif;display:flex;gap:8px;align-items:center}.sb svg{width:28px;height:28px}
-.sb .bk{font:500 15px "IBM Plex Sans Arabic",sans-serif;opacity:.85}
-main{max-width:760px;margin:0 auto;padding:36px 18px 60px}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px)}
-h1{font-size:clamp(28px,4.4vw,38px)}
-.up{color:var(--mut);font-size:15px;margin:6px 0 22px;padding-bottom:18px;border-bottom:2px solid #d9a521}
-h2{font-size:20px;margin:26px 0 6px}
-ul{margin:0;padding-inline-start:22px}li{margin:4px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3{font-family:"Readex Pro",sans-serif;line-height:1.3;margin:0;text-wrap:balance}
 a{color:light-dark(#1d3a8a,#9fc0ff)}
-.wa{display:inline-flex;align-items:center;min-height:48px;margin-top:26px;padding:8px 20px;border-radius:12px;background:#18804a;color:#fff;text-decoration:none;font-weight:600}
-a:focus-visible{outline:3px solid #d9a521;outline-offset:3px}
-.en{direction:ltr;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.7;margin-top:34px;padding-top:22px;border-top:1px dashed var(--line)}
-.en h2{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-.pol{max-width:760px;margin:0 auto;padding:0 18px 40px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:15px}
-.pol a{color:var(--mut);text-decoration:none}.pol a:hover,.pol a[aria-current]{color:var(--ink);text-decoration:underline}
-.ct{display:grid;gap:12px;margin:18px 0}.ct div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.ct b{min-width:110px}
-.ml{direction:ltr;unicode-bidi:isolate}
-table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid var(--line);padding:8px 10px;text-align:start}
-</style>
-<style>.gp,.ul{display:grid;gap:10px;margin:10px 0 4px}.gp{grid-template-columns:repeat(3,minmax(0,1fr))}
-.gp button,.ul label{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;min-height:52px;padding:10px 12px;cursor:pointer;text-align:start}
-.gp button{text-align:center;font-weight:600}.gp button[aria-pressed=true]{border-color:#d9a521;background:light-dark(#fff7df,#2a2410)}
-.ul label{display:flex;gap:10px;align-items:center}.ul input{width:22px;height:22px;accent-color:#d9a521;flex:none}
-.ul label.own{opacity:.65;cursor:default}.ul small{color:var(--mut);display:block;font-size:14px;line-height:1.5}
-.sum{margin:18px 0;padding:16px 18px;border-radius:16px;background:light-dark(#fbf7ee,#0b1733);border:1px solid var(--line)}
-.sum .tot{font:700 30px/1.2 "Readex Pro",sans-serif}.sum s{color:var(--mut);font-size:17px;margin-inline-start:8px}
-.ok{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.ok input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:#d9a521}
-.pay,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 22px;border-radius:14px;border:0;background:#d9a521;color:#1d1600;font:700 18px "Readex Pro",sans-serif;cursor:pointer;text-decoration:none;width:100%}
-.pay:disabled{opacity:.45;cursor:not-allowed}.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-size:16px;min-height:48px}
-.methods{color:var(--mut);font-size:15px;margin:10px 0 0}.msg{margin:12px 0;padding:12px 14px;border-radius:12px;background:light-dark(#eef6ff,#0f2547)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sb{background:#0b1a3a;color:#fff}.sb .in{max-width:1080px;margin:0 auto;padding:0 18px;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sb a{color:#fff;text-decoration:none;font:700 20px "Readex Pro",sans-serif;display:flex;gap:8px;align-items:center}.sb svg{width:28px;height:28px}
+.sb .lock{font:500 14px "IBM Plex Sans Arabic",sans-serif;opacity:.85;display:flex;gap:6px;align-items:center}.sb .lock svg{width:16px;height:16px}
+main{max-width:1080px;margin:0 auto;padding:30px 18px 50px}
+.head h1{font-size:clamp(28px,4.2vw,38px)}.head h1 span{font-size:.5em;color:var(--mut);font-weight:500;margin-inline-start:8px}
+.head p{color:var(--mut);margin:6px 0 0}
+.steps{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:16px 0 22px;padding:0 0 16px;border-bottom:2px solid var(--gold);font-size:15px;color:var(--mut)}
+.steps li{display:flex;gap:8px;align-items:center}.steps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1d1600;font:600 13px "Readex Pro",sans-serif}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.sheet h2{font-size:19px;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.sheet h2 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0b1a3a;color:#fff;font-size:14px;flex:none}
+.blk+.blk{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.gp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gp button{font:600 16px/1.4 "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;min-height:56px;padding:8px;cursor:pointer}
+.gp button small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.gp button[aria-pressed=true]{border-color:var(--gold);background:light-dark(#fff7df,#2a2410)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.plans div{border:1px dashed var(--line);border-radius:14px;padding:10px;text-align:center;font-size:14px;color:var(--mut)}
+.plans b{display:block;font:700 22px/1.3 "Readex Pro",sans-serif;color:var(--ink)}
+.ul{display:grid;gap:10px}
+.ul label{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-height:56px;cursor:pointer;background:var(--card)}
+.ul label:has(input:checked){border-color:var(--gold);background:light-dark(#fffbef,#1c1a12)}
+.ul input{width:22px;height:22px;accent-color:var(--gold);flex:none}
+.ul small{color:var(--mut);display:block;font-size:14px;line-height:1.5}
+.ul label.own{opacity:.65;cursor:default}.ul .tag{margin-inline-start:auto;font:600 13px "Readex Pro",sans-serif;color:#7a5a00;background:#fdf3d7;border-radius:99px;padding:3px 10px;flex:none}
+.acc p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:15px}
+.who button{font:inherit;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px}
+.gbtn{display:inline-flex;gap:10px;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.gbtn svg{width:20px;height:20px}
+details.em{margin-top:10px}details.em summary{cursor:pointer;color:var(--mut);min-height:44px;display:flex;align-items:center;font-size:15px}
+.lf{display:grid;gap:10px;margin-top:6px}.lf input{font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);direction:ltr}
+.sum{position:sticky;top:16px}
+.sum h2{font-size:20px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.line span:last-child{white-space:nowrap}.line.mut{color:var(--mut);font-size:15px}
+.item{padding:4px 0 10px;border-bottom:1px solid var(--line)}.item b{font:600 16px/1.5 "Readex Pro",sans-serif}.item ul{margin:6px 0 0;padding-inline-start:20px;color:var(--mut);font-size:15px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0 4px}.tot b{font:700 30px/1.2 "Readex Pro",sans-serif;white-space:nowrap}.tot small{font-size:14px;color:var(--mut)}
+.facts{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.facts li{display:flex;gap:8px;align-items:flex-start}.facts li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:10px}
+.ok{display:flex;gap:10px;align-items:flex-start;margin:6px 0 12px;font-size:15px}.ok input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--gold)}
+.pay{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 22px;border-radius:14px;border:0;background:var(--gold);color:#1d1600;font:700 18px "Readex Pro",sans-serif;cursor:pointer;text-decoration:none;width:100%}
+.pay:disabled{opacity:.45;cursor:not-allowed}.pay svg{width:18px;height:18px;flex:none}
+.cards{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:14px 0 6px}
+.cards svg{height:28px;width:auto;border-radius:5px;border:1px solid var(--line);background:#fff}
+.secure{display:flex;gap:8px;align-items:flex-start;justify-content:center;text-align:center;color:var(--mut);font-size:14px;margin:6px 0 0}
+.msg{margin:12px 0;padding:12px 14px;border-radius:12px;background:light-dark(#eef6ff,#0f2547);font-size:15px}
 .msg.bad{background:light-dark(#fdecec,#3a1414)}.msg.good{background:light-dark(#e8f7ee,#0f3320)}
-.who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:15px;margin-bottom:6px}.who button{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
-.lf{display:grid;gap:10px;margin-top:10px}.lf input{font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);direction:ltr}
-details.em{margin-top:14px}details.em summary{cursor:pointer;color:var(--mut);min-height:44px;display:flex;align-items:center}
+.alt{margin-top:12px}.alt summary{cursor:pointer;color:var(--mut);font-size:15px;min-height:44px;display:flex;align-items:center}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;margin:6px 0 0 6px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+@media(max-width:860px){.info{grid-template-columns:minmax(0,1fr)}}
+.info h3{font-size:17px;margin-bottom:6px}.info p{margin:0;color:var(--mut);font-size:15px}
+.ct{display:grid;gap:4px;font-size:15px;color:var(--mut)}.ct b{color:var(--ink);font-weight:600}.ml{direction:ltr;unicode-bidi:isolate}
+.en{direction:ltr;text-align:left;font:15px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin-top:22px;color:var(--mut)}
+.en h2{font:600 18px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);margin-bottom:6px}
+.pol{max-width:1080px;margin:0 auto;padding:0 18px 40px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:15px}
+.pol a{color:var(--mut);text-decoration:none}.pol a:hover,.pol a[aria-current]{color:var(--ink);text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
-
 </head>
 <body>
-<header class="sb"><div class="in"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#d9a521" stroke-width="3"/><path d="M32 11l7 21-7 21-7-21z" fill="#d9a521"/><path d="M32 32h7l-7 21z" fill="#f6e7b8"/></svg>رحلة</a><a class="bk" href="../">الرئيسية ←</a></div></header>
-<main>
-<article class="sheet">
-<h1>الاشتراك والدفع <span style="font-size:.55em;color:var(--mut);font-weight:500" lang="en">Checkout</span></h1>
-<p class="up">الوحدة <b data-p="unit">99</b> جنيه · أي ٣ وحدات <b data-p="three">249</b> جنيه · الترم كله <b data-p="all">299</b> جنيه</p>
+<header class="sb"><div class="in"><a href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#d9a521" stroke-width="3"/><path d="M32 11l7 21-7 21-7-21z" fill="#d9a521"/><path d="M32 32h7l-7 21z" fill="#f6e7b8"/></svg>رحلة</a><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>دفع آمن</span></div></header>
 
-<p>اختار الصف والوحدات، وادفع بالكارت أو المحفظة. الحساب بيتفعّل أول ما الدفع ينجح.</p>
-<div id="co"><p>جاري التحميل…</p></div>
-<p class="methods">طرق الدفع: كارت (Visa / Mastercard / ميزة) • محافظ الموبايل • InstaPay. الأسعار بالجنيه المصري وشاملة.</p>
-<p class="methods">بالدفع إنت موافق على <a href="../terms/">الشروط والأحكام</a> و<a href="../refund/">سياسة الاسترجاع</a>. أسئلة؟ <a href="../contact/">تواصل معانا</a>.</p>
-<section class="en" lang="en" dir="ltr"><h2>Checkout</h2><p>Choose your grade and units and pay by card (Visa / Mastercard / Meeza) or mobile wallet through Paymob's secure checkout. Prices are in Egyptian pounds (EGP): one unit 99, any three units 249, the full term (four units) 299. Your account is activated automatically once the payment succeeds. Sign in with Google first (reviewers: use the email sign-in option).</p></section>
-</article>
+<main>
+<div class="head">
+<h1>الاشتراك والدفع<span lang="en">Checkout</span></h1>
+<p>اختار الصف والوحدات، راجع طلبك، وادفع بالكارت على صفحة الدفع الآمنة من Paymob.</p>
+</div>
+<ol class="steps"><li><b>١</b>اختار الصف والوحدات</li><li><b>٢</b>ادخل بحساب الطالب</li><li><b>٣</b>ادفع، والحساب يتفعّل فورًا</li></ol>
+
+<div id="back"></div>
+<div class="grid">
+<section class="sheet" aria-label="بيانات الطلب">
+  <div class="blk"><h2><span class="n">١</span>الصف</h2>
+    <div class="gp" id="gp"><button type="button" data-g="g7" aria-pressed="true">أولى إعدادي<small>رحلة عبر الزمن</small></button><button type="button" data-g="g8" aria-pressed="false">تانية إعدادي<small>آسيا وأوروبا</small></button><button type="button" data-g="g9" aria-pressed="false">تالتة إعدادي<small>العالم الجديد ومصر الحديثة</small></button></div>
+  </div>
+  <div class="blk"><h2><span class="n">٢</span>الوحدات</h2>
+    <div class="plans"><div>وحدة واحدة<b><span data-p="unit">99</span> جنيه</b></div><div>أي ٣ وحدات<b><span data-p="three">249</span> جنيه</b></div><div>الترم كله<b><span data-p="all">299</span> جنيه</b></div></div>
+    <div class="ul" id="ul">
+      <label><input type="checkbox" data-u="u1" checked><span>الوحدة الأولى<small>الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة</small></span></label>
+      <label><input type="checkbox" data-u="u2" checked><span>الوحدة الثانية<small>الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا</small></span></label>
+      <label><input type="checkbox" data-u="u3" checked><span>الوحدة الثالثة<small>النظم البيئية في قارة إفريقيا</small></span></label>
+      <label><input type="checkbox" data-u="u4" checked><span>الوحدة الرابعة<small>علاقة مصر بإفريقيا خلال العصور الوسطى</small></span></label>
+    </div>
+  </div>
+  <div class="blk acc" id="acc"><h2><span class="n">٣</span>حساب الطالب</h2>
+    <p>الاشتراك بيتفعّل على حساب Google اللي الطالب بيذاكر بيه. هتدخل بيه قبل الدفع مباشرة.</p>
+  </div>
+</section>
+
+<aside class="sheet sum" id="sum" aria-label="ملخص الطلب">
+  <h2>ملخص الطلب</h2>
+  <div class="item"><b>رحلة · أولى إعدادي · رحلة عبر الزمن</b><ul><li>الترم كله (٤ وحدات)</li></ul></div>
+  <div class="line mut"><span>٤ وحدات × ٩٩ جنيه</span><span>٣٩٦ جنيه</span></div>
+  <div class="line mut"><span>خصم الباقة</span><span>−٩٧ جنيه</span></div>
+  <div class="line mut"><span>رسوم شحن أو مصاريف إضافية</span><span>مفيش</span></div>
+  <div class="tot"><span>الإجمالي<br><small>جنيه مصري (EGP)</small></span><b>٢٩٩ جنيه</b></div>
+  <ul class="facts"><li>ساري لحد نهاية الترم الأول</li><li>لطالب واحد على جهازين</li><li>دفعة واحدة، من غير تجديد تلقائي</li></ul>
+  <label class="ok"><input type="checkbox" disabled><span>قريت ووافقت على الشروط والأحكام وسياسة الاسترجاع وسياسة الخصوصية.</span></label>
+  <button class="pay" type="button" disabled>ادخل وادفع ٢٩٩ جنيه</button>
+  <p class="secure">الدفع بالكارت (Visa و Mastercard و Meeza) على صفحة الدفع الآمنة من Paymob.</p>
+</aside>
+</div>
+
+<div class="info">
+  <section class="sheet"><h3>التفعيل والتسليم</h3><p>الاشتراك خدمة أونلاين، ومفيش شحن. الوحدات بتتفتح على حساب الطالب تلقائيًا أول ما الدفع ينجح، وبيظهر لك رقم العملية على الصفحة دي.</p></section>
+  <section class="sheet"><h3>الاسترجاع</h3><p>استرجاع كامل خلال ٣ أيام من التفعيل من غير ما تقول السبب، والفلوس بترجع بنفس طريقة الدفع. التفاصيل في <a href="../refund/">سياسة الاسترجاع</a>.</p></section>
+  <section class="sheet"><h3>تواصل معانا</h3><div class="ct"><span><b>الإيميل:</b> <a class="ml" href="mailto:rehlaedu@gmail.com">rehlaedu@gmail.com</a></span><span><b>التليفون:</b> <a class="ml" href="tel:+201009777733">01009777733</a></span><span><b>العنوان:</b> التجمع الثالث، القاهرة، مصر</span></div></section>
+</div>
+
+<section class="en" lang="en" dir="ltr"><h2>Checkout</h2><p>Rehla (rehla-edu.com) sells online study subscriptions for Egyptian preparatory-stage social studies (Grades 7, 8 and 9, first term). On this page you choose a grade and units, review the order summary and pay by card (Visa, Mastercard or Meeza) on Paymob's secure hosted payment page. Prices are in Egyptian pounds (EGP) and are final: one unit 99, any three units 249, the full term (four units) 299. There are no shipping or extra fees. Access is delivered online: the units unlock on the student's account automatically once the payment succeeds. One-time payment, no automatic renewal. Full refund within 3 days of activation (<a href="../refund/">Refund Policy</a>). Contact: rehlaedu@gmail.com, +20 100 977 7733, Third Settlement, Cairo, Egypt. Payment reviewers can sign in with the email option under step 3.</p></section>
 </main>
 <nav class="pol" aria-label="سياسات الموقع"><a href="../terms/">الشروط والأحكام</a><a href="../privacy/">سياسة الخصوصية</a><a href="../refund/">سياسة الاسترجاع</a><a href="../contact/">تواصل معانا</a><a href="../checkout/" aria-current="page">الاشتراك والدفع</a></nav>
 <script src="../config.js"></script>
-<script>{const c=window.APP_CONFIG||{};const w=document.getElementById('wa');if(w&&c.whatsappLink)w.href=c.whatsappLink;const P=c.prices||{};document.querySelectorAll('[data-p]').forEach(e=>{const v=P[e.dataset.p];if(v)e.textContent=v});const n=c.maxDevices||2;if(n!==2)document.querySelectorAll('b').forEach(b=>{if(b.textContent==='جهازين بس')b.textContent=n===1?'جهاز واحد بس':n+' أجهزة بالكتير'})}</script>
 <script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signInWithEmailAndPassword,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
-import {getFirestore,doc,getDoc} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
-const CFG=window.APP_CONFIG||{},PR=CFG.prices||{unit:99,three:249,all:299},U={"g7": ["أولى إعدادي", "رحلة عبر الزمن", ["الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة", "الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا", "النظم البيئية في قارة إفريقيا", "علاقة مصر بإفريقيا خلال العصور الوسطى"]], "g8": ["تانية إعدادي", "آسيا وأوروبا", ["الملامح الطبيعية لقارتي آسيا وأوروبا", "الحضارات القديمة في قارة آسيا وعلاقتها بمصر", "النظم البيئية في قارتي آسيا وأوروبا", "الحضارات القديمة في قارة أوروبا وعلاقتها بمصر"]], "g9": ["تالتة إعدادي", "العالم الجديد ومصر الحديثة", ["الملامح الطبيعية والحضارية لقارات العالم الجديد", "مصر في عصر «محمد علي» وخلفائه", "النظم البيئية في قارات العالم الجديد", "الحركة الوطنية في مواجهة الاحتلال البريطاني"]]};
+const CFG=window.APP_CONFIG||{},PR=CFG.prices||{unit:99,three:249,all:299};
+const U={"g7":["أولى إعدادي","رحلة عبر الزمن",["الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة","الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا","النظم البيئية في قارة إفريقيا","علاقة مصر بإفريقيا خلال العصور الوسطى"]],"g8":["تانية إعدادي","آسيا وأوروبا",["الملامح الطبيعية لقارتي آسيا وأوروبا","الحضارات القديمة في قارة آسيا وعلاقتها بمصر","النظم البيئية في قارتي آسيا وأوروبا","الحضارات القديمة في قارة أوروبا وعلاقتها بمصر"]],"g9":["تالتة إعدادي","العالم الجديد ومصر الحديثة",["الملامح الطبيعية والحضارية لقارات العالم الجديد","مصر في عصر «محمد علي» وخلفائه","النظم البيئية في قارات العالم الجديد","الحركة الوطنية في مواجهة الاحتلال البريطاني"]]};
+const UN=['الأولى','الثانية','الثالثة','الرابعة'],ALL=['u1','u2','u3','u4'];
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const priceOf=n=>n>=4?PR.all:n===3?PR.three:n*PR.unit;
-const q=new URLSearchParams(location.search),box=document.getElementById('co');
-let app,auth,db;try{app=initializeApp(CFG.firebase);auth=getAuth(app);db=getFirestore(app)}catch(e){box.innerHTML='<p class="msg bad">فيه مشكلة في التحميل. جرّب تاني.</p>'}
-let user=null,prof=null,g=U[q.get('g')]?q.get('g'):'g8',sel=new Set((q.get('u')||'').split(',').filter(x=>/^u[1-4]$/.test(x))),agree=false,msg='';
-const owned=gr=>{const s=prof&&prof.subs&&prof.subs[gr];if(!s||!s.until||s.until.toDate()<new Date())return[];return (s.units||[]).includes('all')?['u1','u2','u3','u4']:s.units||[]};
+document.querySelectorAll('[data-p]').forEach(e=>{const v=PR[e.dataset.p];if(v)e.textContent=v});
+const q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
+const CARDS=`<div class="cards" role="img" aria-label="الكروت المقبولة: Visa و Mastercard و Meeza">
+<svg viewBox="0 0 60 38" aria-hidden="true"><rect width="60" height="38" fill="#fff"/><text x="30" y="25" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" font-style="italic" fill="#1a1f71">VISA</text></svg>
+<svg viewBox="0 0 60 38" aria-hidden="true"><rect width="60" height="38" fill="#fff"/><circle cx="24" cy="19" r="10" fill="#eb001b"/><circle cx="36" cy="19" r="10" fill="#f79e1b" fill-opacity=".9"/></svg>
+<svg viewBox="0 0 60 38" aria-hidden="true"><rect width="60" height="38" fill="#fff"/><text x="30" y="24" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#0b5e3a">meeza</text></svg></div>`;
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const G_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+
+// الاختيار: من الرابط، أو من آخر مرة (لو رجع من تسجيل الدخول)، أو الترم كله
+let saved={};try{saved=JSON.parse(sessionStorage.getItem('rehla-co')||'{}')}catch(e){}
+let lastG=null;try{const v=localStorage.getItem('rehla-grade');if(v)lastG='g'+v}catch(e){}
+let g=U[q.get('g')]?q.get('g'):U[saved.g]?saved.g:U[lastG]?lastG:'g7';
+const plan=q.get('plan');
+let sel=new Set(q.get('u')?q.get('u').split(',').filter(x=>ALL.includes(x)):plan==='unit'||plan==='three'?[]:plan==='all'?ALL:(saved.sel||ALL));
+let hint=plan==='unit'?'اختار الوحدة اللي محتاجها.':plan==='three'?'اختار التلات وحدات اللي محتاجهم.':'';
+let agree=false,user=null,prof=null,profReady=false,busy=false,msg='',auth=null,A=null,payAfterLogin=false;
+const keep=()=>{try{sessionStorage.setItem('rehla-co',JSON.stringify({g,sel:[...sel]}))}catch(e){}};
+const owned=gr=>{const s=prof&&prof.subs&&prof.subs[gr];if(!s||!s.until||!s.until.toDate||s.until.toDate()<new Date())return[];return (s.units||[]).includes('all')?ALL.slice():s.units||[]};
+
 function back(){const s=q.get('success');if(s===null)return'';const ok=s==='true';const id=q.get('id')||q.get('order')||'';
-  return ok?`<div class="msg good"><b>تم الدفع بنجاح ✅</b><br>${id?`رقم العملية: <span dir="ltr">${esc(id)}</span><br>`:''}الحساب بيتفعّل خلال دقيقة. لو ما اتفعّلش، ابعتلنا رقم العملية على <a href="../contact/">صفحة التواصل</a>.<br><a href="../${esc(q.get('g')||g)}/">افتح الصف ←</a></div>`
-    :`<div class="msg bad"><b>الدفع ما تمّش.</b> مفيش أي فلوس اتخصمت. تقدر تجرب تاني أو تختار طريقة دفع تانية.</div>`}
-function loginView(){box.innerHTML=`${back()}<button class="pay" id="lg">الدخول بحساب Google</button>
-<details class="em"><summary>الدخول بالإيميل وكلمة السر (لحسابات المراجعة)</summary><form class="lf" id="ef"><input type="email" id="em" placeholder="email" autocomplete="username" required><input type="password" id="pw" placeholder="password" autocomplete="current-password" required><button class="btn sec" type="submit">دخول</button></form></details>${msg?`<p class="msg bad">${msg}</p>`:''}`;
-  document.getElementById('lg').onclick=async()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await signInWithPopup(auth,p)}catch(e){const c=e&&e.code||'';if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return signInWithRedirect(auth,p);if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request'){msg='الدخول ما نجحش، جرّب تاني.';loginView()}}};
-  document.getElementById('ef').onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,document.getElementById('em').value.trim(),document.getElementById('pw').value)}catch(x){msg='الإيميل أو كلمة السر غلط.';loginView()}}}
-function draw(){const own=owned(g),lk=['u1','u2','u3','u4'].filter(u=>!own.includes(u));[...sel].forEach(u=>{if(own.includes(u))sel.delete(u)});
-  const n=sel.size,tot=n?priceOf(n+own.length)-(own.length?priceOf(own.length):0):0,full=n*PR.unit;
-  box.innerHTML=`${back()}<div class="who"><span>داخل بـ <b dir="ltr">${esc(user.email||'')}</b></span><button id="lo">خروج</button></div>
-<h2>١. الصف</h2><div class="gp">${Object.entries(U).map(([k,v])=>`<button data-g="${k}" aria-pressed="${k===g}">${v[0]}</button>`).join('')}</div>
-<h2>٢. الوحدات</h2><div class="ul">${lk.length>1?`<label><input type="checkbox" id="all" ${lk.every(u=>sel.has(u))?'checked':''}><span><b>${own.length?'كل الوحدات الباقية':'الترم كله (٤ وحدات)'}</b><small>الأوفر</small></span></label>`:''}
-${U[g][2].map((t,i)=>{const u='u'+(i+1),o=own.includes(u);return `<label class="${o?'own':''}"><input type="checkbox" data-u="${u}" ${o?'checked disabled':sel.has(u)?'checked':''}><span>الوحدة ${['الأولى','الثانية','الثالثة','الرابعة'][i]}${o?' · مفعّلة عندك':''}<small>${t}</small></span></label>`}).join('')}</div>
-${lk.length?'':'<p class="msg good">كل وحدات الصف ده مفعّلة عندك.</p>'}
-<div class="sum"><div>الإجمالي</div><div class="tot">${n?`${ar(tot)} جنيه`:'—'}${n&&full>tot?`<s>${ar(full)}</s>`:''}</div><small>${n?`${ar(n)} وحدة · ${U[g][0]} · ساري لحد نهاية الترم الأول`:'اختار وحدة واحدة على الأقل'}</small></div>
-<label class="ok"><input type="checkbox" id="ag" ${agree?'checked':''}><span>قريت ووافقت على <a href="../terms/" target="_blank">الشروط والأحكام</a> و<a href="../refund/" target="_blank">سياسة الاسترجاع</a>.</span></label>
-<button class="pay" id="pay" ${n&&agree?'':'disabled'}>ادفع ${n?ar(tot)+' جنيه':''} بالكارت أو المحفظة</button>
+  return ok?`<div class="msg good"><b>تم الدفع بنجاح ✅</b><br>${id?`رقم العملية: <span dir="ltr">${esc(id)}</span><br>`:''}الوحدات بتتفعّل على حسابك خلال دقيقة. لو ما اتفعّلتش، ابعتلنا رقم العملية على <a href="../contact/">صفحة التواصل</a>.<br><a href="../${esc(U[q.get('g')]?q.get('g'):g)}/">افتح الصف ←</a></div>`
+    :`<div class="msg bad"><b>الدفع ما تمّش.</b> مفيش أي فلوس اتخصمت. تقدر تجرب تاني من نفس الصفحة.</div>`}
+
+function draw(){
+  const own=user?owned(g):[],left=ALL.filter(u=>!own.includes(u));[...sel].forEach(u=>{if(own.includes(u))sel.delete(u)});
+  const n=sel.size,tot=n?priceOf(n+own.length)-(own.length?priceOf(own.length):0):0,full=n*PR.unit,disc=full-tot;keep();
+  const needReg=user&&profReady&&!prof;
+  $('gp').innerHTML=Object.entries(U).map(([k,v])=>`<button type="button" data-g="${k}" aria-pressed="${k===g}">${v[0]}<small>${v[1]}</small></button>`).join('');
+  $('ul').innerHTML=(left.length>1?`<label><input type="checkbox" id="all" ${left.every(u=>sel.has(u))?'checked':''}><span><b>${own.length?'كل الوحدات الباقية':'الترم كله (٤ وحدات)'}</b><small>${own.length?'':ar(PR.all)+' جنيه بدل '+ar(4*PR.unit)+' جنيه'}</small></span><span class="tag">الأوفر</span></label>`:'')+
+    U[g][2].map((t,i)=>{const u=ALL[i],o=own.includes(u);return `<label class="${o?'own':''}"><input type="checkbox" data-u="${u}" ${o?'checked disabled':sel.has(u)?'checked':''}><span>الوحدة ${UN[i]}${o?' · مفعّلة عندك':''}<small>${esc(t)}</small></span></label>`}).join('')+
+    (left.length?'':'<p class="msg good">كل وحدات الصف ده مفعّلة عندك.</p>')+(hint&&!n?`<p class="msg">${hint}</p>`:'');
+  $('acc').innerHTML=`<h2><span class="n">٣</span>حساب الطالب</h2>`+(!A?`<p>الاشتراك بيتفعّل على حساب Google اللي الطالب بيذاكر بيه. جاري تجهيز تسجيل الدخول…</p>`:user?
+    `<div class="who"><span>الاشتراك هيتفعّل على: <b dir="ltr">${esc(user.email||'')}</b>${prof&&prof.student?`<br>الطالب: ${esc(prof.student)}`:''}</span><button type="button" id="lo">تغيير الحساب</button></div>`+
+    (needReg?`<p class="msg">قبل الدفع كمّل تسجيل بيانات الطالب (خطوة واحدة: اسم الطالب والمدرسة ورقم ولي الأمر)، وبعدين ارجع هنا.<br><a href="../${g}/">كمّل التسجيل في ${U[g][0]} ←</a></p>`:''):
+    `<p>الاشتراك بيتفعّل على حساب Google اللي الطالب بيذاكر بيه. الاشتراك والدفع بموافقة ولي الأمر.</p><button type="button" class="gbtn" id="lg">${G_ICON}الدخول بحساب Google</button>
+<details class="em"><summary>الدخول بالإيميل وكلمة السر (لحسابات مراجعة الدفع)</summary><form class="lf" id="ef"><label class="sr" for="em">الإيميل</label><input type="email" id="em" placeholder="email" autocomplete="username" required><label class="sr" for="pw">كلمة السر</label><input type="password" id="pw" placeholder="password" autocomplete="current-password" required><button class="gbtn" type="submit">دخول</button></form></details>`)+
+    (msg?`<p class="msg bad">${msg}</p>`:'');
+  const units=[...sel].sort().map(u=>`الوحدة ${UN[ALL.indexOf(u)]}`);
+  const canPay=n&&agree&&!busy&&!(user&&(!profReady||!prof));
+  $('sum').innerHTML=`<h2>ملخص الطلب</h2>
+<div class="item"><b>رحلة · ${U[g][0]} · ${U[g][1]}</b><ul>${!n?'<li>لسه ما اخترتش وحدات</li>':n===4?'<li>الترم كله (٤ وحدات)</li>':units.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+${n?`<div class="line mut"><span>${n===1?'وحدة واحدة':n===2?'وحدتين':ar(n)+' وحدات'} × ${ar(PR.unit)} جنيه</span><span>${ar(full)} جنيه</span></div>${disc>0?`<div class="line mut"><span>${own.length?'خصم الوحدات المفعّلة عندك':'خصم الباقة'}</span><span>−${ar(disc)} جنيه</span></div>`:''}`:''}
+<div class="line mut"><span>رسوم شحن أو مصاريف إضافية</span><span>مفيش</span></div>
+<div class="tot"><span>الإجمالي<br><small>جنيه مصري (EGP)</small></span><b>${n?ar(tot)+' جنيه':'—'}</b></div>
+<ul class="facts"><li>ساري لحد نهاية الترم الأول</li><li>لطالب واحد على جهازين</li><li>دفعة واحدة، من غير تجديد تلقائي</li></ul>
+<label class="ok"><input type="checkbox" id="ag" ${agree?'checked':''}><span>قريت ووافقت على <a href="../terms/" target="_blank">الشروط والأحكام</a> و<a href="../refund/" target="_blank">سياسة الاسترجاع</a> و<a href="../privacy/" target="_blank">سياسة الخصوصية</a>.</span></label>
+<button class="pay" type="button" id="pay" ${canPay?'':'disabled'}>${LOCK}<span>${busy?'جاري تحويلك لصفحة الدفع…':(user?'ادفع ':'ادخل وادفع ')+(n?ar(tot)+' جنيه':'')}</span></button>
+${!n?'<p class="secure">اختار وحدة واحدة على الأقل.</p>':!agree?'<p class="secure">علّم على الموافقة علشان تكمل.</p>':''}
 <div id="pm"></div>
-<details class="em"><summary>تفضّل InstaPay؟</summary><p>حوّل المبلغ على InstaPay وابعت صورة التحويل مع إيميلك على واتساب، ونفعّل حسابك يدويًا.</p><a class="btn sec" href="${esc(CFG.instapayLink||'#')}" target="_blank" rel="noopener">افتح InstaPay</a> <a class="btn sec" style="margin-top:8px" href="${esc(CFG.whatsappLink||'../contact/')}" target="_blank" rel="noopener">ابعت على واتساب</a></details>`;
-  document.getElementById('lo').onclick=()=>signOut(auth);
-  box.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=b.dataset.g;sel.clear();draw()});
-  box.querySelectorAll('[data-u]').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.u):sel.delete(c.dataset.u);draw()});
-  const al=document.getElementById('all');if(al)al.onchange=()=>{lk.forEach(u=>al.checked?sel.add(u):sel.delete(u));draw()};
-  document.getElementById('ag').onchange=e=>{agree=e.target.checked;draw()};
-  document.getElementById('pay').onclick=()=>pay(tot)}
-async function pay(tot){const pm=document.getElementById('pm'),b=document.getElementById('pay');
-  if(!CFG.payApi){pm.innerHTML='<p class="msg">الدفع بالكارت والمحفظة بيتفعّل خلال أيام. دلوقتي تقدر تدفع بـ InstaPay من تحت.</p>';return}
-  b.disabled=true;b.textContent='جاري تحويلك لصفحة الدفع…';
+${CARDS}
+<p class="secure">الدفع بيتم على صفحة الدفع الآمنة من Paymob. رقم الكارت بيتكتب هناك، وإحنا مش بنشوفه ولا بنحفظه.</p>
+${CFG.instapayLink?`<details class="alt"><summary>تفضّل InstaPay؟</summary><p class="secure" style="justify-content:flex-start;text-align:start">حوّل المبلغ على InstaPay وابعت صورة التحويل مع إيميل الطالب على واتساب، ونفعّل الحساب يدويًا.</p><a class="btn2" href="${esc(CFG.instapayLink)}" target="_blank" rel="noopener">افتح InstaPay</a><a class="btn2" href="${esc(CFG.whatsappLink||'../contact/')}" target="_blank" rel="noopener">ابعت على واتساب</a></details>`:''}`;
+  $('gp').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=b.dataset.g;sel=new Set(ALL);hint='';draw()});
+  $('ul').querySelectorAll('[data-u]').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.u):sel.delete(c.dataset.u);draw()});
+  const al=$('all');if(al)al.onchange=()=>{left.forEach(u=>al.checked?sel.add(u):sel.delete(u));draw()};
+  $('ag').onchange=e=>{agree=e.target.checked;draw()};
+  const lg=$('lg');if(lg)lg.onclick=()=>login(false);
+  const ef=$('ef');if(ef)ef.onsubmit=async e=>{e.preventDefault();try{await A.signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(x){msg='الإيميل أو كلمة السر غلط.';draw()}};
+  const lo=$('lo');if(lo)lo.onclick=()=>A.signOut(auth);
+  $('pay').onclick=()=>user?pay(tot):login(true);
+}
+
+async function login(then){msg='';if(!A){msg='تسجيل الدخول لسه بيحمّل، جرّب كمان ثانية.';return draw()}
+  payAfterLogin=then;keep();const p=new A.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+  try{await A.signInWithPopup(auth,p)}catch(e){payAfterLogin=false;const c=e&&e.code||'';
+    if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return A.signInWithRedirect(auth,p);
+    if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request'){msg='الدخول ما نجحش، جرّب تاني. لو فاتح من جوه فيسبوك أو واتساب، افتح الصفحة من Chrome أو Safari.';draw()}}}
+
+async function pay(tot){const pm=()=>$('pm');
+  if(!CFG.payApi){draw();pm().innerHTML='<p class="msg">الدفع بالكارت بيتفعّل خلال أيام. دلوقتي تقدر تدفع بـ InstaPay من تحت.</p>';return}
+  busy=true;draw();
   try{const t=await user.getIdToken();const r=await fetch(CFG.payApi,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({g,units:[...sel],amount:tot})});
-    const d=await r.json();if(r.status===403&&d.error==='test mode'){b.disabled=false;b.textContent='ادفع بالكارت أو المحفظة';pm.innerHTML='<p class="msg">الدفع بالكارت والمحفظة لسه في مرحلة التجربة وهيتفعّل لكل الناس قريب. دلوقتي تقدر تدفع بـ InstaPay من تحت.</p>';return}if(!r.ok||!d.url)throw new Error(d.error||r.status);location.href=d.url}
-  catch(e){b.disabled=false;b.textContent='ادفع بالكارت أو المحفظة';pm.innerHTML='<p class="msg bad">ما قدرناش نفتح صفحة الدفع دلوقتي. جرّب تاني بعد شوية أو ادفع بـ InstaPay.</p>'}}
-if(auth){getRedirectResult(auth).catch(()=>{});onAuthStateChanged(auth,async u=>{user=u;prof=null;if(!u)return loginView();box.innerHTML='<p>جاري التحميل…</p>';
-  let ok=true;try{const s=await getDoc(doc(db,'users',u.uid));prof=s.exists()?s.data():null}catch(e){ok=false}
-  if(ok&&!prof){box.innerHTML=`${back()}<div class="who"><span>داخل بـ <b dir="ltr">${esc(u.email||'')}</b></span><button id="lo">خروج</button></div><p class="msg">قبل الدفع كمّل تسجيل بيانات الطالب (خطوة واحدة: اسم الطالب والمدرسة ورقم ولي الأمر)، وبعدين ارجع هنا.</p><a class="pay" href="../${g}/">كمّل التسجيل في ${U[g][0]}</a>`;document.getElementById('lo').onclick=()=>signOut(auth);return}
-  draw()})}
+    const d=await r.json().catch(()=>({}));
+    if(r.status===403&&d.error==='test mode'){busy=false;draw();pm().innerHTML='<p class="msg">الدفع بالكارت في مرحلة التفعيل النهائي وهيشتغل لكل الناس قريب. دلوقتي تقدر تدفع بـ InstaPay من تحت.</p>';return}
+    if(r.status===409&&d.error==='register first'){busy=false;prof=null;draw();return}
+    if(!r.ok||!d.url)throw new Error(d.error||r.status);location.href=d.url}
+  catch(e){busy=false;draw();pm().innerHTML='<p class="msg bad">ما قدرناش نفتح صفحة الدفع دلوقتي. جرّب تاني بعد شوية أو ادفع بـ InstaPay.</p>'}}
+
+$('back').innerHTML=back();
+draw();
+
+// تسجيل الدخول بيحمّل بعد ما الصفحة تظهر، علشان صفحة الدفع كلها تبان من غير ما حد يدخل
+try{
+  const [fa,fb,ff]=await Promise.all([import('https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js')]);
+  const app=fa.initializeApp(CFG.firebase);auth=fb.getAuth(app);const db=ff.getFirestore(app);A=fb;
+  draw();
+  fb.getRedirectResult(auth).catch(()=>{});
+  fb.onAuthStateChanged(auth,async u=>{user=u;prof=null;profReady=false;msg='';draw();if(!u){payAfterLogin=false;return}
+    let ok=true;try{const s=await ff.getDoc(ff.doc(db,'users',u.uid));prof=s.exists()?s.data():null}catch(e){ok=false;prof={}}
+    profReady=true;draw();
+    if(payAfterLogin&&prof&&ok){payAfterLogin=false;const own=owned(g),n=sel.size;if(n&&agree)pay(priceOf(n+own.length)-(own.length?priceOf(own.length):0))}})
+}catch(e){msg='فيه مشكلة في تحميل تسجيل الدخول. حدّث الصفحة وجرّب تاني.';A=null;draw()}
 </script>
 </body>
 </html>

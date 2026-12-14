@@ -232,19 +232,22 @@ a{color:inherit}
 .g9box h3{font-size:19px;margin-bottom:6px;color:light-dark(var(--sea),var(--sea2))}
 .g9box p{margin:0;color:var(--mut);font-size:16px}
 @media(max-width:860px){.plans,.pay{grid-template-columns:minmax(0,1fr)}}
+.pricing .btn{background:var(--gold);color:#1d1600;box-shadow:0 14px 30px -18px rgba(217,165,33,.9)}.pricing .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
+.pl .btn{margin-top:auto;justify-content:center;text-align:center}.pl p{margin-bottom:8px}
+.paynote{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:22px 0 0}.paynote span{color:var(--mut);font-size:15px}
 .pricing .offer{display:inline-block;margin:6px 0 2px;padding:6px 14px;border-radius:99px;background:#fdf3d7;color:#7a5a00;border:1px solid #d9a521;font-weight:700}
 </style>
 <section class="sec pricing" id="pricing"><div class="wrap">
 <div class="sh rv"><h2>الاشتراك</h2><p class="offer">🎓 عرض المراجعة النهائية — لحد امتحانات الترم الأول</p><p>نفس الأسعار لكل الصفوف: اختار وحدة، أو ٣ وحدات، أو الترم كله.</p></div>
 <div class="plans rv">
-<div class="pl"><h3>وحدة واحدة</h3><div class="pr"><span data-price="unit">٩٩</span> <small>جنيه</small></div><p>أي وحدة تختارها بكل دروسها وأسئلتها.</p></div>
-<div class="pl"><h3>أي ٣ وحدات</h3><div class="pr"><span data-price="three">٢٤٩</span> <small>جنيه</small></div><p>اختار التلات وحدات اللي محتاجهم.</p></div>
-<div class="pl best"><span class="badge">الأوفر</span><h3>الترم كله · ٤ وحدات</h3><div class="pr"><span data-price="all">٢٩٩</span> <small>جنيه</small></div><p>كل الوحدات والمراجعات والامتحانات.</p></div>
+<div class="pl"><h3>وحدة واحدة</h3><div class="pr"><span data-price="unit">٩٩</span> <small>جنيه</small></div><p>أي وحدة تختارها بكل دروسها وأسئلتها.</p><a class="btn ghost" href="checkout/?plan=unit">اختار واشترك</a></div>
+<div class="pl"><h3>أي ٣ وحدات</h3><div class="pr"><span data-price="three">٢٤٩</span> <small>جنيه</small></div><p>اختار التلات وحدات اللي محتاجهم.</p><a class="btn ghost" href="checkout/?plan=three">اختار واشترك</a></div>
+<div class="pl best"><span class="badge">الأوفر</span><h3>الترم كله · ٤ وحدات</h3><div class="pr"><span data-price="all">٢٩٩</span> <small>جنيه</small></div><p>كل الوحدات والمراجعات والامتحانات.</p><a class="btn" href="checkout/?plan=all">اشترك في الترم كله</a></div>
 </div>
 <ul class="terms rv"><li>ساري لحد نهاية الترم الأول</li><li>لطالب واحد على جهازين</li><li><a href="refund/">استرجاع كامل خلال ٣ أيام من التفعيل</a></li><li>الأسعار بالجنيه المصري</li></ul>
-<p class="rv" style="margin:22px 0 0"><a class="btn" href="checkout/">اشترك وادفع</a></p>
+<p class="rv paynote"><a class="btn" href="checkout/">اشترك وادفع</a><span>الدفع بالكارت (Visa و Mastercard و Meeza) على صفحة الدفع الآمنة من Paymob.</span></p>
 <div class="pay">
-<div class="rv"><h3 style="font-size:20px;margin-bottom:10px">إزاي تشترك؟</h3><ol><li>ادخل صفحة الصف بتاعك بحساب Google وسجّل بيانات الطالب.</li><li>اختار الوحدات، وادفع بـ InstaPay من الزرار اللي في الصفحة.</li><li>ابعت صورة التحويل على واتساب من الزرار الأخضر، والحساب يتفعّل.</li></ol></div>
+<div class="rv"><h3 style="font-size:20px;margin-bottom:10px">إزاي تشترك؟</h3><ol><li>ادخل صفحة الصف بتاعك بحساب Google وسجّل بيانات الطالب.</li><li>افتح <a href="checkout/">صفحة الاشتراك والدفع</a> واختار الصف والوحدات.</li><li>ادفع بالكارت على صفحة الدفع الآمنة، والوحدات تتفتح على حسابك أول ما الدفع ينجح.</li></ol></div>
 <div class="g9box rv"><h3>حساب واحد لكل الصفوف</h3><p>نفس حساب Google يدخل أي صف، والاشتراك بيكون لكل صف لوحده حسب الوحدات اللي تختارها. وفي كل صف الدرس الأول مجاني بعد الدخول بحساب Google.</p></div>
 </div>
 </div></section>
