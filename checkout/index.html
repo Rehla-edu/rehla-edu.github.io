@@ -197,7 +197,7 @@ ${!n?'<p class="secure">اختار وحدة واحدة على الأقل.</p>':!
 <div id="pm"></div>
 ${CARDS}
 <p class="secure">الدفع بيتم على صفحة الدفع الآمنة من Paymob. رقم الكارت بيتكتب هناك، وإحنا مش بنشوفه ولا بنحفظه.</p>
-${CFG.instapayLink?`<details class="alt"><summary>تفضّل InstaPay؟</summary><p class="secure" style="justify-content:flex-start;text-align:start">حوّل المبلغ على InstaPay وابعت صورة التحويل مع إيميل الطالب على واتساب، ونفعّل الحساب يدويًا.</p><a class="btn2" href="${esc(CFG.instapayLink)}" target="_blank" rel="noopener">افتح InstaPay</a><a class="btn2" href="${esc(CFG.whatsappLink||'../contact/')}" target="_blank" rel="noopener">ابعت على واتساب</a></details>`:''}`;
+${CFG.instapayLink?`<details class="alt"${CFG.payLive?'':' open'}><summary>${CFG.payLive?'تفضّل InstaPay؟':'الدفع دلوقتي بـ InstaPay (الكارت هيشتغل قريب)'}</summary><p class="secure" style="justify-content:flex-start;text-align:start">حوّل المبلغ على InstaPay وابعت صورة التحويل مع إيميل الطالب على واتساب، ونفعّل الحساب يدويًا.</p><a class="btn2" href="${esc(CFG.instapayLink)}" target="_blank" rel="noopener">افتح InstaPay</a><a class="btn2" href="${esc(CFG.whatsappLink||'../contact/')}" target="_blank" rel="noopener">ابعت على واتساب</a></details>`:''}`;
   $('gp').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=b.dataset.g;sel=new Set(ALL);hint='';draw()});
   $('ul').querySelectorAll('[data-u]').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.u):sel.delete(c.dataset.u);draw()});
   const al=$('all');if(al)al.onchange=()=>{left.forEach(u=>al.checked?sel.add(u):sel.delete(u));draw()};
