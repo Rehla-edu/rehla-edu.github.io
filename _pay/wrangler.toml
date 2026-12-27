@@ -11,4 +11,4 @@ PAYMOB_WALLET_ID = "6127036"
 PAYMOB_APPLE_ID = "6127035"
 UNTIL = "2027-02-15"
 # test = الدفع لحسابات التجربة بس (tester=true) — live = لكل الناس
-MODE = "test"
+MODE = "live"
