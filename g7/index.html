@@ -613,7 +613,7 @@ document.getElementById('rg').disabled=true;
 try{const base={email:u.email,student,school,phone,status:'pending',devices:[],createdAt:serverTimestamp()};try{await setDoc(doc(db,'users',u.uid),{...base,consent:true,want:['g7']})}catch(e1){if(String(e1&&e1.code).includes('permission'))await setDoc(doc(db,'users',u.uid),base);else throw e1}route(u)}
 catch(e){document.getElementById('rg').disabled=false;er.textContent='حصلت مشكلة، جرّب تاني.'}}}
 function payScreen(u,p,title,pre){
-const WL=String(CFG.whatsappLink||'').trim(),lk=UNITS.filter(x=>!isOpen(x)),own=UNITS.length-lk.length;
+const lk=UNITS.filter(x=>!isOpen(x)),own=UNITS.length-lk.length;
 const sel=new Set(pre&&lk.some(x=>x.id===pre)?[pre]:(pre==='all'?lk.map(x=>x.id):[]));let ALL=lk.length>1&&sel.size===lk.length;
 const draw=()=>{const n=sel.size,tot=priceOf(n+own)-(own?priceOf(own):0),full=n*PR.unit,save=full-tot;
 const names=lk.filter(x=>sel.has(x.id)).map(x=>x.n);
@@ -623,9 +623,7 @@ document.querySelectorAll('.pk[data-p]').forEach(b=>b.disabled=ALL);
 const hn=document.getElementById('hn');if(hn)hn.textContent=ALL?'✅ اخترت الترم كله. لو عايز وحدات معيّنة بس، دوس «اختار الكل» تاني تلغيه.':n?'لو عايز الترم كله، شيل الوحدات اللي اخترتها الأول وبعدين دوس «اختار الكل».':'';
 document.getElementById('sum').innerHTML=n?`<b>${n===lk.length&&!own?'🌟 الترم كله':names.join(' + ')}</b><br>الإجمالي: <b style="font-size:22px">${egp(tot)}</b>${save>0?` <span class="badge">وفّرت ${egp(save)}</span>`:''}`:'اختار الوحدة أو الوحدات اللي عايزها 👆';
 document.getElementById('steps').style.display=n?'':'none';
-const am=document.getElementById('am');if(am)am.textContent=egp(tot);const ck=document.getElementById('ckt');if(ck)ck.href='../checkout/?g=g7&u='+[...sel].join(',');
-const txt=`عايز أفعّل «رحلة عبر الزمن» أولى إعدادي\nالوحدات: ${n===lk.length&&!own?'الترم كله':names.join(' + ')}\nالمبلغ: ${egp(tot)}\nاسم الطالب: ${p.student}\nالمدرسة: ${p.school||''}\nالإيميل: ${u.email}\n(مرفق سكرين التحويل)`;
-const w=document.getElementById('wa');if(w){w.href=WL?(/wa\.me\/\d+\/?$/.test(WL)?WL.replace(/\/$/,'')+'?text='+encodeURIComponent(txt):WL):'#';w.dataset.msg=txt}};
+const ck=document.getElementById('ckt');if(ck)ck.href='../checkout/?g=g7&u='+[...sel].join(',');};
 gate(`<div class="panel"><h2 style="font-size:28px">${title||(ENT.size?'🔓 افتح وحدات جديدة':'⏳ اختار الوحدات وفعّل حسابك')}</h2>
 <div class="def" style="margin-top:8px">💰 الوحدة <b>${egp(PR.unit)}</b> • أي 3 وحدات <b>${egp(PR.three)}</b> • الترم كله (4 وحدات) <b>${egp(PR.all)}</b></div>
 <p class="small" style="margin:10px 0 0">${g('دوس','دوسي')} على الوحدات اللي ${g('عايزها','عايزاها')} (تقدر تختار أكتر من وحدة):</p>
@@ -633,18 +631,15 @@ ${lk.length>1?`<button class="pk" id="pall" aria-pressed="false" style="border-c
 <p class="small" id="hn" style="margin:8px 0 0;color:var(--gold-d,#8a6a00);font-weight:700" aria-live="polite"></p><div role="group" aria-label="الوحدات">${lk.map(x=>`<button class="pk" data-p="${x.id}" aria-pressed="false"><span><b>${x.e} ${x.n}</b><br><span class="small" style="font-weight:700">${esc(x.t)}</span><br><span class="small">${uDesc(x)}</span></span><b class="pr">${egp(PR.unit)}</b></button>`).join('')}</div>
 <div class="def" id="sum" style="margin-top:12px;font-size:17px"></div>
 <div id="steps"><div class="def" style="margin-top:12px">👦 ${esc(p.student)}<br>📧 <span dir="ltr">${esc(u.email)}</span></div>
-${CFG.payApi&&CFG.payLive?`<a class="btn gold wide" id="ckt" href="../checkout/?g=g7" style="text-decoration:none;margin-top:14px">💳 ادفع أونلاين</a><p class="small" style="margin:8px 0 0;text-align:center">كارت (Visa و Mastercard و Meeza) أو Apple Pay أو محفظة الموبايل.<br><b>الوحدات بتتفتح لوحدها أول ما الدفع ينجح.</b></p>`:''}
-<details style="margin-top:14px"${CFG.payApi&&CFG.payLive?'':' open'}><summary style="cursor:pointer;font-weight:700;padding:8px 0">تفضّل InstaPay؟ ▾</summary><ol><li>ادفع <b id="am"></b> بـ InstaPay من الزرار الأصفر (هيفتح التطبيق، اكتب المبلغ بس).</li><li>ابعت <b>سكرين التحويل</b> على واتساب من الزرار الأخضر (بيانات الطلب بتتنسخ لوحدها، الزقها في الشات).</li><li>أول ما الحساب يتفعّل، دوس <b>«تحديث»</b> وهتلاقي الوحدات مفتوحة 🎉</li></ol>
-${CFG.instapayLink?`<a class="btn gold wide" style="margin-top:14px;text-decoration:none" href="${esc(CFG.instapayLink)}" target="_blank" rel="noopener">💳 ادفع بـ InstaPay</a>`:''}
-<a class="btn wide" id="wa" style="background:#1f9d55;margin-top:14px;text-decoration:none" href="#" target="_blank" rel="noopener">ابعت على واتساب 💬</a></details></div>
+${CFG.payApi&&CFG.payLive?`<a class="btn gold wide" id="ckt" href="../checkout/?g=g7" style="text-decoration:none;margin-top:14px">💳 ادفع أونلاين</a><p class="small" style="margin:8px 0 0;text-align:center">كارت (Visa و Mastercard و Meeza) أو Apple Pay أو محفظة الموبايل.<br><b>الوحدات بتتفتح لوحدها أول ما الدفع ينجح.</b></p>`:`<p class="small" style="margin-top:14px;text-align:center">الدفع واقف مؤقتًا. جرّب تاني بعد شوية.</p>`}
+${CFG.whatsappLink?`<p class="small" style="margin:10px 0 0;text-align:center">عندك مشكلة في الدفع؟ <a href="${esc(CFG.whatsappLink)}" target="_blank" rel="noopener" style="color:inherit;font-weight:700">كلّمنا على واتساب</a></p>`:''}</div>
 ${termsTxt()}
 <button class="btn gold wide" id="rf" style="margin-top:12px">تحديث 🔄</button>${S.length?'<button class="btn ghost wide" id="bkp" style="margin-top:10px">→ ارجع للدروس المفتوحة</button>':''}<button class="btn ghost wide" id="lo" style="margin-top:10px">خروج</button></div>`);
 bindOut();document.getElementById('rf').onclick=()=>route(u);const bkp=document.getElementById('bkp');if(bkp)bkp.onclick=home;
 document.querySelectorAll('.pk[data-p]').forEach(b=>b.onclick=()=>{if(ALL)return;const id=b.dataset.p;sel.has(id)?sel.delete(id):sel.add(id);if(lk.length>1&&sel.size===lk.length)ALL=true;draw()});
 const ab=document.getElementById('pall');if(ab)ab.onclick=()=>{if(!ALL&&sel.size)return;ALL=!ALL;sel.clear();if(ALL)lk.forEach(x=>sel.add(x.id));draw()};
 bindLegal(()=>payScreen(u,p,title,pre));
-draw();
-const w2=document.getElementById('wa');if(w2)w2.addEventListener('click',()=>{try{navigator.clipboard.writeText(w2.dataset.msg||'')}catch(e){}});}
+draw();}
 function blockScreen(u){
 gate(`<div class="panel"><h2 style="font-size:28px">📱 الحساب ده شغال على أجهزة تانية بالفعل</h2><p>كل اشتراك بيشتغل على <b>${devTxt()}</b>. لو غيّرت جهاز، كلّمنا على واتساب ونمسح الأجهزة القديمة.</p>${CFG.whatsappLink?`<a class="btn wide" style="background:#1f9d55;margin-bottom:10px;text-decoration:none" href="${esc(CFG.whatsappLink)}" target="_blank" rel="noopener">كلّمنا على واتساب 💬</a>`:''}<p class="small" dir="ltr" style="text-align:right">${esc(u.email)}</p><button class="btn ghost wide" id="lo">خروج</button></div>`);bindOut()}
 function mark(n){const w=document.createElement('div');w.className='wm';w.setAttribute('aria-hidden','true');w.textContent=(n+'   ').repeat(500);document.body.appendChild(w)}

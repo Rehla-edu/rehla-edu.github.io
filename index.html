@@ -299,10 +299,6 @@ const C=window.APP_CONFIG||{};
 const ar=n=>Number(n).toLocaleString('ar-EG');
 if(C.prices)document.querySelectorAll('[data-price]').forEach(e=>{const v=C.prices[e.dataset.price];if(v)e.textContent=ar(v)});
 if(C.whatsappLink)document.getElementById('waF').href=C.whatsappLink;
-// لحد ما الدفع بالكارت يبقى live: نقول لولي الأمر الطريقة اللي شغالة فعلاً النهارده
-if(!C.payLive&&C.instapayLink){const n=document.getElementById('payNote'),st=document.getElementById('payStep');
- if(n)n.textContent='الدفع دلوقتي بـ InstaPay: حوّل المبلغ وابعت صورة التحويل مع إيميل الطالب على واتساب، ونفعّل الحساب. الدفع بالكارت (Visa و Mastercard و Meeza) هيشتغل قريب.';
- if(st)st.textContent='ادفع بـ InstaPay وابعت صورة التحويل مع إيميل الطالب على واتساب. أول ما نفعّل، دوس «تحديث» في صفحة الصف وهتلاقي الوحدات مفتوحة.';}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-g]');if(a)try{localStorage.setItem('rehla-grade',a.dataset.g)}catch(x){}});
 let g=null;try{g=localStorage.getItem('rehla-grade')}catch(x){}
 if(g){const m=document.querySelector('#pick .b'+g);if(m)m.classList.add('mine')}

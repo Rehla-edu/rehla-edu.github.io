@@ -72,8 +72,6 @@ details.em{margin-top:10px}details.em summary{cursor:pointer;color:var(--mut);mi
 .secure{display:flex;gap:8px;align-items:flex-start;justify-content:center;text-align:center;color:var(--mut);font-size:14px;margin:6px 0 0}
 .msg{margin:12px 0;padding:12px 14px;border-radius:12px;background:light-dark(#eef6ff,#0f2547);font-size:15px}
 .msg.bad{background:light-dark(#fdecec,#3a1414)}.msg.good{background:light-dark(#e8f7ee,#0f3320)}
-.alt{margin-top:12px}.alt summary{cursor:pointer;color:var(--mut);font-size:15px;min-height:44px;display:flex;align-items:center}
-.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;margin:6px 0 0 6px}
 .info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
 @media(max-width:860px){.info{grid-template-columns:minmax(0,1fr)}}
 .info h3{font-size:17px;margin-bottom:6px}.info p{margin:0;color:var(--mut);font-size:15px}
@@ -198,8 +196,7 @@ ${n?`<div class="line mut"><span>${n===1?'وحدة واحدة':n===2?'وحدتي
 ${!n?'<p class="secure">اختار وحدة واحدة على الأقل.</p>':!agree?'<p class="secure">علّم على الموافقة علشان تكمل.</p>':''}
 <div id="pm"></div>
 ${CARDS}
-<p class="secure">الدفع بيتم على صفحة الدفع الآمنة من Paymob. رقم الكارت بيتكتب هناك، وإحنا مش بنشوفه ولا بنحفظه.</p>
-${CFG.instapayLink?`<details class="alt"${CFG.payLive?'':' open'}><summary>${CFG.payLive?'تفضّل InstaPay؟ ▾':'الدفع دلوقتي بـ InstaPay (الكارت هيشتغل قريب)'}</summary><p class="secure" style="justify-content:flex-start;text-align:start">حوّل المبلغ على InstaPay وابعت صورة التحويل مع إيميل الطالب على واتساب، ونفعّل الحساب يدويًا.</p><a class="btn2" href="${esc(CFG.instapayLink)}" target="_blank" rel="noopener">افتح InstaPay</a><a class="btn2" href="${esc(CFG.whatsappLink||'../contact/')}" target="_blank" rel="noopener">ابعت على واتساب</a></details>`:''}`;
+<p class="secure">الدفع بيتم على صفحة الدفع الآمنة من Paymob. رقم الكارت بيتكتب هناك، وإحنا مش بنشوفه ولا بنحفظه.</p>`;
   $('gp').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=b.dataset.g;sel=new Set(ALL);hint='';draw()});
   $('ul').querySelectorAll('[data-u]').forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.u):sel.delete(c.dataset.u);draw()});
   const al=$('all');if(al)al.onchange=()=>{left.forEach(u=>al.checked?sel.add(u):sel.delete(u));draw()};
@@ -217,14 +214,14 @@ async function login(then){msg='';if(!A){msg='تسجيل الدخول لسه ب�
     if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request'){msg='الدخول ما نجحش، جرّب تاني. لو فاتح من جوه فيسبوك أو واتساب، افتح الصفحة من Chrome أو Safari.';draw()}}}
 
 async function pay(tot){const pm=()=>$('pm');
-  if(!CFG.payApi){draw();pm().innerHTML='<p class="msg">الدفع بالكارت بيتفعّل خلال أيام. دلوقتي تقدر تدفع بـ InstaPay من تحت.</p>';return}
+  if(!CFG.payApi){draw();pm().innerHTML='<p class="msg">الدفع واقف مؤقتًا. جرّب تاني بعد شوية، أو ابعتلنا على <a href="../contact/">صفحة التواصل</a>.</p>';return}
   busy=true;draw();
   try{const t=await user.getIdToken();const r=await fetch(CFG.payApi,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({g,units:[...sel],amount:tot})});
     const d=await r.json().catch(()=>({}));
-    if(r.status===403&&d.error==='test mode'){busy=false;draw();pm().innerHTML='<p class="msg">الدفع بالكارت في مرحلة التفعيل النهائي وهيشتغل لكل الناس قريب. دلوقتي تقدر تدفع بـ InstaPay من تحت.</p>';return}
+    if(r.status===403&&d.error==='test mode'){busy=false;draw();pm().innerHTML='<p class="msg">الدفع واقف مؤقتًا. جرّب تاني بعد شوية، أو ابعتلنا على <a href="../contact/">صفحة التواصل</a>.</p>';return}
     if(r.status===409&&d.error==='register first'){busy=false;prof=null;draw();return}
     if(!r.ok||!d.url)throw new Error(d.error||r.status);location.href=d.url}
-  catch(e){busy=false;draw();pm().innerHTML='<p class="msg bad">ما قدرناش نفتح صفحة الدفع دلوقتي. جرّب تاني بعد شوية أو ادفع بـ InstaPay.</p>'}}
+  catch(e){busy=false;draw();pm().innerHTML='<p class="msg bad">ما قدرناش نفتح صفحة الدفع دلوقتي. جرّب تاني بعد شوية، ولو المشكلة فضلت ابعتلنا على <a href="../contact/">صفحة التواصل</a>.</p>'}}
 
 $('back').innerHTML=back();
 draw();

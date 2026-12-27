@@ -10,8 +10,6 @@ window.APP_CONFIG = {
   // الأسعار بالجنيه: الوحدة – أي 3 وحدات – الترم كله
   prices: { unit: 99, three: 249, all: 299 },
   promoText: "",
-  // لينك الدفع من تطبيق InstaPay (بيفتح التطبيق والعميل يكتب المبلغ بس)
-  instapayLink: "https://ipn.eg/S/mahmoudelhabashii/instapay/1ZHX4s",
   // لينك الواتساب (لينك اليوزرنيم أو لينك واتساب بيزنس) — من غير رقم
   whatsappLink: "https://wa.me/qr/OK4HLGJQXJWQG1",
   // فيديو كل محطة (mp4 أو يوتيوب)
@@ -31,7 +29,7 @@ window.APP_CONFIG = {
     u3rev:"https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/18ee5415-b692-4884-ac17-46ff27d5e3aa.mp4",
     u4l1:"", u4l2:"", u4rev:""
   },
-  // سيرفر الدفع (Paymob). payLive: true = الدفع أونلاين شغال لكل الناس (لو false زرار الدفع بيختفي وInstaPay بس)
+  // سيرفر الدفع (Paymob). payLive: true = الدفع أونلاين شغال لكل الناس (لو false زرار الدفع بيختفي مؤقتًا)
   payApi: "https://rehla-pay.rehla-edu.workers.dev/intent",
   payLive: true,
   maxDevices: 2,

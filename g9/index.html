@@ -927,9 +927,8 @@ ${lk.length>1?`<button class="pk" id="pall" aria-pressed="false" data-p2="1"><sp
 ${lk.map(x=>`<button class="pk" data-p="${x.id}" aria-pressed="false"><span><b>${x.e||''} ${x.n}</b><br><span class="small">${esc(x.t)}</span></span></button>`).join('')}
 <div class="def" id="sum" aria-live="polite"></div>
 <div id="steps" hidden><p class="small">الطالب: ${esc(p.student)} • <span dir="ltr">${esc(u.email)}</span></p>
-${CFG.payApi&&CFG.payLive?`<a class="btn gold wide" id="ckt" href="../checkout/?g=${GRD.id}" style="text-decoration:none;margin-top:14px">💳 ادفع أونلاين</a><p class="small" style="margin:8px 0 0;text-align:center">كارت (Visa و Mastercard و Meeza) أو Apple Pay أو محفظة الموبايل.<br><b>الوحدات بتتفتح لوحدها أول ما الدفع ينجح.</b></p>`:''}
-<details style="margin-top:14px"${CFG.payApi&&CFG.payLive?'':' open'}><summary style="cursor:pointer;font-weight:700;padding:8px 0">تفضّل InstaPay؟ ▾</summary><ol style="margin:12px 0 0;padding-inline-start:20px"><li>ادفع <b id="am"></b> بـ InstaPay من زرار «ادفع بـ InstaPay» (هيفتح التطبيق، اكتب المبلغ بس).</li><li>ابعت <b>سكرين التحويل</b> على واتساب من زرار «ابعت على واتساب» (بيانات الطلب بتتنسخ لوحدها، الزقها في الشات).</li><li>أول ما الحساب يتفعّل، دوس <b>«تحديث»</b> وهتلاقي الوحدات مفتوحة 🎉</li></ol>
-<div class="row">${CFG.instapayLink?`<a class="btn gold wide" href="${esc(CFG.instapayLink)}" target="_blank" rel="noopener" style="text-decoration:none">💳 ادفع بـ InstaPay</a>`:''}<a class="btn wide" id="wa" href="${esc(CFG.whatsappLink||'#')}" target="_blank" rel="noopener" style="background:#1f9d55;text-decoration:none">ابعت على واتساب 💬</a></div></details></div>
+${CFG.payApi&&CFG.payLive?`<a class="btn gold wide" id="ckt" href="../checkout/?g=${GRD.id}" style="text-decoration:none;margin-top:14px">💳 ادفع أونلاين</a><p class="small" style="margin:8px 0 0;text-align:center">كارت (Visa و Mastercard و Meeza) أو Apple Pay أو محفظة الموبايل.<br><b>الوحدات بتتفتح لوحدها أول ما الدفع ينجح.</b></p>`:`<p class="small" style="margin-top:14px;text-align:center">الدفع واقف مؤقتًا. جرّب تاني بعد شوية.</p>`}
+${CFG.whatsappLink?`<p class="small" style="margin:10px 0 0;text-align:center">عندك مشكلة في الدفع؟ <a href="${esc(CFG.whatsappLink)}" target="_blank" rel="noopener" style="color:inherit;font-weight:700">كلّمنا على واتساب</a></p>`:''}</div>
 ${terms}<div class="row"><button class="btn wide" id="rf">تحديث 🔄</button><button class="btn ghost wide" data-go="">→ الرئيسية</button></div></div>`);
   let ALL=lk.length>1&&sel.size===lk.length;
   const draw=()=>{const n=sel.size,tot=priceOf(n+own)-(own?priceOf(own):0),full=n*PR.unit;
@@ -937,12 +936,9 @@ ${terms}<div class="row"><button class="btn wide" id="rf">تحديث 🔄</butto
     const ab=document.getElementById('pall');if(ab)ab.setAttribute('aria-pressed',ALL);
     const names=lk.filter(x=>sel.has(x.id)).map(x=>x.n);
     document.getElementById('sum').innerHTML=n?`🧾 <b>${ALL&&!own?'الترم كله':names.join(' + ')}</b><br>الإجمالي: <b style="font-size:20px">${egp(tot)}</b>${full>tot?` <span class="badge" style="background:#1f9d55">وفّرت ${egp(full-tot)}</span>`:''}`:'👆 اختار الوحدة أو الوحدات اللي عايزها.';
-    document.getElementById('steps').hidden=!n;const ck=document.getElementById('ckt');if(ck)ck.href=`../checkout/?g=${GRD.id}&u=${[...sel].join(',')}`;document.getElementById('am').textContent=egp(tot);
-    const txt=`عايز أفعّل «رحلة» دراسات ${GRD.name}\nالوحدات: ${ALL&&!own?'الترم كله':names.join(' + ')}\nالمبلغ: ${egp(tot)}\nاسم الطالب: ${p.student}\nالمدرسة: ${p.school||''}\nالإيميل: ${u.email}\n(مرفق سكرين التحويل)`;
-    const w=document.getElementById('wa');w.dataset.msg=txt;const WL=String(CFG.whatsappLink||'');if(/wa\.me\/\d+\/?$/.test(WL))w.href=WL.replace(/\/$/,'')+'?text='+encodeURIComponent(txt)};
+    document.getElementById('steps').hidden=!n;const ck=document.getElementById('ckt');if(ck)ck.href=`../checkout/?g=${GRD.id}&u=${[...sel].join(',')}`;};
   document.querySelectorAll('.pk[data-p]').forEach(b=>b.onclick=()=>{if(ALL)return;const id=b.dataset.p;sel.has(id)?sel.delete(id):sel.add(id);if(lk.length>1&&sel.size===lk.length)ALL=true;draw()});
   const ab=document.getElementById('pall');if(ab)ab.onclick=()=>{ALL=!ALL;sel.clear();if(ALL)lk.forEach(x=>sel.add(x.id));draw()};
-  document.getElementById('wa').addEventListener('click',e=>{try{navigator.clipboard.writeText(e.currentTarget.dataset.msg||'')}catch(x){}});
   document.getElementById('rf').onclick=()=>load(S.u);draw()}
 
 function blockView(){front(`<div class="panel"><h2 style="font-size:24px">📱 الحساب ده شغال على أجهزة تانية بالفعل</h2><p>كل اشتراك بيشتغل على <b>${devTxt}</b>. لو غيّرت جهاز، كلّمنا على واتساب ونمسح الأجهزة القديمة.</p><p class="small" dir="ltr" style="text-align:right">${esc(S.u.email)}</p>${waBtn()}<button class="btn ghost wide" id="lo" style="margin-top:10px">خروج</button></div>`);document.getElementById('lo').onclick=out}
