@@ -178,6 +178,7 @@ textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <main id="app"><p style="padding:40px;text-align:center">جاري التحميل…</p></main>
 <script src="../config.js"></script>
 <script src="../track.js"></script>
+<script src="../inapp.js"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
@@ -593,8 +594,8 @@ const out=()=>signOut(auth).then(()=>location.reload());
 const bindOut=()=>{const b=document.getElementById('lo');if(b)b.onclick=out};
 function loginScreen(msg){
 gate(`<div class="panel"><p style="margin:0 0 12px">أهلاً 👋 دي <b>رحلة عبر الزمن</b>: مراجعة الدراسات للصف الأول الإعدادي على شكل لعبة – شرح بالبلدي، ألعاب، اختبارات، وكل أسئلة الكراسة بإجاباتها النموذجية.</p><button class="btn gold wide" id="lg">الدخول بحساب Google</button>${msg?`<p class="msg bad">${msg}</p>`:''}<p class="small" style="margin-top:12px">💡 لو الزرار ماشتغلش، افتح اللينك من Chrome أو Safari مش من جوه تطبيق تاني.</p>${legalLink()}</div>`);
-document.getElementById('lg').onclick=doLogin;bindLegal(()=>loginScreen(msg))}
-async function doLogin(){const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+document.getElementById('lg').onclick=doLogin;bindLegal(()=>loginScreen(msg));if(window.rehlaInApp)rehlaInApp.show()}
+async function doLogin(){if(window.rehlaInApp&&rehlaInApp.block())return;const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
 try{await signInWithPopup(auth,p)}catch(e){const c=e&&e.code||'';
 if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return signInWithRedirect(auth,p);
 if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')loginScreen('حصلت مشكلة في الدخول، جرّب تاني.')}}

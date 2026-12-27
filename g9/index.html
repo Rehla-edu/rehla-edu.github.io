@@ -255,6 +255,7 @@ table.stack{font-size:14px}
 </style>
 <script src="../config.js"></script>
 <script src="../track.js"></script>
+<script src="../inapp.js"></script>
 </head>
 <body>
 <header class="sb"><div class="in"><a class="br" href="#" data-go="" aria-label="رحلة — الرئيسية"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3" style="color:var(--gold)"/><path d="M32 11l7 21-7 21-7-21z" fill="var(--gold)"/><path d="M32 32h7l-7 21z" fill="var(--gold2)"/></svg>رحلة<small>تالتة إعدادي</small></a><details class="gsw"><summary>🔁 غيّر الصف ▾</summary><div class="gm"><a href="../g7/">أولى إعدادي</a><a href="../g8/">تانية إعدادي</a><a href="../g9/" aria-current="page">✓ تالتة إعدادي</a><hr><a href="../">🏠 صفحة رحلة الرئيسية</a></div></details></div></header>
@@ -884,7 +885,7 @@ const priceLine=`<p style="margin:0">الوحدة <b>${egp(PR.unit)}</b> • أ�
 const genSeg=()=>`<div class="seg" role="group" aria-label="ولد ولا بنت"><button type="button" data-gen="m" aria-pressed="${G.gen()!=='f'}">أنا ولد 👦</button><button type="button" data-gen="f" aria-pressed="${G.gen()==='f'}">أنا بنت 👧</button></div>`;
 const bindGen=()=>document.querySelectorAll('[data-gen]').forEach(b=>b.onclick=()=>{G.gen(b.dataset.gen);document.querySelectorAll('[data-gen]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 
-async function login(){if(!auth)return;const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+async function login(){if(!auth)return;if(window.rehlaInApp&&rehlaInApp.block())return;const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await signInWithPopup(auth,p)}catch(e){const c=e&&e.code||'';
     if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return signInWithRedirect(auth,p);
     if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request'){S.msg='حصلت مشكلة في الدخول، جرّب تاني.';G.render()}}}
@@ -897,7 +898,7 @@ function loginView(){
 <p class="small" style="margin-top:12px">💡 لو الزرار ماشتغلش، افتح اللينك من Chrome أو Safari مش من جوه تطبيق تاني.</p>
 <details class="emlog"><summary>الدخول بالإيميل وكلمة السر (لحسابات المراجعة)</summary><form id="ef"><input type="email" id="em" placeholder="email" autocomplete="username" required dir="ltr"><input type="password" id="pw" placeholder="password" autocomplete="current-password" required dir="ltr"><button class="btn wide" type="submit">دخول</button></form></details></div>
 <div class="panel"><p style="margin:0 0 8px;font-weight:600">مش ده صفك؟ اختار صفك:</p><div class="gchips">${GRADES.map(([id,n])=>id===GRD.id?`<span class="chip on">✓ ${n}</span>`:`<a class="chip" href="../${id}/">${n}</a>`).join('')}</div>${legal}</div>`);
-  document.getElementById('lg').onclick=login;
+  document.getElementById('lg').onclick=login;if(window.rehlaInApp)rehlaInApp.show();
   document.getElementById('ef').onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,document.getElementById('em').value.trim(),document.getElementById('pw').value)}catch(x){S.msg='الإيميل أو كلمة السر غلط.';G.render()}}}
 
 function regView(){const u=S.u;

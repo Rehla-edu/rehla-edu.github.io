@@ -137,6 +137,7 @@ details.em{margin-top:10px}details.em summary{cursor:pointer;color:var(--mut);mi
 </main>
 <nav class="pol" aria-label="سياسات الموقع"><a href="../terms/">الشروط والأحكام</a><a href="../privacy/">سياسة الخصوصية</a><a href="../refund/">سياسة الاسترجاع</a><a href="../contact/">تواصل معانا</a><a href="../checkout/" aria-current="page">الاشتراك والدفع</a></nav>
 <script src="../config.js"></script>
+<script src="../inapp.js"></script>
 <script type="module">
 const CFG=window.APP_CONFIG||{},PR=CFG.prices||{unit:99,three:249,all:299};
 const U={"g7":["أولى إعدادي","رحلة عبر الزمن",["الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة","الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا","النظم البيئية في قارة إفريقيا","علاقة مصر بإفريقيا خلال العصور الوسطى"]],"g8":["تانية إعدادي","آسيا وأوروبا",["الملامح الطبيعية لقارتي آسيا وأوروبا","الحضارات القديمة في قارة آسيا وعلاقتها بمصر","النظم البيئية في قارتي آسيا وأوروبا","الحضارات القديمة في قارة أوروبا وعلاقتها بمصر"]],"g9":["تالتة إعدادي","العالم الجديد ومصر الحديثة",["الملامح الطبيعية والحضارية لقارات العالم الجديد","مصر في عصر «محمد علي» وخلفائه","النظم البيئية في قارات العالم الجديد","الحركة الوطنية في مواجهة الاحتلال البريطاني"]]};
@@ -207,7 +208,7 @@ ${CARDS}
   $('pay').onclick=()=>user?pay(tot):login(true);
 }
 
-async function login(then){msg='';if(!A){msg='تسجيل الدخول لسه بيحمّل، جرّب كمان ثانية.';return draw()}
+async function login(then){msg='';keep();if(window.rehlaInApp&&rehlaInApp.block())return;if(!A){msg='تسجيل الدخول لسه بيحمّل، جرّب كمان ثانية.';return draw()}
   payAfterLogin=then;keep();const p=new A.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await A.signInWithPopup(auth,p)}catch(e){payAfterLogin=false;const c=e&&e.code||'';
     if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return A.signInWithRedirect(auth,p);
