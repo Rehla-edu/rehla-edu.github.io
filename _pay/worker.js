@@ -114,7 +114,7 @@ async function intent(req, env) {
     method: 'POST', headers: { Authorization: 'Token ' + env.PAYMOB_SECRET_KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       amount: cents, currency: 'EGP',
-      payment_methods: [Number(env.PAYMOB_CARD_ID), Number(env.PAYMOB_WALLET_ID)].filter(Boolean),
+      payment_methods: [Number(env.PAYMOB_CARD_ID), Number(env.PAYMOB_APPLE_ID), Number(env.PAYMOB_WALLET_ID)].filter(Boolean),
       items: [{ name: `رحلة – ${GRADES[g]} (${units.length} وحدة)`, amount: cents, description: units.join(','), quantity: 1 }],
       billing_data: {
         first_name: name[0] || 'طالب', last_name: name.slice(1).join(' ') || 'رحلة', email: tok.email || user.email || 'student@rehla-edu.com',

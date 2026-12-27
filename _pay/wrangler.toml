@@ -6,8 +6,9 @@ workers_dev = true
 # مش سرية: المفتاح العام وأرقام الـ integrations (Live)
 [vars]
 PAYMOB_PUBLIC_KEY = "egy_pk_live_z8Enjzhrzz2FRCZ2Z9WlsNdRxjXGXIZR"
-PAYMOB_CARD_ID = "6117201"
-PAYMOB_WALLET_ID = "6117200"
+PAYMOB_CARD_ID = "6127037"
+PAYMOB_WALLET_ID = "6127036"
+PAYMOB_APPLE_ID = "6127035"
 UNTIL = "2027-02-15"
 # test = الدفع لحسابات التجربة بس (tester=true) — live = لكل الناس
 MODE = "test"
