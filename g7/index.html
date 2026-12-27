@@ -623,7 +623,7 @@ document.querySelectorAll('.pk[data-p]').forEach(b=>b.disabled=ALL);
 const hn=document.getElementById('hn');if(hn)hn.textContent=ALL?'✅ اخترت الترم كله. لو عايز وحدات معيّنة بس، دوس «اختار الكل» تاني تلغيه.':n?'لو عايز الترم كله، شيل الوحدات اللي اخترتها الأول وبعدين دوس «اختار الكل».':'';
 document.getElementById('sum').innerHTML=n?`<b>${n===lk.length&&!own?'🌟 الترم كله':names.join(' + ')}</b><br>الإجمالي: <b style="font-size:22px">${egp(tot)}</b>${save>0?` <span class="badge">وفّرت ${egp(save)}</span>`:''}`:'اختار الوحدة أو الوحدات اللي عايزها 👆';
 document.getElementById('steps').style.display=n?'':'none';
-const am=document.getElementById('am');if(am)am.textContent=egp(tot);
+const am=document.getElementById('am');if(am)am.textContent=egp(tot);const ck=document.getElementById('ckt');if(ck)ck.href='../checkout/?g=g7&u='+[...sel].join(',');
 const txt=`عايز أفعّل «رحلة عبر الزمن» أولى إعدادي\nالوحدات: ${n===lk.length&&!own?'الترم كله':names.join(' + ')}\nالمبلغ: ${egp(tot)}\nاسم الطالب: ${p.student}\nالمدرسة: ${p.school||''}\nالإيميل: ${u.email}\n(مرفق سكرين التحويل)`;
 const w=document.getElementById('wa');if(w){w.href=WL?(/wa\.me\/\d+\/?$/.test(WL)?WL.replace(/\/$/,'')+'?text='+encodeURIComponent(txt):WL):'#';w.dataset.msg=txt}};
 gate(`<div class="panel"><h2 style="font-size:28px">${title||(ENT.size?'🔓 افتح وحدات جديدة':'⏳ اختار الوحدات وفعّل حسابك')}</h2>
@@ -632,10 +632,11 @@ gate(`<div class="panel"><h2 style="font-size:28px">${title||(ENT.size?'🔓 ا�
 ${lk.length>1?`<button class="pk" id="pall" aria-pressed="false" style="border-color:var(--gold)"><span><b>🌟 اختار الكل${own?'':' (الترم كله)'}</b> <span class="badge">الأوفر</span><br><span class="small">كل الوحدات + كل أسئلة الكراسة + المراجعات</span></span></button>`:''}
 <p class="small" id="hn" style="margin:8px 0 0;color:var(--gold-d,#8a6a00);font-weight:700" aria-live="polite"></p><div role="group" aria-label="الوحدات">${lk.map(x=>`<button class="pk" data-p="${x.id}" aria-pressed="false"><span><b>${x.e} ${x.n}</b><br><span class="small" style="font-weight:700">${esc(x.t)}</span><br><span class="small">${uDesc(x)}</span></span><b class="pr">${egp(PR.unit)}</b></button>`).join('')}</div>
 <div class="def" id="sum" style="margin-top:12px;font-size:17px"></div>
-<div id="steps"><ol><li>ادفع <b id="am"></b> بـ InstaPay من الزرار الأصفر (هيفتح التطبيق، اكتب المبلغ بس).</li><li>ابعت <b>سكرين التحويل</b> على واتساب من الزرار الأخضر (بيانات الطلب بتتنسخ لوحدها، الزقها في الشات).</li><li>أول ما الحساب يتفعّل، دوس <b>«تحديث»</b> وهتلاقي الوحدات مفتوحة 🎉</li></ol>
-<div class="def">👦 ${esc(p.student)}<br>📧 <span dir="ltr">${esc(u.email)}</span></div>
+<div id="steps"><div class="def" style="margin-top:12px">👦 ${esc(p.student)}<br>📧 <span dir="ltr">${esc(u.email)}</span></div>
+${CFG.payApi&&CFG.payLive?`<a class="btn gold wide" id="ckt" href="../checkout/?g=g7" style="text-decoration:none;margin-top:14px">💳 ادفع أونلاين</a><p class="small" style="margin:8px 0 0;text-align:center">كارت (Visa و Mastercard و Meeza) أو Apple Pay أو محفظة الموبايل.<br><b>الوحدات بتتفتح لوحدها أول ما الدفع ينجح.</b></p>`:''}
+<details style="margin-top:14px"${CFG.payApi&&CFG.payLive?'':' open'}><summary style="cursor:pointer;font-weight:700;padding:8px 0">تفضّل InstaPay؟ ▾</summary><ol><li>ادفع <b id="am"></b> بـ InstaPay من الزرار الأصفر (هيفتح التطبيق، اكتب المبلغ بس).</li><li>ابعت <b>سكرين التحويل</b> على واتساب من الزرار الأخضر (بيانات الطلب بتتنسخ لوحدها، الزقها في الشات).</li><li>أول ما الحساب يتفعّل، دوس <b>«تحديث»</b> وهتلاقي الوحدات مفتوحة 🎉</li></ol>
 ${CFG.instapayLink?`<a class="btn gold wide" style="margin-top:14px;text-decoration:none" href="${esc(CFG.instapayLink)}" target="_blank" rel="noopener">💳 ادفع بـ InstaPay</a>`:''}
-<a class="btn wide" id="wa" style="background:#1f9d55;margin-top:14px;text-decoration:none" href="#" target="_blank" rel="noopener">ابعت على واتساب 💬</a></div>
+<a class="btn wide" id="wa" style="background:#1f9d55;margin-top:14px;text-decoration:none" href="#" target="_blank" rel="noopener">ابعت على واتساب 💬</a></details></div>
 ${termsTxt()}
 <button class="btn gold wide" id="rf" style="margin-top:12px">تحديث 🔄</button>${S.length?'<button class="btn ghost wide" id="bkp" style="margin-top:10px">→ ارجع للدروس المفتوحة</button>':''}<button class="btn ghost wide" id="lo" style="margin-top:10px">خروج</button></div>`);
 bindOut();document.getElementById('rf').onclick=()=>route(u);const bkp=document.getElementById('bkp');if(bkp)bkp.onclick=home;
