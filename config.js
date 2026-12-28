@@ -10,8 +10,8 @@ window.APP_CONFIG = {
   // الأسعار بالجنيه: الوحدة – أي 3 وحدات – الترم كله
   prices: { unit: 99, three: 249, all: 299 },
   promoText: "",
-  // لينك الواتساب (لينك اليوزرنيم أو لينك واتساب بيزنس) — من غير رقم
-  whatsappLink: "https://wa.me/qr/OK4HLGJQXJWQG1",
+  // إيميل الدعم اللي بيظهر في الموقع
+  supportEmail: "rehlaedu@gmail.com",
   // فيديو كل محطة (mp4 أو يوتيوب)
   videos: {
     u1l1:"https://d2ol7oe51mr4n9.cloudfront.net/user_3MvQqui6lt4105mbRqb8kqwqGmc/b2489b6c-007e-4e0e-911e-c8847b797e53.mp4",

@@ -878,9 +878,9 @@ const GRADES=[['g7','أولى إعدادي'],['g8','تانية إعدادي'],['
 const front=h=>{app().innerHTML=G.heroHTML()+h+G.verse('start');window.scrollTo(0,0)};
 const band=(t,sub,back=true,c='var(--lap)')=>`<div class="band" style="background:${c}">${back?'<button class="back" data-go="">→ الرئيسية</button>':''}<h2 style="margin-top:12px">${t}</h2>${sub?`<p style="margin:4px 0 0">${sub}</p>`:''}</div>`;
 const page=h=>{app().innerHTML=h;window.scrollTo(0,0)};
-const waBtn=t=>CFG.whatsappLink?`<a class="btn wide" style="background:#1f9d55;text-decoration:none;margin-top:10px" href="${esc(CFG.whatsappLink)}" target="_blank" rel="noopener">💬 ${t||'كلّمنا على واتساب'}</a>`:'';
+const waBtn=t=>CFG.supportEmail?`<a class="btn wide" style="background:#1f9d55;text-decoration:none;margin-top:10px" href="mailto:${esc(CFG.supportEmail)}">✉️ ${t||'ابعتلنا على الإيميل'}</a>`:'';
 const legal=`<p class="small" style="text-align:center;margin-top:14px"><a href="../terms/">الشروط</a> · <a href="../privacy/">الخصوصية</a> · <a href="../refund/">الاسترجاع</a> · <a href="../contact/">تواصل معانا</a></p>`;
-const terms=`<div class="def" style="margin-top:12px">📌 <b>مهم قبل الدفع:</b><br>• الاشتراك ساري لحد <b>نهاية الترم الأول</b> وبعدها بيخلص.<br>• كل اشتراك <b>لطالب واحد</b> وبيشتغل على <b>${devTxt}</b> – مينفعش يتشارك.<br>• لو غيّرت الموبايل، كلّمنا على واتساب وننقلك الحساب.<br>• 💸 <b>استرجاع كامل خلال ٣ أيام</b> من التفعيل لو الموقع مش مناسب.<br>• <a href="../terms/" target="_blank" rel="noopener">اقرا الشروط وسياسة الخصوصية كاملة</a></div>`;
+const terms=`<div class="def" style="margin-top:12px">📌 <b>مهم قبل الدفع:</b><br>• الاشتراك ساري لحد <b>نهاية الترم الأول</b> وبعدها بيخلص.<br>• كل اشتراك <b>لطالب واحد</b> وبيشتغل على <b>${devTxt}</b> – مينفعش يتشارك.<br>• لو غيّرت الموبايل، ابعتلنا على الإيميل وننقلك الحساب.<br>• 💸 <b>استرجاع كامل خلال ٣ أيام</b> من التفعيل لو الموقع مش مناسب.<br>• <a href="../terms/" target="_blank" rel="noopener">اقرا الشروط وسياسة الخصوصية كاملة</a></div>`;
 const priceLine=`<p style="margin:0">الوحدة <b>${egp(PR.unit)}</b> • أي ٣ وحدات <b>${egp(PR.three)}</b> • الترم كله (٤ وحدات) <b>${egp(PR.all)}</b></p>`;
 const genSeg=()=>`<div class="seg" role="group" aria-label="ولد ولا بنت"><button type="button" data-gen="m" aria-pressed="${G.gen()!=='f'}">أنا ولد 👦</button><button type="button" data-gen="f" aria-pressed="${G.gen()==='f'}">أنا بنت 👧</button></div>`;
 const bindGen=()=>document.querySelectorAll('[data-gen]').forEach(b=>b.onclick=()=>{G.gen(b.dataset.gen);document.querySelectorAll('[data-gen]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
@@ -915,7 +915,7 @@ ${genSeg()}
     if(student.length<2)return er.textContent='اكتب اسم الطالب';if(school.length<2)return er.textContent='اكتب اسم المدرسة';if(phone.length<10)return er.textContent='اكتب رقم واتساب صحيح';if(!document.getElementById('rk').checked)return er.textContent='لازم موافقة ولي الأمر على الشروط وسياسة الخصوصية';
     document.getElementById('rg').disabled=true;
     try{await setDoc(doc(db,'users',u.uid),{email:u.email,student,school,phone,consent:true,want:[GRD.id],status:'pending',devices:[],createdAt:serverTimestamp()});location.hash='';await load(u)}
-    catch(e){document.getElementById('rg').disabled=false;er.textContent='حصلت مشكلة في التسجيل، جرّب تاني أو كلّمنا على واتساب.'}}}
+    catch(e){document.getElementById('rg').disabled=false;er.textContent='حصلت مشكلة في التسجيل، جرّب تاني أو ابعتلنا على الإيميل.'}}}
 
 function payView(pre,title){
   if(!S.p)return G.render();const p=S.p,u=S.u;
@@ -929,7 +929,7 @@ ${lk.map(x=>`<button class="pk" data-p="${x.id}" aria-pressed="false"><span><b>$
 <div class="def" id="sum" aria-live="polite"></div>
 <div id="steps" hidden><p class="small">الطالب: ${esc(p.student)} • <span dir="ltr">${esc(u.email)}</span></p>
 ${CFG.payApi&&CFG.payLive?`<a class="btn gold wide" id="ckt" href="../checkout/?g=${GRD.id}" style="text-decoration:none;margin-top:14px">💳 ادفع أونلاين</a><p class="small" style="margin:8px 0 0;text-align:center">كارت (Visa و Mastercard و Meeza) أو Apple Pay أو محفظة الموبايل.<br><b>الوحدات بتتفتح لوحدها أول ما الدفع ينجح.</b></p>`:`<p class="small" style="margin-top:14px;text-align:center">الدفع واقف مؤقتًا. جرّب تاني بعد شوية.</p>`}
-${CFG.whatsappLink?`<p class="small" style="margin:10px 0 0;text-align:center">عندك مشكلة في الدفع؟ <a href="${esc(CFG.whatsappLink)}" target="_blank" rel="noopener" style="color:inherit;font-weight:700">كلّمنا على واتساب</a></p>`:''}</div>
+${CFG.supportEmail?`<p class="small" style="margin:10px 0 0;text-align:center">عندك مشكلة في الدفع؟ <a href="mailto:${esc(CFG.supportEmail)}" style="color:inherit;font-weight:700">ابعتلنا على الإيميل</a></p>`:''}</div>
 ${terms}<div class="row"><button class="btn wide" id="rf">تحديث 🔄</button><button class="btn ghost wide" data-go="">→ الرئيسية</button></div></div>`);
   let ALL=lk.length>1&&sel.size===lk.length;
   const draw=()=>{const n=sel.size,tot=priceOf(n+own)-(own?priceOf(own):0),full=n*PR.unit;
@@ -942,7 +942,7 @@ ${terms}<div class="row"><button class="btn wide" id="rf">تحديث 🔄</butto
   const ab=document.getElementById('pall');if(ab)ab.onclick=()=>{ALL=!ALL;sel.clear();if(ALL)lk.forEach(x=>sel.add(x.id));draw()};
   document.getElementById('rf').onclick=()=>load(S.u);draw()}
 
-function blockView(){front(`<div class="panel"><h2 style="font-size:24px">📱 الحساب ده شغال على أجهزة تانية بالفعل</h2><p>كل اشتراك بيشتغل على <b>${devTxt}</b>. لو غيّرت جهاز، كلّمنا على واتساب ونمسح الأجهزة القديمة.</p><p class="small" dir="ltr" style="text-align:right">${esc(S.u.email)}</p>${waBtn()}<button class="btn ghost wide" id="lo" style="margin-top:10px">خروج</button></div>`);document.getElementById('lo').onclick=out}
+function blockView(){front(`<div class="panel"><h2 style="font-size:24px">📱 الحساب ده شغال على أجهزة تانية بالفعل</h2><p>كل اشتراك بيشتغل على <b>${devTxt}</b>. لو غيّرت جهاز، ابعتلنا على الإيميل ونمسح الأجهزة القديمة.</p><p class="small" dir="ltr" style="text-align:right">${esc(S.u.email)}</p>${waBtn()}<button class="btn ghost wide" id="lo" style="margin-top:10px">خروج</button></div>`);document.getElementById('lo').onclick=out}
 function errView(m){front(`<div class="panel"><h2 style="font-size:24px">📶 مشكلة في الاتصال</h2><p>${m||'اتأكد من النت وجرّب تاني.'}</p><button class="btn gold wide" id="rf">جرّب تاني 🔄</button></div>`);document.getElementById('rf').onclick=()=>S.u?load(S.u):location.reload()}
 const loading=()=>{front('<p style="padding:30px;text-align:center">جاري التحميل…</p>')};
 
@@ -955,7 +955,7 @@ function view(l){
   const uid=l&&(G.UNITS.find(u=>u.ls.includes(l))||{}).id;
   if(S.st==='pending'||S.st==='expired')return payView(uid||'');
   if(S.st==='active'){
-    if(l&&(ENT.has('all')||ENT.has(uid))){page(band(LT[l],'')+`<div class="panel"><p style="margin:0">محتوى الدرس ده لسه ماترفعش. ${g('جرّب','جرّبي')} «تحديث» بعد شوية أو كلّمنا على واتساب.</p><button class="btn gold wide" id="rf" style="margin-top:12px">تحديث 🔄</button>${waBtn()}</div>`);document.getElementById('rf').onclick=()=>load(S.u);return}
+    if(l&&(ENT.has('all')||ENT.has(uid))){page(band(LT[l],'')+`<div class="panel"><p style="margin:0">محتوى الدرس ده لسه ماترفعش. ${g('جرّب','جرّبي')} «تحديث» بعد شوية أو ابعتلنا على الإيميل.</p><button class="btn gold wide" id="rf" style="margin-top:12px">تحديث 🔄</button>${waBtn()}</div>`);document.getElementById('rf').onclick=()=>load(S.u);return}
     return payView(uid||'')}
 }
 function accView(){
@@ -967,7 +967,7 @@ function accView(){
 <p class="l" style="margin:14px 0 0">الكلام في الموقع يكون لـ:</p>${genSeg()}
 ${ENT.has('all')||UNITS.every(u=>ENT.has(u.id))?'':`<button class="btn gold wide" data-go="pay">🔓 افتح وحدات ${active?'جديدة':''}</button>`}
 <button class="btn wide" data-go="plan" style="margin-top:10px;background:#1f6f8b">🗓️ خطتي وتقرير ولي الأمر</button>
-<div class="row"><button class="btn ghost wide" id="rf">تحديث 🔄</button><button class="btn ghost wide" id="lo">خروج</button></div>${waBtn('مساعدة على واتساب')}</div>
+<div class="row"><button class="btn ghost wide" id="rf">تحديث 🔄</button><button class="btn ghost wide" id="lo">خروج</button></div>${waBtn('مساعدة على الإيميل')}</div>
 <div class="panel"><p style="margin:0 0 8px;font-weight:600">🔁 غيّر الصف:</p><div class="gchips">${GRADES.map(([id,n])=>id===GRD.id?`<span class="chip on">✓ ${n}</span>`:`<a class="chip" href="../${id}/">${n}</a>`).join('')}</div><p class="small" style="margin:8px 0 0">نفس الحساب بيشتغل في كل الصفوف، وكل صف ليه اشتراكه.</p>${legal}</div>`);
   bindGen();document.getElementById('rf').onclick=()=>load(S.u);document.getElementById('lo').onclick=out}
 

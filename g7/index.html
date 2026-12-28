@@ -204,7 +204,7 @@ const uHasVid=u=>u.ls.some(l=>vidOf(l[0]));
 const uDesc=u=>`${u.ls.map(l=>l[2]).join(' • ')}<br>كل درس: ${uHasVid(u)?'🎬 فيديو شرح + ':''}📖 شرح مبسّط + 🎮 ألعاب + ✅ اختبار سريع + ✔️✖️ صح وغلط + 📒 أسئلة الكراسة`;
 const devN=()=>(window.APP_CONFIG||{}).maxDevices||2;
 const devTxt=()=>devN()===1?'جهاز واحد بس':devN()===2?'جهازين بس':devN()+' أجهزة بالكتير';
-const termsTxt=()=>`<div class="def" style="margin-top:12px">📌 <b>مهم قبل الدفع:</b><br>• الاشتراك ساري لحد <b>نهاية الترم الأول</b> وبعدها بيخلص.<br>• كل اشتراك <b>لطالب واحد</b> وبيشتغل على <b>${devTxt()}</b> – مينفعش يتشارك.<br>• لو غيّرت الموبايل، كلّمنا على واتساب ونقلك الحساب.<br>• 💸 <b>استرجاع كامل خلال 3 أيام</b> من التفعيل لو الموقع مش مناسب.<br>• <button type="button" class="lnk" id="lgl" style="background:none;border:0;padding:0;color:#23409a;text-decoration:underline;font:inherit;cursor:pointer">اقرا الشروط وسياسة الخصوصية كاملة</button></div>`;
+const termsTxt=()=>`<div class="def" style="margin-top:12px">📌 <b>مهم قبل الدفع:</b><br>• الاشتراك ساري لحد <b>نهاية الترم الأول</b> وبعدها بيخلص.<br>• كل اشتراك <b>لطالب واحد</b> وبيشتغل على <b>${devTxt()}</b> – مينفعش يتشارك.<br>• لو غيّرت الموبايل، ابعتلنا على الإيميل ونقلك الحساب.<br>• 💸 <b>استرجاع كامل خلال 3 أيام</b> من التفعيل لو الموقع مش مناسب.<br>• <button type="button" class="lnk" id="lgl" style="background:none;border:0;padding:0;color:#23409a;text-decoration:underline;font:inherit;cursor:pointer">اقرا الشروط وسياسة الخصوصية كاملة</button></div>`;
 const K='rehla-g7-v1';
 let st={name:'',gen:'m',stars:{},wb:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
@@ -313,16 +313,16 @@ const confirmBack=()=>confirm('متأكد إنك عايز تخرج من الام
 function legal(back){
 const H=(t,b)=>`<h3 style="font-size:21px;margin:18px 0 6px">${t}</h3><div style="line-height:1.9">${b}</div>`;
 show(`<div class="band" style="background:#34495e"><button class="back" id="bk">→ رجوع</button><h2 style="margin-top:12px">📄 الشروط وسياسة الخصوصية</h2><div>آخر تحديث: ديسمبر 2026</div></div><div class="panel" style="font-size:16px">
-${H('مين إحنا؟','«رحلة عبر الزمن» موقع مذاكرة للدراسات الاجتماعية للصف الأول الإعدادي (الترم الأول). للتواصل والدعم وطلبات الخصوصية: واتساب من الزرار الأخضر تحت.')}
+${H('مين إحنا؟','«رحلة عبر الزمن» موقع مذاكرة للدراسات الاجتماعية للصف الأول الإعدادي (الترم الأول). للتواصل والدعم وطلبات الخصوصية: الإيميل من الزرار الأخضر تحت.')}
 ${H('🔒 البيانات اللي بنجمعها','• إيميل جوجل اللي بتدخل بيه.<br>• اسم الطالب واسم المدرسة.<br>• رقم واتساب ولي الأمر (للتفعيل والدعم بس).<br>• تقدّم الطالب ونقطه في الموقع.<br>• علامة بسيطة للجهاز علشان حد الأجهزة.<br>مش بنجمع صور ولا موقع ولا أي بيانات تانية، ومفيش إعلانات ولا تتبّع.')}
 ${H('ليه بنجمعها؟','علشان نفعّل الاشتراك، نحفظ تقدّم الطالب، نطبّق حد الأجهزة، ونرد على الدعم. <b>مش بنبيع ولا بنشارك البيانات مع أي حد</b>، والنقط مش بتظهر لأي طالب تاني.')}
 ${H('👨‍👩‍👧 موافقة ولي الأمر','الموقع معمول لطلبة أقل من 15 سنة، فالتسجيل لازم يكون <b>بموافقة ولي الأمر</b>. ولي الأمر بيأكد موافقته وقت التسجيل.')}
 ${H('فين بتتخزن؟','البيانات متخزنة بأمان على خدمة Google Firebase. التقدّم كمان بيتحفظ على جهاز الطالب نفسه.')}
-${H('حقوقك','تقدر في أي وقت تطلب: تشوف بياناتك، تعدّلها، أو <b>تمسحها نهائياً</b> – ابعتلنا على واتساب ونمسحها خلال 7 أيام.')}
+${H('حقوقك','تقدر في أي وقت تطلب: تشوف بياناتك، تعدّلها، أو <b>تمسحها نهائياً</b> – ابعتلنا على rehlaedu@gmail.com ونمسحها خلال 7 أيام.')}
 ${H('📌 شروط الاشتراك','• الاشتراك ساري لحد <b>نهاية الترم الأول</b> وبعدها بيخلص.<br>• كل اشتراك <b>لطالب واحد</b> ويشتغل على <b>'+devTxt()+'</b>.<br>• المحتوى للاستخدام الشخصي بس: ممنوع مشاركة الحساب أو تسجيل/نشر الفيديوهات والأسئلة.<br>• لو الحساب اتشارك، من حقنا نوقفه.<br>• الموقع وسيلة مساعدة للمذاكرة ومش بديل عن كتاب الوزارة والمدرسة.')}
-${H('💸 الاسترجاع','لو الموقع مش مناسب ليك، تقدر تسترجع فلوسك <b>كاملة خلال 3 أيام من التفعيل</b> – ابعتلنا على واتساب. ولو حصلت مشكلة تقنية منعتك تستخدم الموقع ومقدرناش نحلها، بنرجّع الفلوس في أي وقت.')}
+${H('💸 الاسترجاع','لو الموقع مش مناسب ليك، تقدر تسترجع فلوسك <b>كاملة خلال 3 أيام من التفعيل</b> – ابعتلنا على rehlaedu@gmail.com. ولو حصلت مشكلة تقنية منعتك تستخدم الموقع ومقدرناش نحلها، بنرجّع الفلوس في أي وقت.')}
 ${H('المحتوى','الشرح والفيديوهات والصور والخرائط معمولة مخصوص للموقع، والأسئلة للتدريب على موضوعات المنهج المقرر. الموقع مستقل ومش تابع لأي مدرسة أو جهة رسمية.')}
-${CFG.whatsappLink?`<a class="btn wide" style="background:#1f9d55;margin-top:20px;display:block;text-align:center;text-decoration:none;color:#fff" href="${CFG.whatsappLink}" target="_blank" rel="noopener">💬 كلّمنا على واتساب</a>`:''}<button class="btn wide" id="bk2" style="margin-top:12px">→ رجوع</button></div>`,'legal');
+${CFG.supportEmail?`<a class="btn wide" style="background:#1f9d55;margin-top:20px;display:block;text-align:center;text-decoration:none;color:#fff" href="mailto:${CFG.supportEmail}">✉️ ابعتلنا على الإيميل</a>`:''}<button class="btn wide" id="bk2" style="margin-top:12px">→ رجوع</button></div>`,'legal');
 const b=()=>back?back():home();document.getElementById('bk').onclick=b;document.getElementById('bk2').onclick=b}
 const legalLink=()=>`<p class="small" style="text-align:center;margin-top:14px"><button class="lnk" id="lgl" style="background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer">📄 الشروط وسياسة الخصوصية</button></p>`;
 const bindLegal=back=>{const l=document.getElementById('lgl');if(l)l.onclick=()=>legal(back)};
@@ -633,7 +633,7 @@ ${lk.length>1?`<button class="pk" id="pall" aria-pressed="false" style="border-c
 <div class="def" id="sum" style="margin-top:12px;font-size:17px"></div>
 <div id="steps"><div class="def" style="margin-top:12px">👦 ${esc(p.student)}<br>📧 <span dir="ltr">${esc(u.email)}</span></div>
 ${CFG.payApi&&CFG.payLive?`<a class="btn gold wide" id="ckt" href="../checkout/?g=g7" style="text-decoration:none;margin-top:14px">💳 ادفع أونلاين</a><p class="small" style="margin:8px 0 0;text-align:center">كارت (Visa و Mastercard و Meeza) أو Apple Pay أو محفظة الموبايل.<br><b>الوحدات بتتفتح لوحدها أول ما الدفع ينجح.</b></p>`:`<p class="small" style="margin-top:14px;text-align:center">الدفع واقف مؤقتًا. جرّب تاني بعد شوية.</p>`}
-${CFG.whatsappLink?`<p class="small" style="margin:10px 0 0;text-align:center">عندك مشكلة في الدفع؟ <a href="${esc(CFG.whatsappLink)}" target="_blank" rel="noopener" style="color:inherit;font-weight:700">كلّمنا على واتساب</a></p>`:''}</div>
+${CFG.supportEmail?`<p class="small" style="margin:10px 0 0;text-align:center">عندك مشكلة في الدفع؟ <a href="mailto:${esc(CFG.supportEmail)}" style="color:inherit;font-weight:700">ابعتلنا على الإيميل</a></p>`:''}</div>
 ${termsTxt()}
 <button class="btn gold wide" id="rf" style="margin-top:12px">تحديث 🔄</button>${S.length?'<button class="btn ghost wide" id="bkp" style="margin-top:10px">→ ارجع للدروس المفتوحة</button>':''}<button class="btn ghost wide" id="lo" style="margin-top:10px">خروج</button></div>`);
 bindOut();document.getElementById('rf').onclick=()=>route(u);const bkp=document.getElementById('bkp');if(bkp)bkp.onclick=home;
@@ -642,7 +642,7 @@ const ab=document.getElementById('pall');if(ab)ab.onclick=()=>{if(!ALL&&sel.size
 bindLegal(()=>payScreen(u,p,title,pre));
 draw();}
 function blockScreen(u){
-gate(`<div class="panel"><h2 style="font-size:28px">📱 الحساب ده شغال على أجهزة تانية بالفعل</h2><p>كل اشتراك بيشتغل على <b>${devTxt()}</b>. لو غيّرت جهاز، كلّمنا على واتساب ونمسح الأجهزة القديمة.</p>${CFG.whatsappLink?`<a class="btn wide" style="background:#1f9d55;margin-bottom:10px;text-decoration:none" href="${esc(CFG.whatsappLink)}" target="_blank" rel="noopener">كلّمنا على واتساب 💬</a>`:''}<p class="small" dir="ltr" style="text-align:right">${esc(u.email)}</p><button class="btn ghost wide" id="lo">خروج</button></div>`);bindOut()}
+gate(`<div class="panel"><h2 style="font-size:28px">📱 الحساب ده شغال على أجهزة تانية بالفعل</h2><p>كل اشتراك بيشتغل على <b>${devTxt()}</b>. لو غيّرت جهاز، ابعتلنا على الإيميل ونمسح الأجهزة القديمة.</p>${CFG.supportEmail?`<a class="btn wide" style="background:#1f9d55;margin-bottom:10px;text-decoration:none" href="mailto:${esc(CFG.supportEmail)}">ابعتلنا على الإيميل ✉️</a>`:''}<p class="small" dir="ltr" style="text-align:right">${esc(u.email)}</p><button class="btn ghost wide" id="lo">خروج</button></div>`);bindOut()}
 function mark(n){const w=document.createElement('div');w.className='wm';w.setAttribute('aria-hidden','true');w.textContent=(n+'   ').repeat(500);document.body.appendChild(w)}
 async function route(u){
 gate('<p style="text-align:center;padding:30px">جاري التحميل…</p>');

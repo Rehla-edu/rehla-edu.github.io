@@ -265,8 +265,8 @@ a{color:inherit}
 <div class="sh rv"><h2>أسئلة شائعة</h2></div>
 <div class="faq">
 <details class="rv"><summary>ينفع أجرّب قبل ما أدفع؟</summary><p>أيوه. في كل صف أول درس مفتوح كامل ومجاني بعد الدخول بحساب Google والتسجيل.</p></details>
-<details class="rv"><summary>الاشتراك بيشتغل على كام جهاز؟</summary><p>كل اشتراك لطالب واحد ويشتغل على جهازين. لو غيّرت الموبايل كلّمنا على واتساب ونقلك الحساب.</p></details>
-<details class="rv"><summary>لو الموقع مش مناسب لي؟</summary><p>تقدر تسترجع فلوسك كاملة خلال ٣ أيام من التفعيل، ابعتلنا على واتساب.</p></details>
+<details class="rv"><summary>الاشتراك بيشتغل على كام جهاز؟</summary><p>كل اشتراك لطالب واحد ويشتغل على جهازين. لو غيّرت الموبايل ابعتلنا على rehlaedu@gmail.com ونقلك الحساب.</p></details>
+<details class="rv"><summary>لو الموقع مش مناسب لي؟</summary><p>تقدر تسترجع فلوسك كاملة خلال ٣ أيام من التفعيل، ابعتلنا على rehlaedu@gmail.com.</p></details>
 <details class="rv"><summary>زرار الدخول بـ Google مش شغال، أعمل إيه؟</summary><p>افتح اللينك من Chrome أو Safari مش من جوه تطبيق تاني (زي فيسبوك أو واتساب)، وجرّب تاني.</p></details>
 <details class="rv"><summary>الموقع تابع للمدرسة أو الوزارة؟</summary><p>لأ، رحلة موقع مستقل للمذاكرة، ومش بديل عن كتاب الوزارة والمدرسة.</p></details>
 <details class="rv"><summary>بتجمعوا بيانات إيه؟</summary><p>إيميل Google، اسم الطالب والمدرسة، رقم واتساب ولي الأمر للتفعيل والدعم، وتقدّم الطالب. التفاصيل كاملة في <a href="terms/">الشروط وسياسة الخصوصية</a>.</p></details>
@@ -288,7 +288,7 @@ a{color:inherit}
 </div></section>
 <footer class="ftr"><div class="wrap">
 <span>© ٢٠٢٦ رحلة · rehla-edu.com</span>
-<nav aria-label="روابط"><a href="checkout/">الاشتراك والدفع</a><a href="terms/">الشروط والأحكام</a><a href="privacy/">سياسة الخصوصية</a><a href="refund/">سياسة الاسترجاع</a><a href="contact/">تواصل معانا</a><a id="waF" href="https://wa.me/qr/OK4HLGJQXJWQG1" target="_blank" rel="noopener">تواصل على واتساب</a></nav>
+<nav aria-label="روابط"><a href="checkout/">الاشتراك والدفع</a><a href="terms/">الشروط والأحكام</a><a href="privacy/">سياسة الخصوصية</a><a href="refund/">سياسة الاسترجاع</a><a href="contact/">تواصل معانا</a><a href="mailto:rehlaedu@gmail.com">rehlaedu@gmail.com</a></nav>
 </div></footer>
 
 <script src="config.js"></script>
@@ -298,7 +298,6 @@ a{color:inherit}
 const C=window.APP_CONFIG||{};
 const ar=n=>Number(n).toLocaleString('ar-EG');
 if(C.prices)document.querySelectorAll('[data-price]').forEach(e=>{const v=C.prices[e.dataset.price];if(v)e.textContent=ar(v)});
-if(C.whatsappLink)document.getElementById('waF').href=C.whatsappLink;
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-g]');if(a)try{localStorage.setItem('rehla-grade',a.dataset.g)}catch(x){}});
 let g=null;try{g=localStorage.getItem('rehla-grade')}catch(x){}
 if(g){const m=document.querySelector('#pick .b'+g);if(m)m.classList.add('mine')}
